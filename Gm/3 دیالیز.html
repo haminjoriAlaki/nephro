@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جزوه جامع و تعاملی دیالیز (همودیالیز، دیالیز صفاقی، عوارض و داروها) | • هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+            en: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mintBg: '#EBF7F4',
+            tealPrimary: '#148F77',
+            tealDark: '#183B37',
+            creamBox: '#FCF6E8',
+            amberBadge: '#F39C12',
+            roseSoft: '#FDEDEC',
+            roseDark: '#C0392B',
+            purpleQuiz: '#8E44AD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* پس‌زمینه کاملاً یکدست پاستلی نعنایی تا لبه‌های بالا و پایین بدون هیچ‌گونه سایه یا گرادیانت سفید */
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: #EBF7F4;
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* جداسازی ایزوله اصطلاحات انگلیسی درون متن فارسی */
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      color: #148F77;
+      background-color: rgba(20, 143, 119, 0.09);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .case-dark-card .en {
+      color: #FEF08A;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* هایلایت زرد ماژیکی برای نکات کلیدی */
+    .hl-mark {
+      background: linear-gradient(transparent 50%, #FEF08A 50%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-enter {
+      animation: fadeSlideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .helix-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(24, 59, 55, 0.06);
+      border: 1px solid rgba(20, 143, 119, 0.1);
+    }
+
+    /* باکس اختصاصی توضیحات اضافه تر بر اساس هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲ */
+    .extra-ref-box {
+      background-color: #EEF6FB;
+      border: 1.5px solid #93C5FD;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    /* تگ‌های قابل کلیک در بخش غلط رو پیدا کن */
+    .err-tag {
+      display: inline;
+      padding: 3px 10px;
+      margin: 0 2px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.93em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 2;
+    }
+
+    .err-tag:hover {
+      border-color: #8E44AD;
+      background: #F5EEF8;
+      color: #6C3483;
+    }
+
+    .err-tag.tag-right {
+      background: #E8F8F5;
+      border-color: #148F77;
+      color: #0E6251;
+      font-weight: 800;
+    }
+
+    .err-tag.tag-wrong {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      color: #922B21;
+    }
+
+    /* دکمه ادامه شناور پایین صفحه بدون پس‌زمینه محوشونده یا گرادیانت سفید */
+    .cta-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-btn:not(:disabled) {
+      background-color: #148F77;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(20, 143, 119, 0.38);
+      cursor: pointer;
+    }
+
+    .cta-btn:not(:disabled):active {
+      transform: scale(0.975);
+    }
+
+    .cta-btn:disabled {
+      background-color: #DCEAE6;
+      color: #64748B;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media print {
+      header, #bottomBar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .helix-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- هدر شناور بالایی (کاملاً بدون سایه سفید، پوشش یا گرادیانت محوشونده روی پس‌زمینه) -->
+  <header class="sticky top-0 z-40 pt-3 px-3.5">
+    <div id="headerBox" class="max-w-[700px] mx-auto transition-all duration-300">
+      <div class="bg-white rounded-[20px] px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-sm border border-teal-100/80">
+        
+        <!-- نوار پیشرفت قطعه‌ای ۱۳ مرحله‌ای -->
+        <div id="progressPills" class="flex-1 flex items-center gap-1" role="progressbar" aria-label="پیشرفت درس"></div>
+
+        <!-- شمارنده مرحله -->
+        <span id="stepBadge" class="shrink-0 bg-[#E8F8F5] text-[#148F77] text-xs font-extrabold px-2.5 py-1 rounded-full border border-teal-200/70">
+          ۱/۱۳
+        </span>
+
+        <!-- دکمه‌های ابزار: یادآور کیس اول (💡)، نمای یکپارچه (📖) و دانلود HTML -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnOpenCaseModal" type="button" title="یادآوری کیس اول درس"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-amber-50 text-slate-700 hover:text-amber-600 flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">💡</span>
+          </button>
+
+          <button id="btnToggleMode" type="button" title="تغییر بین آموزش تعاملی و نمای یکپارچه جزوه"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-teal-50 text-slate-700 hover:text-[#148F77] flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">📖</span>
+          </button>
+
+          <button id="btnHeaderDownload" type="button" title="دانلود فایل آفلاین HTML"
+            class="min-h-[48px] px-3 rounded-full bg-[#E8F8F5] hover:bg-teal-100 text-[#148F77] text-xs font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer">
+            <span>⬇️</span>
+            <span class="hidden sm:inline">دانلود فایل HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار ابزار اختصاصی نمای یکپارچه شب امتحان -->
+      <div id="unifiedToolbar" class="hidden mt-2.5 bg-white rounded-2xl px-4 py-3 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+            جزوه جامع دیالیز (همودیالیز، دیالیز صفاقی، عوارض و داروها) — نمای یکپارچه جزوه
+          </div>
+          <div class="text-[11px] font-semibold text-[#148F77]">
+            • باکس‌های تکمیلی: <span class="en" dir="ltr">Harrison's 2025 (Ch. 322–324) &amp; Cecil 2022 (Ch. 30)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.print()"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🖨️ چاپ
+          </button>
+          <button id="btnUnifiedDownload" type="button"
+            class="min-h-[42px] bg-[#148F77] hover:bg-[#117864] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1">
+            <span>⬇️</span>
+            <span>دانلود فایل HTML</span>
+          </button>
+          <button id="btnReturnInteractive" type="button"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            بازگشت به آموزش تعاملی
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مودال یادآوری سریع کیس اول درس -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="w-full max-w-[540px] bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-2xl border border-teal-700 relative card-enter">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+          <span>💡</span>
+          <span>یادآوری کیس اول درس</span>
+        </span>
+        <button type="button" onclick="closeCaseModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="case-dark-card text-sm leading-7 text-slate-100 space-y-2">
+        <p>
+          دو بیمار در بخش همودیالیز دچار عوارض حاد و خطرناک می‌شوند:
+        </p>
+        <p>
+          • <strong>بیمار اول:</strong> بیمار مبتلا به <span class="en" dir="ltr">ESKD</span> که در <strong>اولین جلسه همودیالیز</strong> خود با دور پمپ بالا و محلول دیالیز کم‌سدیم تحت دیالیز قرار گرفته، ناگهان دچار سردرد شدید، تهوع، افزایش فشار خون (<span class="en" dir="ltr">↑ BP</span>)، تاری دید و تشنج می‌شود.
+        </p>
+        <p>
+          • <strong>بیمار دوم:</strong> در انتهای جلسه همودیالیز و هنگام برگرداندن خون مدار به بدن، به دنبال ورود هوا به لوله وریدی دچار درد ناگهانی قفسه سینه، سرفه، تنگی نفس و سیانوز می‌شود.
+        </p>
+      </div>
+      <p class="text-sm font-extrabold text-white mt-3 bg-black/25 p-3 rounded-xl border border-amber-300/30">
+        علت بروز عارضه اول در جلسات ابتدایی چیست و چرا پوزیشن اورژانسی بیمار دوم باید پهلوی چپ همراه با سر پایین و پاهای بالا (Left Lateral Decubitus + Trendelenburg) باشد؟
+      </p>
+    </div>
+  </div>
+
+  <!-- اعلان غیرتهاجمی -->
+  <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#183B37] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-amber-300/40">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- بدنه اصلی فید عمودی پیش‌رونده یا نمای یکپارچه -->
+  <main id="mainBox" class="max-w-[700px] mx-auto px-3.5 pt-3 pb-28 transition-all duration-300">
+    <div class="flex items-center justify-between gap-2 px-1 mb-3">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+          جزوه جامع و تعاملی دیالیز (<span class="en" dir="ltr">Hemodialysis &amp; Peritoneal Dialysis</span>)
+        </h1>
+        <p class="text-[11px] font-semibold text-[#148F77] truncate">
+          پوشش ۱۰۰٪ اسلاید ها + توضیحات اضافه تر هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲
+        </p>
+      </div>
+      <button type="button" onclick="toggleStudyMode()"
+        class="min-h-[48px] shrink-0 bg-white hover:bg-teal-50 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-full shadow-2xs border border-teal-100 flex items-center gap-1.5 transition cursor-pointer">
+        <span>📖</span>
+        <span id="modeSwitchLabel">نمای یکپارچه جزوه</span>
+      </button>
+    </div>
+
+    <div id="contentRoot"></div>
+  </main>
+
+  <!-- دکمه ادامه شناور پایین صفحه (کاملاً شفاف و بدون هیچ‌گونه سایه سفید روی پس‌زمینه) -->
+  <div id="bottomBar" class="fixed bottom-0 left-0 right-0 z-30 pb-5 pt-2 px-3.5 pointer-events-none">
+    <div class="max-w-[700px] mx-auto pointer-events-auto">
+      <button id="btnContinue" type="button" class="cta-btn w-full">
+        ادامه
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * داده‌های کامل ۱۳ مرحله‌ای «جزوه جامع و تعاملی دیالیز (همودیالیز، دیالیز صفاقی، عوارض و داروها)»
+     * پوشش ۱۰۰٪ تمام نکات اسلایدهای فایل «3- دیالیز1405.pptx» 
+     * همراه با باکس‌های اختصاصی «توضیحات اضافه تر (طبق هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)»
+     */
+    const STEPS = [
+      // گام ۱: کیس بالینی آغازین
+      {
+        id: 1,
+        type: 'case',
+        pillColor: 'bg-[#183B37]',
+        badge: 'کیس',
+        needsAction: false,
+        prompt: 'این سؤال رو تا آخر درس نگه دار',
+        html: `
+          <p class="text-[15px] leading-8 text-slate-100">
+            دو بیمار در بخش همودیالیز دچار عوارض حاد و تهدیدکننده حیات می‌شوند:
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار اول:</strong> بیمار مبتلا به نارسایی مزمن کلیه که در <strong>اولین جلسه همودیالیز</strong> خود با دور پمپ بالا، صافی بزرگ و محلول دیالیز کم‌سدیم تحت درمان قرار گرفته، ناگهان دچار سردرد شدید، تهوع، افزایش فشار خون (<span class="en" dir="ltr">↑ BP</span>)، تاری دید، بی‌قراری و تشنج می‌شود.
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار دوم:</strong> در انتهای جلسه همودیالیز و هنگام برگرداندن خون مدار به بدن، به دنبال ورود هوا به لوله وریدی دچار درد ناگهانی قفسه سینه، سرفه، تنگی نفس، سیانوز و افت فشار خون می‌شود.
+          </p>
+          <p class="text-[15.5px] font-extrabold text-white mt-4 leading-8">
+            علت پاتوفیزیولوژیک بروز عارضه اول در جلسات ابتدایی چیست و چرا پوزیشن اورژانسی بیمار دوم باید پهلوی چپ همراه با سر پایین و پاهای بالا (Left Lateral Decubitus + Trendelenburg) باشد؟
+          </p>
+          <p class="text-xs text-teal-200/90 mt-3.5 font-medium">
+            جوابش رو چند قدم بعد، خودت می‌دی.
+          </p>
+        `
+      },
+
+      // گام ۲: درسنامه ۱ (اسلایدهای ۲ تا ۶) - تعریف دیالیز، اهداف، موارد استفاده و زمان شروع
+      {
+        id: 2,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۱',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            تعریف، اهداف، اندیکاسیون‌ها و زمان شروع درمان دیالیز
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>تعریف دیالیز (اسلاید ۳):</strong> واژه دیالیز (<span class="en" dir="ltr">Dialysis</span>) از دو کلمه <span class="en" dir="ltr">Dia</span> به معنی «از میان» و <span class="en" dir="ltr">Lysis</span> به معنی «عبور از یک غشای نیمه‌تراوا به طرف دیگر» تشکیل شده است. راه‌های درمان نارسایی کلیه (اسلاید ۲) شامل <strong>همودیالیز</strong>، <strong>دیالیز صفاقی مداوم سرپایی (<span class="en" dir="ltr">CAPD</span>)</strong>، <strong>دیالیز صفاقی خودکار (<span class="en" dir="ltr">APD</span>)</strong> و <strong>پیوند کلیه (<span class="en" dir="ltr">Kidney Transplantation</span>)</strong> است.
+          </p>
+          <div class="mt-2.5 space-y-2 text-[14px] leading-7 text-slate-700">
+            <p>
+              <strong>۴ هدف اصلی درمان با دیالیز (اسلاید ۵):</strong><br/>
+              ۱) خارج نمودن محصولات نهایی و زاید ناشی از متابولیسم پروتئین مانند <strong>اوره و کراتینین</strong> از خون،<br/>
+              ۲) حفظ یک غلظت مناسب و بی‌خطر از <strong>الکترولیت‌های سرم</strong>،<br/>
+              ۳) <strong>تصحیح اسیدوز</strong> و تأمین سیستم بافری <strong>بی‌کربنات</strong> در خون،<br/>
+              ۴) خارج نمودن <strong>مایعات اضافی</strong> از بدن.
+            </p>
+            <p>
+              <strong>۶ مورد استفاده (اندیکاسیون) دیالیز (اسلاید ۵):</strong><br/>
+              ۱) نارسایی حاد و مزمن کلیه (<span class="en" dir="ltr">AKI &amp; CKD</span>)،<br/>
+              ۲) هیپرکالمی شدید (<span class="en" dir="ltr">Severe Hyperkalemia</span>)،<br/>
+              ۳) اسیدوز شدید (<span class="en" dir="ltr">Severe Acidosis</span>)،<br/>
+              ۴) درمان ادم مقاوم به درمان‌های معمولی،<br/>
+              ۵) افزایش حجم مایع همراه با <strong>ادم ریه (<span class="en" dir="ltr">Pulmonary Edema</span>)</strong>،<br/>
+              ۶) خارج نمودن <strong>سموم خاص و مهلک و داروها</strong> (در صورت مصرف بیش از حد یا مسمومیت اتفاقی با داروها؛ که در این موارد همودیالیز به دلیل سرعت بالا درمان انتخابی است).
+            </p>
+            <p>
+              <strong>زمان شروع درمان دیالیز (اسلاید ۶):</strong> به دو شکل <strong>الف) دیالیز اجباری تأخیری</strong> و <strong>ب) دیالیز اختیاری زودهنگام</strong> انجام می‌شود. با توجه به مزایای زیاد برنامه دیالیز اختیاری زودهنگام، این روش باید در ۴ گروه زیر مورد توجه قرار گیرد:<br/>
+              • بیماران نیازمند به <strong>پیوند کلیه</strong>،<br/>
+              • بیماران <strong>جوانی</strong> که تمایلی به محدودیت رژیم غذایی ندارند،<br/>
+              • <strong>کودکان مبتلا به <span class="en" dir="ltr">CRF</span></strong> جهت ادامه رشد و تکامل فیزیکی، عصبی و عقلی،<br/>
+              • بیماران <strong>دیابتی مبتلا به <span class="en" dir="ltr">CRF</span></strong>.
+            </p>
+          </div>
+        `,
+        pearl: `
+          برای خارج کردن سریع مواد سمی، داروها (مثل متانول، اتیلن گلیکول، لیتیوم و سالیسیلات) و اصلاح اورژانسی هیپرکالمی و ادم ریه، <strong>همودیالیز</strong> به دلیل کلیرانس سریع‌تر نسبت به دیالیز صفاقی درمان انتخابی است.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۲ و ۳۲۳) و سیسیل ۲۰۲۲ (فصل ۳۰):</strong><br/>
+          • <strong>عدم اتکا به یک عدد ثابت BUN یا کراتینین:</strong> در هاریسون ۲۰۲۵ تأکید شده که هیچ عدد مطلق سرمی برای <span class="en" dir="ltr">BUN</span> یا <span class="en" dir="ltr">Creatinine</span> به تنهایی اندیکاسیون شروع دیالیز مزمن نیست و تصمیم بر پایه علائم بالینی اورمی (بی‌اشتهایی، تهوع مقاوم، سوءتغذیه پروتئین-انرژی، پریکاردیت اورمیک، انسفالوپاتی و اختلال خونریزی‌دهنده)، اضافه‌بار حجم مقاوم یا هیپرکالمی/اسیدوز مقاوم (معمولاً در <span class="en" dir="ltr">eGFR &lt; 10 mL/min/1.73 m²</span>) گرفته می‌شود.<br/>
+          • <strong>نتیجه کارآزمایی بزرگ <span class="en" dir="ltr">IDEAL</span>:</strong> شروع زودهنگام و پیش‌دستانه دیالیز در <span class="en" dir="ltr">eGFR = 10–14</span> در مقایسه با شروع بر اساس علائم بالینی (<span class="en" dir="ltr">eGFR &lt; 10</span>) هیچ مزیتی در کاهش مرگ‌ومیر نشان نداده است. همچنین در <strong>پریکاردیت اورمیک</strong> (اندیکاسیون اورژانسی دیالیز)، همودیالیز باید <strong>بدون هپارین (<span class="en" dir="ltr">Heparin-Free HD</span>)</strong> انجام شود تا خطر تامپوناد هموراژیک پریکارد ایجاد نشود.
+        `
+      },
+
+      // گام ۳: درسنامه ۲ (اسلایدهای ۷ تا ۱۸) - مکانیسم‌ها، اجزای دستگاه، پرایمینگ، هپارین و تغییرات حین همودیالیز
+      {
+        id: 3,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۲',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            مکانیسم‌های همودیالیز، اجزای دستگاه، پرایمینگ و اصول اجرا
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>سه عامل ضروری برای همودیالیز موفق (اسلاید ۷):</strong> الف) دستگاه همودیالیز، ب) مایع دیالیز مناسب، و ج) دسترسی به گردش خون بیمار.<br/>
+            <strong>سه اصل فیزیکی همودیالیز (اسلاید ۹):</strong><br/>
+            • <strong>انتشار (<span class="en" dir="ltr">Diffusion</span>):</strong> حرکت املاح از ناحیه با غلظت زیاد به ناحیه با غلظت کمتر (مسئول اصلی پاک‌سازی اوره و کراتینین).<br/>
+            • <strong>پدیده اسمز (<span class="en" dir="ltr">Osmosis</span>):</strong> حرکت مایع از میان غشای نیمه‌تراوا از ناحیه با غلظت پایین به ناحیه با غلظت بالاتر (باعث برداشت مایع اضافی می‌شود).<br/>
+            • <strong>اولترافیلتراسیون (<span class="en" dir="ltr">Ultrafiltration</span>):</strong> حرکت مایع از میان غشای نیمه‌تراوا در نتیجه یک اختلاف فشار مصنوعی (<span class="en" dir="ltr">Hydrostatic Pressure Gradient</span>).
+          </p>
+          <div class="mt-2.5 space-y-2 text-[14px] leading-7 text-slate-700">
+            <p>
+              <strong>۴ بخش اساسی دستگاه همودیالیز (اسلایدهای ۱۰ تا ۱۷):</strong><br/>
+              <strong>۱) سیستم تحویل خون (<span class="en" dir="ltr">Blood Delivery System</span> — اسلاید ۱۱):</strong> خون به وسیله یک <strong>پمپ چرخشی (<span class="en" dir="ltr">Rotary Blood Pump</span>)</strong> از طریق سوزن شریانی (<span class="en" dir="ltr">Arterial Needle</span>) از عروق نزدیک فیستول کشیده می‌شود. در <strong>سالمندان، بیماران قلبی و جلسات اول همودیالیز</strong> (برای پیشگیری از سندرم عدم تعادل) دور پمپ کمتر تنظیم می‌شود. در شروع اتصال بیمار به دستگاه با دور حدود <strong>۵۰ میلی‌لیتر در دقیقه</strong> شروع می‌کنیم. در مواقع <strong>گرفتن نمونه خون</strong>، دور پمپ را روی <strong>۵۰ میلی‌لیتر در دقیقه</strong> تنظیم کرده و <strong>پس از ۲ دقیقه</strong> نمونه خون گرفته می‌شود.<br/>
+              <strong>۲) سیستم تحویل مایع دیالیز (اسلاید ۱۳):</strong> مایع دیالیز در طول پرده صافی در <strong>جهت مخالف جریان خون (<span class="en" dir="ltr">Countercurrent</span>)</strong> با سرعت حدود <strong>۵۰۰ میلی‌لیتر در دقیقه</strong> عبور می‌کند. توجه: <strong>مایع دیالیز استریل نمی‌باشد!</strong> محلول غلیظ دیالیز و آب تصفیه‌شده شهری به نسبت <strong>۱ به ۳۴</strong> ترکیب می‌شوند (به دو شکل حاوی <strong>بی‌کربنات</strong> و <strong>استات</strong> وجود دارد) و دمای آن روی <strong>۳۷ درجه سانتی‌گراد</strong> تنظیم می‌شود. اگر در حین همودیالیز مایع در صافی جریان نداشته باشد، به آن <strong>دیالیز خشک (<span class="en" dir="ltr">Dry Dialysis</span>)</strong> گفته می‌شود.<br/>
+              <strong>۳) صافی یا دیالیزور (<span class="en" dir="ltr">Dialyzer</span> — اسلایدهای ۱۴ و ۱۵):</strong> محل انجام عمل اصلی دیالیز است و در ۳ نوع <strong>الف) قرقره‌ای یا کویلی (<span class="en" dir="ltr">Coil</span>)</strong>، <strong>ب) صفحات مسطح (<span class="en" dir="ltr">Parallel Plate</span>)</strong> و <strong>ج) رشته‌ها یا فیبرهای توخالی یا مویرگی (<span class="en" dir="ltr">Hollow-Fiber / Capillary</span>؛ شایع‌ترین)</strong> ساخته می‌شود.<br/>
+              <strong>۴) سیستم مانیتورینگ دستگاه (اسلاید ۱۷):</strong> شامل کنترل فشار وریدی (<span class="en" dir="ltr">Venous Pressure</span>)، فشار شریانی (<span class="en" dir="ltr">Arterial Pressure</span>)، غلظت مایع دیالیز (<span class="en" dir="ltr">Conductivity</span>)، درجه حرارت محلول دیالیز، <strong>چشم الکترونیکی تشخیص‌دهنده حباب هوا (<span class="en" dir="ltr">Air Bubble Detector</span>؛ با امواج اولتراسونیک روی خط برگشت و کلمپ خودکار)</strong> و تشخیص نشت خون (<span class="en" dir="ltr">Blood Leak</span>).
+            </p>
+            <p>
+              <strong>پرایم کردن، ضدانعقاد، اولترافیلتراسیون ایزوله و برنامه هفتگی (اسلایدهای ۱۶ تا ۱۸):</strong><br/>
+              • <strong>پرایم کردن (<span class="en" dir="ltr">Priming</span>):</strong> مجموعه اموری که قبل از شروع همودیالیز جهت آماده کردن و شست‌وشوی ست‌های شریانی و وریدی با نرمال سالین انجام می‌گیرد.<br/>
+              • <strong>روش‌های ضدانعقادی:</strong> استفاده استاندارد از <strong>هپارین</strong> به دو روش <strong>بلوس (<span class="en" dir="ltr">Bolus</span>)</strong> یا <strong>انفوزیون مداوم (<span class="en" dir="ltr">Continuous Infusion</span>)</strong>.<br/>
+              • <strong>همودیالیز بدون جریان مایع (<span class="en" dir="ltr">Iso UF / UFR / Bypass</span>):</strong> با هدف خارج کردن مایع اضافه در هیپرولمی و ادم ریه.<br/>
+              • <strong>تغییرات حین همودیالیز (اسلاید ۱۸):</strong> طی هر جلسه حدود <strong>۲ تا ۳ لیتر</strong> مایع گرفته می‌شود؛ بیماران CRF نیاز به <strong>۲ تا ۳ جلسه ۴ ساعته در هفته</strong> دارند؛ بالاترین احساس بهبودی <strong>روز بعد از همودیالیز</strong> است؛ و محدودیت مصرف مایعات باید به حدی باشد که افزایش وزن بین دو جلسه بیشتر از <strong>۱.۵ کیلوگرم</strong> نشود.
+            </p>
+          </div>
+        `,
+        pearl: `
+          پیش از نمونه‌گیری خون از مدار دیالیز برای بررسی کفایت دیالیز، باید دور پمپ خون را روی <strong>۵۰ میلی‌لیتر در دقیقه</strong> قرار داد و <strong>۲ دقیقه</strong> صبر کرد تا از اثر رقیق‌شدگی ناشی از <span class="en" dir="ltr">Access Recirculation</span> جلوگیری شود.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۳):</strong><br/>
+          • <strong>غشاهای سازگار زیستی (<span class="en" dir="ltr">Biocompatible Synthetic Membranes</span>):</strong> امروزه صافی‌های توخالی از پلی‌سولفون (<span class="en" dir="ltr">Polysulfone</span>) ساخته می‌شوند که برخلاف غشاهای سلولزی قدیمی، سیستم کمپلمان را فعال نمی‌کنند. سرعت جریان خون معمول در بزرگسالان <span class="en" dir="ltr">250–450 mL/min</span> و جریان مایع دیالیز <span class="en" dir="ltr">500–800 mL/min</span> است.<br/>
+          • <strong>تصفیه آب و شاخص‌های کفایت دیالیز:</strong> از آنجا که بیمار در هر جلسه با حدود <strong>۱۲۰ لیتر آب</strong> در تماس است، آب شهری باید تحت فیلتراسیون، سختی‌گیری، دیونیزاسیون و نهایتاً <strong>اسمز معکوس (<span class="en" dir="ltr">Reverse Osmosis</span>)</strong> قرار گیرد. شاخص‌های استاندارد کفایت همودیالیز شامل نسبت کاهش اوره (<span class="en" dir="ltr">Urea Reduction Ratio / URR &gt; 65–70%</span>) و <span class="en" dir="ltr">Kt/V &gt; 1.2</span> است. همچنین مصرف دیالیزات با پتاسیم صفر یا ۱ میلی‌مول در لیتر به دلیل خطر آریتمی و مرگ ناگهانی توصیه نمی‌شود.
+        `
+      },
+
+      // گام ۴: حدس بزن (پیشگیری از سندرم عدم تعادل و تنظیمات جلسات اول)
+      {
+        id: 4,
+        type: 'quiz',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'حدس بزن',
+        needsAction: true,
+        question: `
+          در یک بیمار مبتلا به <span class="en" dir="ltr">ESKD</span> که برای <strong>اولین بار</strong> تحت همودیالیز قرار می‌گیرد، کدام مجموعه اقدامات برای پیشگیری از «سندرم عدم تعادل (<span class="en" dir="ltr">Dialysis Disequilibrium Syndrome</span>)» ضروری است؟
+        `,
+        options: [
+          { id: '1', text: 'کاهش مدت زمان دیالیز، استفاده از صافی کوچک‌تر، دور پمپ خون پایین، محلول دیالیز با سدیم ۱۴۵–۱۵۵ mEq/L و همسو کردن جهت جریان خون و مایع دیالیز' },
+          { id: '2', text: 'افزایش دور پمپ خون به ۴۰۰ mL/min، استفاده از بزرگ‌ترین صافی برای پاک‌سازی سریع اوره و محلول دیالیز کم‌سدیم (۱۳۰ mEq/L)' }
+        ],
+        correctId: '1',
+        rightTitle: 'حدست درست بود',
+        rightBody: `
+          درسته. در جلسات اول همودیالیز، کاهش بسیار سریع اوره خون نسبت به مایع مغزی-نخاعی (<span class="en" dir="ltr">CSF</span>) و سلول‌های مغز (به دلیل تأخیر عبور اوره از سد خونی-مغزی) یک گرادیان اسمزی ایجاد کرده و باعث ورود آب به سلول‌های مغز و <strong>ادم مغزی</strong> می‌شود. بنابراین کاهش زمان دیالیز، استفاده از صافی کوچک و دور پمپ کم، بالا نگه داشتن سدیم دیالیزات (<span class="en" dir="ltr">145–155 mEq/L</span>)، همسو کردن جهت جریان (<span class="en" dir="ltr">Co-current</span>) و تجویز <span class="en" dir="ltr">Mannitol</span> از این سندرم پیشگیری می‌کند.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          پاک‌سازی سریع اوره با دور پمپ بالا و صافی بزرگ در جلسات ابتدایی، علت اصلی بروز <strong>سندرم عدم تعادل دیالیز (<span class="en" dir="ltr">DDS</span>)</strong> و ادم مغزی است! در جلسات اول باید با دور پمپ کم، زمان کوتاه‌تر، صافی کوچک و سدیم بالاتر (<span class="en" dir="ltr">145–155</span>) دیالیز را انجام داد.
+        `
+      },
+
+      // گام ۵: درسنامه ۳ (اسلایدهای ۱۹ تا ۲۷) - ۴ روش دسترسی به گردش خون بیمار
+      {
+        id: 5,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۳',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            ۴ روش دسترسی به گردش خون بیمار (<span class="en" dir="ltr">Vascular Access</span>) و مراقبت‌های آن‌ها
+          </h2>
+          <div class="space-y-3 text-[14px] leading-7 text-slate-700">
+            <!-- ۱. فیستول شریانی-وریدی -->
+            <div class="p-3.5 rounded-2xl bg-[#E8F8F5]/75 border border-teal-200">
+              <div class="font-extrabold text-teal-950 text-[15px] mb-1">۱. فیستول شریانی-وریدی (<span class="en" dir="ltr">Arteriovenous Fistula / AVF</span> — اسلایدهای ۲۰ تا ۲۳)</div>
+              <p>
+                • <strong>تعریف و عمر مفید:</strong> آناستوموز یک شریان و یک ورید مجاور هم در زیر پوست (بیشتر بین <strong>شریان رادیال و ورید سفالیک</strong> در نزدیک مچ دست). <strong>بهترین روش دسترسی</strong> برای دیالیز طولانی‌مدت با متوسط عمر <strong>۵ تا ۷ سال</strong>.<br/>
+                • <strong>موارد نامناسب:</strong> بیماران مبتلا به آترواسکلروز شدید، بیماران دیابتی با مشکلات عروقی و بیماران با عروق کوچک کاندید خوبی برای فیستول نیستند.<br/>
+                • <strong>۴ روش ایجاد فیستول:</strong> ۱) اتصال انتهای شریان به انتهای ورید (<span class="en" dir="ltr">End-to-End</span>)، ۲) اتصال شریان و ورید از پهلو به هم (<span class="en" dir="ltr">Side-to-Side</span>)، ۳) اتصال انتهای ورید به کنار شریان (<span class="en" dir="ltr">Vein End-to-Artery Side</span>)، و ۴) اتصال انتهای شریان به کنار ورید (<span class="en" dir="ltr">Artery End-to-Vein Side</span>).<br/>
+                • <strong>آماده‌سازی (<span class="en" dir="ltr">Maturation</span>):</strong> گذاشتن فیستول <strong>۳ تا ۶ هفته قبل</strong> از شروع همودیالیز. روش‌های تسریع اتساع وریدها: <strong>فشردن خمیر یا توپ لاستیکی نرم با دست، استفاده از کمپرس گرم، و قرار دادن دست پایین‌تر از قفسه سینه</strong>.<br/>
+                • <strong>عوارض فیستول:</strong> <strong>ترومبوز (شایع‌ترین عارضه)</strong>، ایسکمی دست (<span class="en" dir="ltr">Steal Syndrome</span>)، ادم و تورم دست، آنوریسم، خونریزی، نارسایی قلبی (پرخروجی) و سندرم تونل کارپال.<br/>
+                • <strong>مراقبت‌های حیاتی از فیستول:</strong> بالانگه داشتن عضو به مدت چند هفته جهت جلوگیری از ادم؛ <span class="hl-mark">ممنوعیت استفاده از عضو دارای فیستول جهت خون‌گیری، تزریق IV و کنترل فشار خون</span>؛ سمع محل فیستول <strong>هر ۴ ساعت</strong> پس از ایجاد؛ جلوگیری از هیپوتانسیون؛ ورود سوزن‌ها به ورید به فاصله <strong>۵ تا ۱۰ سانتی‌متر</strong> از محل فیستول؛ جابه‌جایی محل ورود سوزن‌ها روی پوست به فاصله <strong>۲ سانتی‌متر</strong> در هر جلسه (<span class="en" dir="ltr">Rope-Ladder</span>)؛ حداقل فاصله بین سوزن شریانی و وریدی <strong>۸ سانتی‌متر</strong>؛ و فشار دادن محل خروج سوزن‌ها بعد از همودیالیز به مدت <strong>۱۰ تا ۲۰ دقیقه</strong>.
+              </p>
+            </div>
+
+            <!-- ۲. گرافت شریانی-وریدی -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="font-extrabold text-slate-900 text-[15px] mb-1">۲. گرافت شریانی-وریدی (<span class="en" dir="ltr">Arteriovenous Graft / AVG</span> — اسلاید ۲۴)</div>
+              <p>
+                • وصل کردن یک شریان به یک ورید از طریق یک رابط (با منشأ بیولوژیک یا مصنوعی <span class="en" dir="ltr">ePTFE</span>) در زیر پوست در قسمت قدام ساعد، فوقانی بازو یا فوقانی ران.<br/>
+                • <strong>کاربرد و مزایا:</strong> مناسب در بیماران دیابتی و آترواسکلروتیک؛ ورود سوزن به آن راحت‌تر و <strong>قابلیت استفاده پس از ۲ هفته</strong>.<br/>
+                • <strong>عوارض:</strong> عفونت، ترومبوز، تشکیل لخته و آنوریسم.
+              </p>
+            </div>
+
+            <!-- ۳. کاتتر ساب‌کلاوین و ۴. کاتتر فمورال -->
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+              <div>
+                <div class="font-extrabold text-amber-950 text-[15px]">۳. کاتتریزاسیون ورید ساب‌کلاوین (<span class="en" dir="ltr">Subclavian Catheter</span> — اسلایدهای ۲۵ و ۲۶)</div>
+                <p>
+                  • قرار دادن یک کاتتر Y شکل برای دسترسی فوری به مدت <strong>۴ تا ۶ هفته</strong>. <strong>کنترااندیکاسیون‌ها:</strong> تنگی ورید ساب‌کلاوین، ترومبوز وریدهای گردنی، آمفیزم و شکستگی استخوان ترقوه. <strong>عوارض:</strong> پنوموتوراکس، عفونت، ترومبوز، خونریزی، آمبولی هوا و تنگی ورید.<br/>
+                  • <strong>مراقبت‌ها:</strong> انجام <strong>رادیوگرافی قفسه سینه (<span class="en" dir="ltr">CXR</span>) قبل از همودیالیز</strong>، ممنوعیت تزریق دارو و سرم از کاتتر، تعویض روزانه پانسمان، کنترل خونریزی/هماتوم/ترشح، آسپیره کردن کاتتر در صورت انسداد، خودداری از ضربه یا کشش، رعایت شرایط استریل در مورد سرپوش شاخه‌ها و شست‌وشوی کاتترها با هپارین در پایان دیالیز.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-amber-200/80">
+                <div class="font-extrabold text-rose-950 text-[15px]">۴. کاتتریزاسیون ورید فمورال (<span class="en" dir="ltr">Femoral Catheter</span> — اسلاید ۲۷)</div>
+                <p>
+                  • جهت دسترسی اورژانسی به گردش خون بیمار؛ <span class="hl-mark">استفاده بیش از ۲ بار ممنوع است</span>. <strong>مزایا:</strong> دسترسی آسان‌تر نسبت به ساب‌کلاوین. <strong>معایب:</strong> درد و ناراحتی بیمار، محدودیت حرکت مفصل ران و شانس عفونت بالا. <strong>کنترااندیکاسیون:</strong> بیماران با پیوند کلیه.
+                </p>
+              </div>
+            </div>
+          </div>
+        `,
+        pearl: `
+          در مراقبت از فیستول شریانی-وریدی، هیچ‌گاه نباید از دست دارای فیستول فشار خون گرفت، خون‌گیری کرد یا رگ‌گیری وریدی انجام داد؛ همچنین حداقل فاصله بین دو سوزن شریانی و وریدی باید <strong>۸ سانتی‌متر</strong> و فاصله از محل آناستوموز <strong>۵ تا ۱۰ سانتی‌متر</strong> باشد.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۳ و ۳۲۴):</strong><br/>
+          • <strong>پرهیز از کاتتر ساب‌کلاوین و <span class="en" dir="ltr">PICC</span>:</strong> در هاریسون ۲۰۲۵ (فصل ۳۲۳ و ۳۲۴) تأکید اکید شده که در بیماران CKD (مرحله ۳b و بالاتر)، از قرار دادن کاتتر در <strong>ورید ساب‌کلاوین</strong> و همچنین تعبیه <strong><span class="en" dir="ltr">PICC Line</span></strong> در بازو باید خودداری کرد؛ زیرا باعث تنگی ورید مرکزی (<span class="en" dir="ltr">Central Venous Stenosis</span>) شده و امکان ساخت فیستول دائمی را در کل آن اندام فوقانی برای همیشه از بین می‌برد! ورید <strong>ژوگولار داخلی راست (<span class="en" dir="ltr">Right Internal Jugular Vein</span>)</strong> محل ارجح برای کاتترهای تونل‌دار موقت است.<br/>
+          • <strong>اصول معاینه فیزیکی فیستول (فصل ۳۲۴ هاریسون):</strong> یک فیستول سالم دارای لرزش (<span class="en" dir="ltr">Thrill</span>) مداوم، سوفل نرم (<span class="en" dir="ltr">Continuous Low-Pitched Bruit</span>)، برجسته شدن با بستن خروجی (<span class="en" dir="ltr">Augmentation</span>) و کلاپس هنگام بالا بردن دست (<span class="en" dir="ltr">Arm Elevation</span>) است. نبض قوی و جهنده همراه با عدم کلاپس هنگام بالا بردن دست نشانه <strong>تنگی خروجی (<span class="en" dir="ltr">Outflow Stenosis</span>)</strong> است. همچنین جریان بسیار بالای فیستول (<span class="en" dir="ltr">&gt; 1500 mL/min</span>) می‌تواند نارسایی قلبی با برون‌ده بالا یا سندرم دزدی عروقی (<span class="en" dir="ltr">Steal Syndrome</span>) ایجاد کند که با جراحی <span class="en" dir="ltr">Banding</span> اصلاح می‌شود.
+        `
+      },
+
+      // گام ۶: دو کیس، یه تفاوت
+      {
+        id: 6,
+        type: 'two_cases',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دو کیس، یه تفاوت',
+        needsAction: true,
+        question: `
+          کدوم بیمار با وجود نارسایی مزمن کلیه، کاندید مناسبی برای فیستول رادیوسفالیک (<span class="en" dir="ltr">AVF</span>) نیست و بیشتر نیازمند گرافت شریانی-وریدی (<span class="en" dir="ltr">AVG</span>) است؟
+        `,
+        caseA: {
+          id: 'A',
+          title: 'بیمار الف',
+          text: 'مرد ۶۶ ساله مبتلا به دیابت طول‌کشیده، آترواسکلروز شدید محیطی و عروق باریک ساعد که باید ظرف ۲ هفته آینده دیالیز را شروع کند.'
+        },
+        caseB: {
+          id: 'B',
+          title: 'بیمار ب',
+          text: 'مرد ۳۴ ساله با نفروپاتی IgA، عروق سالم و مناسب در مچ دست، که حدود ۵ هفته تا زمان شروع همودیالیز فرصت دارد.'
+        },
+        correctId: 'A',
+        feedbackTitle: 'پاسخ صحیح',
+        feedbackBody: `
+          بیمار الف به دلیل ابتلا به دیابت، آترواسکلروز شدید، عروق باریک و نیاز به شروع دیالیز ظرف ۲ هفته، کاندید مناسبی برای <span class="en" dir="ltr">AVF</span> (که ۳ تا ۶ هفته برای بلوغ زمان می‌خواهد) نیست و گرافت شریانی-وریدی (<span class="en" dir="ltr">AVG</span>؛ قابل استفاده پس از ۲ هفته) گزینه مناسب‌تری برای اوست. بیمار ب کاندید ایده‌آل <span class="en" dir="ltr">AVF</span> است.
+        `
+      },
+
+      // گام ۷: درسنامه ۴ (اسلایدهای ۲۸ تا ۴۸) - تمام ۱۵ عارضه همودیالیز
+      {
+        id: 7,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۴',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            مرور جامع تمام ۱۵ عارضه همودیالیز (علت، پیشگیری و مداخلات اورژانسی)
+          </h2>
+          <div class="space-y-2.5 text-[13.5px] sm:text-[14px] leading-7 text-slate-700">
+            <div class="p-3 rounded-2xl bg-[#FDEDEC]/80 border border-rose-200">
+              <strong class="text-rose-950">۱. کاهش فشار خون (<span class="en" dir="ltr">Hypotension</span> — شایع‌ترین عارضه حاد همودیالیز، اسلایدهای ۲۹ تا ۳۱):</strong><br/>
+              • <strong>علل:</strong> مصرف بی‌رویه داروهای پایین‌آورنده BP، از دست دادن بیش از حد مایعات حین دیالیز، صافی نامناسب، مایع دیالیز با سدیم پایین، خونریزی/نشت خون، آریتمی.<br/>
+              • <strong>علائم:</strong> تهوع و استفراغ، سرگیجه، بی‌حالی، کاهش هوشیاری، عرق سرد، تاکی‌کاردی، ایسکمی حاد میوکارد.<br/>
+              • <strong>پیشگیری:</strong> تنظیم دوز/زمان داروهای ضدفشار خون، کاهش سرعت اولترافیلتراسیون (<span class="en" dir="ltr">UFR</span>)، کم نمودن دور دستگاه، صافی کوچک‌تر، کنترل خونریزی/آریتمی، <strong>کاهش دمای مایع دیالیز به ۳۴ تا ۳۶ درجه سانتی‌گراد</strong>، <strong>غذا نخوردن بیمار قبل و حین همودیالیز</strong>، و محلول دیالیز بی‌کربناتی با سدیم حدود <strong>۱۴۰ <span class="en" dir="ltr">mEq/L</span></strong>.<br/>
+              • <strong>مداخلات:</strong> <strong>بالا بردن پاها حدود ۳۰ درجه (<span class="en" dir="ltr">Trendelenburg</span>)</strong>، تجویز <strong>۱۰۰ تا ۵۰۰ میلی‌لیتر نرمال سالین</strong> یا محلول‌های پلاسما، داروهای وازوپرسور، کاهش سرعت اولترافیلتراسیون، تجویز اکسیژن و در صورت عدم پاسخ توقف همودیالیز.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900">۲. کرامپ عضلانی (<span class="en" dir="ltr">Muscle Cramps</span> — اسلایدهای ۳۲ و ۳۳):</strong><br/>
+              • <strong>علل:</strong> کاهش فشار خون، افزایش سرعت اولترافیلتراسیون، کاهش سدیم مایع دیالیز. <strong>پیشگیری:</strong> کنترل غلظت مایع دیالیز، صافی کوچک‌تر، کاهش <span class="en" dir="ltr">UFR</span>، جلوگیری از افزایش وزن بیش‌ازحد بین دو جلسه، افزایش زمان دیالیز و تجویز <strong>یک شل‌کننده عضلانی ۲ ساعت قبل از دیالیز</strong>. <strong>مداخلات:</strong> تزریق <strong>۲۰۰ میلی‌لیتر نرمال سالین یا ۲۰ تا ۳۰ میلی‌لیتر کلرید سدیم هیپرتونیک</strong>، کم نمودن دور ماشین، افزایش سدیم دیالیزات و ماساژ و گرم نمودن عضو مبتلا.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-amber-50/75 border border-amber-200">
+              <strong class="text-amber-950">۳. سندرم عدم تعادل (<span class="en" dir="ltr">Dialysis Disequilibrium Syndrome</span> — اسلایدهای ۳۴ و ۳۵):</strong><br/>
+              • <strong>علت و علائم:</strong> همودیالیز با سرعت و شدت زیاد در جلسات اول و پایین آوردن سریع اوره خون ← تهوع و استفراغ، سرگیجه و سردرد، <strong>افزایش BP</strong>، تاری دید، بی‌قراری، تشنج، کاهش هوشیاری و کما.<br/>
+              • <strong>پیشگیری:</strong> مدت همودیالیز کمتر، صافی کوچک و دور دستگاه کم در جلسات اول، محلول دیالیز با <strong>سدیم ۱۴۵ تا ۱۵۵ <span class="en" dir="ltr">mEq/L</span></strong>، <strong>همسو کردن جهت جریان خون و مایع دیالیز</strong> و تجویز مانیتول. <strong>مداخلات:</strong> توقف همودیالیز، فراخواندن پزشک، محلول‌های هیپرتونیک، دگزامتازون، مسکن، دیازپام یا فنی‌توئین در صورت تشنج، و انتوباسیون/ونتیلاتور در صورت کما.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <p><strong>۴. تهوع و استفراغ (اسلاید ۳۶):</strong> علل: هیپوتانسیون، واکنش تب‌زا به آب شهری، سندرم عدم تعادل، اضطراب ← درمان BP، کشت خون و مایع دیالیز، ضدتهوع.</p>
+              <p><strong>۵. تنگی نفس (اسلاید ۳۷):</strong> علل: افزایش حجم آب و نمک، آنمی، آمبولی هوا، آمبولی ریه ← ازدیاد اولترافیلتراسیون، تزریق خون، اکسیژن، پوزیشن نیمه‌نشسته.</p>
+              <p><strong>۶. سردرد (اسلاید ۳۸):</strong> علل عمومی، افزایش BP، واکنش دارویی، سندرم عدم تعادل، <strong>هماتوم ساب‌دورال (<span class="en" dir="ltr">Subdural Hematoma</span>)</strong> ← دیالیزات بی‌کربناتی، مسکن، کنترل BP.</p>
+              <p><strong>۷. خونریزی (اسلاید ۳۹):</strong> هپارین نامناسب، خروج سوزن از فیستول، پارگی لوله/صافی ← <strong>هپاریناسیون موضعی</strong>، تعویض صافی، <strong>آنتی‌دوت هپارین (پروتامین)</strong>، ترانسفوزیون و توقف دیالیز.</p>
+              <p><strong>۸. لخته شدن خون در مدار (اسلاید ۴۰):</strong> هپارینه نکردن صحیح یا جریان آهسته خون ← چک <span class="en" dir="ltr">PT/PTT</span>؛ در توقف پمپ، <strong>چرخش پمپ با دست</strong>؛ در ایجاد لخته در صافی، شست‌وشوی خون با نرمال سالین به بدن و تعویض صافی.</p>
+              <p><strong>۹. همولیز (اسلایدهای ۴۱ و ۴۲):</strong> تماس محلول دیالیز با <strong>هیپوکلریت سدیم (وایتکس) یا فرمالین</strong>، گرمای بیش‌ازحد مایع دیالیز، خون ناسازگار ← <strong>تغییر رنگ خون مدارها متمایل به صورتی (<span class="en" dir="ltr">Port-Wine</span>)</strong>، درد جلو قلب، تنگی نفس و شوک ← قطع فوری دیالیز (بدون برگرداندن خون همولیزشده!) و تنظیم دما/محلول.</p>
+              <p><strong>۱۰. افزایش فشار خون (اسلاید ۴۳):</strong> اضافه‌بار مایع، تحریک <span class="en" dir="ltr">RAAS</span>، اضطراب، سندرم عدم تعادل ← ضدفشار خون، و در سندرم عدم تعادل توقف دیالیز.</p>
+              <p><strong>۱۱. درد جلوی قلب / آنژین صدری (اسلاید ۴۴):</strong> شروع دیالیز با دور بالا، افت BP، تاکی‌کاردی، آنمی، پریکاردیت ← کم کردن دور پمپ و <span class="en" dir="ltr">UFR</span>، افزایش زمان دیالیز، سرم نمکی، ترانسفوزیون. <strong>نکته: در بیماران با سابقه آنژین صدری، یک قرص زیرزبانی <span class="en" dir="ltr">TNG</span> درست قبل از شروع همودیالیز مصرف می‌شود.</strong></p>
+              <p><strong>۱۲. تب و لرز (اسلاید ۴۵):</strong> اندوتوکسین/پیروژن آب، حساسیت به صافی، عفونت دسترسی عروقی، خرابی ترموستات ← تعویض محلول، کشت خون و مایع دیالیز، توقف ترانسفوزیون.</p>
+              <p><strong>۱۳. آمبولی هوا (<span class="en" dir="ltr">Air Embolism</span> — اسلایدهای ۴۶ و ۴۷):</strong> ورود هوا هنگام اتمام سرم یا برگرداندن خون ← درد قفسه سینه، سرفه، تنگی نفس، سیانوز و شوک ← <strong>توقف فوری دیالیز، قرار دادن بیمار به پهلوی چپ با سر پایین و پاها بالا (<span class="en" dir="ltr">Left Lateral Decubitus + Trendelenburg</span>)</strong> برای به دام انداختن هوا در بطن راست دور از شریان ریوی، و تجویز <strong>اکسیژن ۱۰۰٪</strong>.</p>
+              <p><strong>۱۴. سندرم آب سنگین (<span class="en" dir="ltr">Hard Water Syndrome</span> — اسلاید ۴۸):</strong> بالا بودن <strong>Ca, Mg, Al</strong> در آب تصفیه‌نشده ← تهوع، سردرد، افزایش BP، تپش قلب و تشنج.</p>
+              <p><strong>۱۵. واکنش‌های آلرژیک / سندرم اولین استفاده (اسلاید ۴۸):</strong> حساسیت به <strong>اکسید اتیلن (<span class="en" dir="ltr">Ethylene Oxide</span>)</strong> موجود در صافی نو ← خارش، درد سینه/پشت، دیسترس تنفسی و شوک آنافیلاکسی ← پیشگیری با پرایم کردن صافی و در صورت بروز، تعویض صافی و درمان شوک.</p>
+            </div>
+          </div>
+        `,
+        pearl: `
+          در <strong>آمبولی هوا</strong>، بیمار را به <strong>پهلوی چپ و وضعیت ترندلنبرگ (سر پایین، پاها بالا)</strong> می‌خوابانیم تا حباب‌های هوا در رأس بطن راست به دام بیفتند و وارد شریان ریوی نشوند.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۳):</strong><br/>
+          • <strong>حد ایمن سرعت اولترافیلتراسیون (<span class="en" dir="ltr">UFR</span>):</strong> برداشت بیش‌ازحد سریع مایع (<span class="en" dir="ltr">&gt; 13 mL/kg/h</span>) با افزایش شدید مرگ‌ومیر قلبی-عروقی و ایسکمی میوکارد همراه است و باید از آن اجتناب کرد.<br/>
+          • <strong>دو تیپ واکنش به دیالیزور (<span class="en" dir="ltr">Type A vs. Type B Dialyzer Reactions</span>):</strong> <strong>تیپ A</strong> یک واکنش آنافیلاکتیک با واسطه <span class="en" dir="ltr">IgE</span> به اکسید اتیلن (یا داروهای ACEi با غشاهای AN69) است که در <strong>دقایق اول دیالیز</strong> رخ می‌دهد؛ <strong>تیپ B</strong> به صورت درد غیراختصاصی قفسه سینه و کمر چند دقیقه پس از شروع دیالیز به علت فعال‌سازی کمپلمان ایجاد می‌شود و معمولاً با ادامه دیالیز برطرف می‌گردد.
+        `
+      },
+
+      // گام ۸: غلط رو پیدا کن
+      {
+        id: 8,
+        type: 'spot_error',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'غلط رو پیدا کن',
+        needsAction: true,
+        question: `
+          توی شرح اقدامات اورژانسی پرستار و پزشک هنگام بروز عوارض حین همودیالیز، کدوم اقدام خطای علمی خطرناکی داره؟
+        `,
+        instruction: 'روی بخشی بزن که ایراد داره. فقط یکی از بخش‌های مشخص‌شده غلطه.',
+        segments: [
+          { kind: 'text', text: 'بیمار ۵۵ ساله حین همودیالیز دچار افت فشار خون شد؛ بلافاصله ' },
+          { kind: 'tag', id: 'ok1', text: 'پاهای بیمار ۳۰ درجه بالا برده شد و سرعت اولترافیلتراسیون کاهش یافت', isErr: false },
+          { kind: 'text', text: '. در انتهای دیالیز، هنگام برگرداندن خون، به علت جدا شدن اتصال لوله، آلارم هوا به صدا درآمد و بیمار دچار سیانوز و تنگی نفس شد؛ تیم درمان بلافاصله دیالیز را متوقف کرد، اکسیژن ۱۰۰٪ وصل نمود و ' },
+          { kind: 'tag', id: 'err1', text: 'بیمار را در وضعیت نشسته کامل (High Fowler) با سر بالا قرار داد تا تنگی نفس بهتر شود', isErr: true },
+          { kind: 'text', text: '. همچنین در بیماری که دچار ' },
+          { kind: 'tag', id: 'ok2', text: 'همولیز و صورتی شدن خون مدارها به دلیل گرمای زیاد محلول دیالیز', isErr: false },
+          { kind: 'text', text: ' شده بود، دیالیز فوراً قطع گردید.' }
+        ],
+        correction: `
+          <strong>اصلاح علمی:</strong> قرار دادن بیمار دچار آمبولی هوا در وضعیت نشسته (سر بالا) باعث صعود حباب‌های هوا به مغز و شریان ریوی و مرگ فوری می‌شود! بیمار باید فوراً در وضعیت <strong>پهلوی چپ همراه با سر پایین و پاهای بالا (<span class="en" dir="ltr">Left Lateral Decubitus + Trendelenburg</span>)</strong> قرار گیرد.
+        `,
+        rightTitle: 'درسته',
+        rightBody: `
+          درسته. وضعیت پهلوی چپ و سر پایین (<span class="en" dir="ltr">Trendelenburg</span>) هوا را در بطن راست به دام می‌اندازد و مانع ورود آن به گردش خون ریوی و مغزی می‌شود.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          این اقدام کاملاً مطابق اصول ایمنی همودیالیز است. به پوزیشن بیمار هنگام وقوع <strong>آمبولی هوا</strong> دقت کن!
+        `
+      },
+
+      // گام ۹: درسنامه ۵ (اسلایدهای ۴۹ تا ۶۵) - دیالیز صفاقی، ۴ روش آن، عوارض و رژیم غذایی
+      {
+        id: 9,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۵',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            دیالیز صفاقی (<span class="en" dir="ltr">Peritoneal Dialysis / PD</span>): اصول، ۴ روش اجرایی و عوارض
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>تعریف و مقایسه با همودیالیز (اسلایدهای ۴۹ و ۵۰):</strong> ورود مکرر مایع دیالیز <strong>استریل</strong> از طریق کاتتر به حفره صفاق (استفاده از صفاق به عنوان غشای نیمه‌تراوا)، توقف (<span class="en" dir="ltr">Dwell</span>) برای تبادل مواد و تخلیه آن. در مقابل همودیالیز (که از نظر زمانی کوتاه‌تر و مؤثرتر است)، دیالیز صفاقی روشی ساده‌تر با مایع استریل است.<br/>
+            <strong>نکات کلیدی دیالیز صفاقی در سالمندان (اسلاید ۴۹):</strong> ۱) انتخاب PD در سالمندان به شرایط بیمار و دسترسی به مراکز وابسته است؛ ۲) تفاوت چشمگیری در طول عمر بیماران HD و PD وجود ندارد؛ ۳) در سالمندان به علت شل بودن دیواره شکم، <strong>نشت مایع دیالیز شایع‌تر</strong> و عمر ۲ ساله کاتتر کمتر است؛ ۴) بهترین روش <strong>استفاده تأخیری</strong> و شروع با حجم کم و افزایش تدریجی برای پیشگیری از نشت است؛ ۵) <strong>کاتتر پریتونئال در سالمندان دیابتی طول عمر بیشتری نسبت به فیستول شریانی-وریدی دارد</strong>؛ و ۶) <strong>میزان پریتونیت در مسن و جوان تفاوتی ندارد</strong>.
+          </p>
+          <div class="mt-2.5 space-y-2 text-[14px] leading-7 text-slate-700">
+            <p>
+              <strong>اندیکاسیون‌ها و کنترااندیکاسیون‌ها (اسلایدهای ۵۲ و ۵۳):</strong><br/>
+              • <strong>اندیکاسیون‌ها:</strong> بیماران فعال با انگیزه مشارکت در مراقبت از خود، عدم تحمل همودیالیز، نبود دسترسی عروقی مناسب، اختلالات انعقادی (عدم امکان مصرف هپارین)، و اطفال به‌ویژه نوزادان.<br/>
+              • <strong>کنترااندیکاسیون‌ها:</strong> جراحی شکم در <strong>۱۰ روز اخیر</strong>، عفونت داخل شکم (پریتونیت)، دریافت داروهای سرکوب‌کننده ایمنی، بیماران <span class="en" dir="ltr">COPD</span> شدید، چسبندگی/دیورتیکول/بدخیمی داخل شکم، ارگانومگالی و چاقی مفرط، آسیت، ماه‌های آخر حاملگی و استومی‌های روی شکم.
+            </p>
+            <p>
+              <strong>۴ روش دیالیز صفاقی (اسلایدهای ۵۴ تا ۵۹):</strong><br/>
+              <strong>۱) دیالیز صفاقی متناوب (<span class="en" dir="ltr">IPD</span> — اسلاید ۵۵):</strong> برای بیماران حاد و خطرناک بدون امکان HD؛ دوره‌های <strong>۳۶ تا ۴۸ ساعته</strong> (شامل ۳۶ تا ۴۸ سیکل: <strong>۵–۱۰ دقیقه</strong> ورود مایع، <strong>۳۰–۴۵ دقیقه</strong> تبادل، <strong>۱۰–۳۰ دقیقه</strong> تخلیه). مایع خروجی باید بی‌رنگ یا کهربایی باشد (نه خونی یا کدر). در بیماران شدیداً بدحال کاتتر پس از هر دوره خارج می‌شود و در بیماران معمولی ۴ تا ۶ هفته می‌ماند.<br/>
+              <strong>۲) دیالیز صفاقی مداوم و سرپایی (<span class="en" dir="ltr">CAPD</span> — اسلایدهای ۵۶ و ۵۷):</strong> ورود <strong>۲ لیتر</strong> مایع، <strong>۴ سیکل در ۲۴ ساعت</strong> (ساعت‌های <strong>۸ صبح، ۱۲ ظهر، ۵ بعدازظهر و ۱۰ شب</strong>) با زمان ماندگاری <strong>۴ تا ۱۰ ساعت</strong>. مزایا: انجام فعالیت‌های روزمره، <strong>کلیرانس بهتر مولکول‌های با اندازه متوسط</strong>، محدودیت غذایی کمتر و امکان افزودن انسولین رگولار. آموزش بیمار: پرهیز از تخلیه سریع، پرهیز از سرفه، گریه، بلند کردن اجسام سنگین و <strong>مانور والسالوا</strong> حین اجابت مزاج، و جلوگیری از ورود هوا.<br/>
+              <strong>۳) دیالیز صفاقی مداوم و چرخه‌ای (<span class="en" dir="ltr">CCPD</span> — اسلاید ۵۸):</strong> در طول شب بیمار به دستگاه <span class="en" dir="ltr">Cycler</span> متصل شده و <strong>۳ تا ۵ تعویض اتوماتیک</strong> انجام می‌شود؛ صبح حدود <strong>۲ لیتر</strong> مایع تازه در حفره صفاق تا شب باقی می‌ماند (خواب راحت شبانه، آزادی در روز و احتمال عفونت کمتر).<br/>
+              <strong>۴) دیالیز صفاقی شبانه (<span class="en" dir="ltr">NIPD</span> — اسلاید ۵۹):</strong> <strong>۵ تا ۸ تعویض</strong> در شب با <span class="en" dir="ltr">Cycler</span> و <strong>تخلیه کامل در طول روز</strong> (شکم خشک در روز)؛ مناسب بیماران ناتوان از تحمل مایع در روز، افزایش فشار داخل شکم، کمردرد و بیماران قلبی-ریوی. بزرگ‌ترین امتیاز <span class="en" dir="ltr">CAPD/CCPD/NIPD</span> <strong>عدم وابستگی به دیگران</strong> است.
+            </p>
+            <p>
+              <strong>عوارض دیالیز صفاقی و رژیم غذایی (اسلایدهای ۶۰ تا ۶۵):</strong><br/>
+              • <strong>پریتونیت (<span class="en" dir="ltr">Peritonitis</span> — شایع‌ترین و خطرناک‌ترین عارضه):</strong> تهوع و استفراغ، درد منتشر شکمی، حساسیت برگشتی (<span class="en" dir="ltr">Rebound Tenderness</span>)، سفتی شکم و <strong>کدورت مایع تخلیه‌شده (<span class="en" dir="ltr">Cloudy Effluent</span>)</strong> ← درمان با <strong>آنتی‌بیوتیک ۱۰ تا ۱۴ روزه</strong> داخل صفاقی (<span class="en" dir="ltr">IP</span>) یا سیستمیک؛ و در موارد مقاوم خارج کردن کاتتر و انتقال به HD.<br/>
+              • <strong>سایر عوارض:</strong> نشت مایع (شروع با حجم کم)، خونریزی (در ۱–۲ روز اول طبیعی است؛ در صورت ادامه شک به <strong>پارگی روده یا مثانه</strong>)، مشکلات تنفسی (کاهش حجم مایع و پوزیشن نیمه‌نشسته)، کمردرد، درد شکمی (در ۱–۲ هفته اول طبیعی است)، یبوست، فتق، <strong>هیپرگلیسمی</strong> (جذب گلوکز از محلول دیالیز)، <strong>هیپوآلبومینمی</strong> (دفع پروتئین از صفاق ← رژیم پرپروتئین)، هیپرلیپیدمی و تغییر <span class="en" dir="ltr">Body Image</span>.<br/>
+              • <strong>رژیم غذایی در PD (اسلاید ۶۵):</strong> محدودیت کمتر از HD؛ <strong>رژیم پرپروتئین</strong>، مصرف کمتر قندهای ساده، محدودیت چربی و نمک، و رژیم فیبردار (پیشگیری از یبوست و اختلال تخلیه کاتتر).
+            </p>
+          </div>
+        `,
+        pearl: `
+          کدورت مایع خروجی (<span class="en" dir="ltr">Cloudy Dialysate</span>) همراه با درد شکم و حساسیت برگشتی نشانه کلاسیک <strong>پریتونیت</strong> (خطرناک‌ترین عارضه دیالیز صفاقی) است.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۳) و سیسیل ۲۰۲۲ (فصل ۳۰):</strong><br/>
+          • <strong>معیار آزمایشگاهی پریتونیت در PD (نکته طلایی امتحان!):</strong> شمارش گلبول‌های سفید مایع صفاقی <strong>بیش از <span class="en" dir="ltr">100/mm³</span> با حداقل ۵۰٪ نوتروفیل (<span class="en" dir="ltr">PMNs</span>)</strong> برای تشخیص پریتونیت دیالیز صفاقی کافی است (این آستانه از حد ۲۵۰ در <span class="en" dir="ltr">SBP</span> سیروتیک پایین‌تر است، زیرا دکستروز بالای مایع دیالیز رشد باکتری‌ها را تسریع می‌کند). شایع‌ترین عوامل کوکسی‌های گرم مثبت پوستی (<span class="en" dir="ltr">Staphylococcus</span>) هستند؛ در عفونت با <span class="en" dir="ltr">Pseudomonas</span> یا قارچ‌ها (<span class="en" dir="ltr">Candida</span>) <strong>خارج کردن کاتتر الزامی است</strong>.<br/>
+          • <strong>تست تعادل صفاقی (<span class="en" dir="ltr">PET</span>) و <span class="en" dir="ltr">Icodextrin</span>:</strong> در بیماران <span class="en" dir="ltr">High Transporter</span> که گلوکز را سریع جذب کرده و در توقف‌های طولانی اولترافیلتراسیون را از دست می‌دهند، استفاده از محلول کربوهیدرات غیرقابل جذب <strong>ایکودکسترین (<span class="en" dir="ltr">Icodextrin</span>)</strong> در طولانی‌ترین توقف روزانه بسیار مؤثر است.
+        `
+      },
+
+      // گام ۱۰: درسنامه ۶ (اسلایدهای ۶۶ تا ۹۴) - تمام ۷ داروی پراستفاده در بیماران دیالیزی
+      {
+        id: 10,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۶',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            مرور کامل تمام ۷ داروی پراستفاده در بیماران دیالیزی (اسلایدهای ۶۶ تا ۹۴)
+          </h2>
+          <div class="space-y-2.5 text-[13.5px] sm:text-[14px] leading-7 text-slate-700">
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong>۱. روکالترول یا کلسیتریول (<span class="en" dir="ltr">Rocaltrol / Calcitriol</span> — اسلایدهای ۶۸ تا ۷۰):</strong><br/>
+              شکل فعال ویتامین D (کپسول‌های <strong>۰.۲۵ میکروگرم</strong>) که جذب کلسیم روده را افزایش داده و ترشح <span class="en" dir="ltr">PTH</span> را کم می‌کند. همراه با غذا یا معده خالی قابل مصرف است. <strong>عوارض:</strong> سردرد، بی‌خوابی، ضعف، تهوع، یبوست، طعم فلز در دهان، خشکی دهان و بی‌اشتهایی. <strong>موارد منع مصرف:</strong> <span class="hl-mark">هیپرکلسمی و هیپرفسفاتمی</span>. <strong>تداخلات کاهنده اثر:</strong> سایمتیدین، رانیتیدین، کلستیرامین و ضدتشنج‌ها (فنی‌توئین).
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong>۲. رناژل (<span class="en" dir="ltr">Renagel / Sevelamer HCl</span> — اسلایدهای ۷۱ تا ۷۳):</strong><br/>
+              بایندر غیرکلسیمی فسفر (قرص‌های روکش‌دار سفید بیضوی <strong>۴۰۰ و ۸۰۰ میلی‌گرم</strong>) که هم‌زمان با <strong>اسیدهای صفراوی باند شده و کلسترول خون را نیز پایین می‌آورد</strong>. باید <strong>همراه غذا</strong> مصرف شده و <strong>به‌طور کامل بلعیده شود</strong>. عوارض: سردرد، تهوع، استفراغ، اسهال و افت فشار خون. <strong>تداخلات:</strong> با ضدتشنج‌ها، آنتی‌آریتمی‌ها، وارفارین و سیپروفلوکساسین تداخل دارد و باید <strong>حداقل ۱ تا ۳ ساعت فاصله</strong> رعایت شود.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#FCF6E8] border border-amber-200">
+              <strong>۳. کربنات کلسیم (<span class="en" dir="ltr">Calcium Carbonate</span> — قرص ۵۰۰ میلی‌گرم، اسلایدهای ۷۴ تا ۷۶):</strong><br/>
+              • <span class="hl-mark">قانون طلایی زمان مصرف:</span> اگر به علت <strong>اصلاح هیپوکلسمی</strong> مصرف شود باید <strong>۱ ساعت بعد از غذا</strong> میل شود؛ و اگر با هدف <strong>باند کردن و کاهش فسفر</strong> باشد باید <strong>در وسط غذا</strong> میل شود! عوارض: یبوست، تهوع، خشکی دهان و دل‌درد.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong>۴. ونوفر (<span class="en" dir="ltr">Venofer / Iron Sucrose</span> — آمپول ۱۰۰ میلی‌گرم، اسلایدهای ۷۷ تا ۷۹):</strong><br/>
+              ترکیب آهن ساکروز وریدی که توسط پرستار بخش دیالیز همراه با سرم تزریق می‌شود. <strong>عوارض:</strong> افت فشار خون، سردی، تهوع، درد مفاصل و عضلات، طعم فلزی در دهان و <strong>آنافیلاکسی</strong> (در صورت درد قفسه سینه، خس‌خس سینه یا افت BP انفوزیون فوراً قطع شود). <strong>نیاز به نگهداری در یخچال ندارد</strong> و حتماً باید در مراکز درمانی تزریق شود.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#E8F8F5]/80 border border-teal-200">
+              <strong>۵. اریتروپوئتین (<span class="en" dir="ltr">Erythropoietin / Eprex / Cinnapoietin</span> — اسلایدهای ۸۰ تا ۸۳):</strong><br/>
+              آمپول‌های <strong>۲۰۰۰، ۴۰۰۰ و ۱۰۰۰۰ واحد</strong> برای درمان کم‌خونی با تحریک مغز استخوان. <strong>عوارض:</strong> افزایش فشار خون و <strong>ترومبوز</strong> (<span class="hl-mark">میزان هموگلوبین در بیماران تحت درمان نباید از ۱۲ g/dL بیشتر شود</span>).<br/>
+              • <strong>مراقبت‌های نگهداری و تزریق:</strong> محلول را <strong>تکان ندهید</strong> (باعث غیرفعال شدن مولکول‌ها می‌شود)؛ در صورت تغییر رنگ مصرف نکنید؛ دور از نور و گرما و در <strong>یخچال (و جعبه یخ حین حمل)</strong> نگهداری شود؛ <strong>نیم ساعت قبل از مصرف در دمای اتاق</strong> قرار گیرد و از گرم کردن آن با مالش شدید میان کف دست خودداری شود.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong>۶. نفروویت (<span class="en" dir="ltr">Nephrovit</span> — اسلایدهای ۸۴ تا ۸۶):</strong><br/>
+              مولتی‌ویتامین مخصوص بیماران کلیوی (فاقد قند) شامل ویتامین‌های محلول در آب (<span class="en" dir="ltr">B1, B2, B3, B5, B6, B12, C</span>، بیوتین، اسید فولیک) و روی (<span class="en" dir="ltr">Zinc</span>) جهت جبران محدودیت غذایی و دفع حین دیالیز.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong>۷. سیناکلست (<span class="en" dir="ltr">Cinacalcet / Paracalcet</span> — اسلایدهای ۸۷ تا ۹۴):</strong><br/>
+              داروی اختصاصی‌تر (<span class="en" dir="ltr">Calcimimetic</span>) برای درمان <span class="en" dir="ltr">PTH</span> بالا. <span class="hl-mark">این دارو فقط در صورت کلسیم خون بالاتر از ۸.۴ mg/dL تجویز می‌شود</span> و در هیپوکلسمی ممنوع است. <strong>عوارض:</strong> <strong>بیماری استخوانی آدینامیک (<span class="en" dir="ltr">Adynamic Bone Disease</span>)</strong>، هیپوکلسمی و تهوع شایع.
+            </div>
+          </div>
+        `,
+        pearl: `
+          کربنات کلسیم اگر <strong>وسط غذا</strong> خورده شود فسفر غذا را باند می‌کند، اما اگر <strong>۱ ساعت بعد از غذا</strong> خورده شود جذب شده و کلسیم خون را بالا می‌برد!
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۲):</strong><br/>
+          • <strong>هدف هموگلوبین و <span class="en" dir="ltr">HIF-PHIs</span>:</strong> در کارآزمایی‌های بالینی، رساندن هموگلوبین به بالای <span class="en" dir="ltr">12–13 g/dL</span> با <span class="en" dir="ltr">ESA</span> خطر سکته مغزی، ترومبوز دسترسی عروقی و مرگ‌ومیر را افزایش داده است؛ بنابراین هدف درمانی <span class="en" dir="ltr">10–11.5 g/dL</span> است. همچنین دسته دارویی جدید <strong>مهارکننده‌های پرولیل هیدروکسیلاز فاکتور القاشونده با هیپوکسی (<span class="en" dir="ltr">HIF-PHIs</span>)</strong> با افزایش تولید درون‌زای اریتروپوئتین و بهبود جذب آهن روده معرفی شده‌اند.<br/>
+          • <strong>هدف <span class="en" dir="ltr">PTH</span> و کلسیفیلاکسی:</strong> طبق راهنمای <span class="en" dir="ltr">KDOQI/KDIGO</span>، سطح هدف <span class="en" dir="ltr">PTH</span> در بیماران دیالیزی <strong>۲ تا ۹ برابر حد بالای نرمال</strong> است تا از سرکوب بیش‌ازحد <span class="en" dir="ltr">PTH</span> و بروز <strong>بیماری استخوانی آدینامیک</strong> و کلسیفیکاسیون عروقی جلوگیری شود. همچنین در بیماران دیالیزی مصرف <strong>وارفارین</strong> به دلیل مهار پروتئین <span class="en" dir="ltr">Matrix GLA</span> یک عامل خطر مهم برای نکروز دردناک پوستی یا <strong>کلسیفیلاکسی (<span class="en" dir="ltr">Calciphylaxis</span>)</strong> است.
+        `
+      },
+
+      // گام ۱۱: دسته‌بندی سناریوها + جواب کیس اول درس
+      {
+        id: 11,
+        type: 'classify',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دسته‌بندی سناریوها',
+        needsAction: true,
+        question: `
+          هر کدوم از این ۴ سناریوی بالینی رو به اقدام یا روش درمانی صحیح وصل کن:
+        `,
+        catA: 'گزینه اول',
+        catB: 'گزینه دوم',
+        items: [
+          {
+            id: 'd1',
+            title: 'بیمار دیالیزی با فسفر سرم ۷.۲ mg/dL و کلسیم سرم ۱۰.۴ mg/dL',
+            sub: 'نیازمند بایندر فسفر بدون ایجاد هیپرکلسمی',
+            labelA: 'رناژل (Sevelamer) همراه غذا',
+            labelB: 'روکالترول (Calcitriol)',
+            correct: 'A',
+            explain: 'در هیپرکلسمی و هیپرفسفاتمی، کلسیتریول ممنوع است و رناژل (بایندر غیرکلسیمی فسفر) انتخاب صحیح است.'
+          },
+          {
+            id: 'd2',
+            title: 'بیمار دیالیز صفاقی که دچار کمردرد شدید و نشت مایع به دلیل فشار بالای داخل شکم در روز شده است',
+            sub: 'نیازمند شکم خشک در طول روز و تبادل خودکار شبانه',
+            labelA: 'دیالیز صفاقی شبانه (NIPD)',
+            labelB: 'دیالیز صفاقی سرپایی (CAPD)',
+            correct: 'A',
+            explain: 'در NIPD تعویض‌ها با دستگاه Cycler در شب انجام می‌شود و در طول روز هیچ مایعی در شکم باقی نمی‌ماند.'
+          },
+          {
+            id: 'd3',
+            title: 'بیمار دچار هیپرولمی شدید و ادم ریه که نیازمند برداشت سریع مایع بدون جریان مایع دیالیز است',
+            sub: 'هدف: اولترافیلتراسیون خالص با فشار هیدرواستاتیک',
+            labelA: 'همودیالیز خشک / Iso UF (دکمه Bypass)',
+            labelB: 'شروع فوری اپرکس وریدی',
+            correct: 'A',
+            explain: 'فشار دادن دکمه Iso UF یا Bypass باعث اولترافیلتراسیون ایزوله بدون جریان دیالیزات و رفع سریع ادم ریه می‌شود.'
+          },
+          {
+            id: 'd4',
+            title: 'بیمار تحت دیالیز صفاقی با درد منتشر شکم، تب، حساسیت برگشتی و کدورت مایع تخلیه‌شده',
+            sub: 'شایع‌ترین و خطرناک‌ترین عارضه دیالیز صفاقی',
+            labelA: 'پریتونیت (آنتی‌بیوتیک ۱۰–۱۴ روزه IP)',
+            labelB: 'خونریزی طبیعی ۴۸ ساعت اول',
+            correct: 'A',
+            explain: 'کدورت مایع خروجی همراه با درد شکم و ریباند تندرنس نشانه قطعی پریتونیت است.'
+          }
+        ],
+        caseResolution: `
+          حالا هر دو بخش معمای <strong>کیس اول درس</strong> کاملاً روشن شد:<br/>
+          <strong>۱) بیمار اول (سندرم عدم تعادل دیالیز — <span class="en" dir="ltr">Dialysis Disequilibrium Syndrome</span>):</strong> کاهش بسیار سریع اوره خون در اولین جلسه همودیالیز با دور پمپ بالا، گرادیان اسمزی بین پلاسما و سلول‌های مغز (که اوره از آن‌ها کندتر خارج می‌شود) ایجاد کرده و منجر به <strong>ادم مغزی</strong>، سردرد، افزایش فشار خون و تشنج شده است (درمان: توقف دیالیز، محلول هیپرتونیک/مانیتول، دگزامتازون و ضدتشنج).<br/>
+          <strong>۲) بیمار دوم (آمبولی هوا — <span class="en" dir="ltr">Air Embolism</span>):</strong> توقف فوری دیالیز و قرار دادن بیمار در پوزیشن <strong>پهلوی چپ همراه با سر پایین و پاهای بالا (<span class="en" dir="ltr">Left Lateral Decubitus + Trendelenburg</span>)</strong> باعث می‌شود حباب‌های هوا به دلیل سبک‌تر بودن به سمت بالا حرکت کرده و در <strong>رأس بطن راست (<span class="en" dir="ltr">RV Apex</span>)</strong> به دام بیفتند و وارد شریان ریوی نشوند.
+        `
+      },
+
+      // گام ۱۲: جمع‌بندی جاخالی
+      {
+        id: 12,
+        type: 'summary',
+        pillColor: 'bg-[#148F77]',
+        badge: 'جمع‌بندی',
+        needsAction: true,
+        title: 'خلاصه این مفهوم؛ جاهای خالی با خودته:',
+        sentences: [
+          {
+            id: 's1',
+            parts: [
+              'در همودیالیز، نسبت ترکیب محلول غلیظ دیالیز با آب تصفیه‌شده شهری ',
+              { blankId: 'b1', correct: '۱ به ۳۴', options: ['۱ به ۳۴', '۱ به ۱۰'] },
+              ' و افزایش وزن مجاز بیمار بین دو جلسه حداکثر ',
+              { blankId: 'b2', correct: '۱.۵ کیلوگرم', options: ['۱.۵ کیلوگرم', '۴ کیلوگرم'] },
+              ' است.'
+            ]
+          },
+          {
+            id: 's2',
+            parts: [
+              'حداقل فاصله بین سوزن شریانی و وریدی در فیستول شریانی-وریدی باید ',
+              { blankId: 'b3', correct: '۸ سانتی‌متر', options: ['۸ سانتی‌متر', '۲ سانتی‌متر'] },
+              ' و فاصله ورود سوزن‌ها از محل آناستوموز فیستول ',
+              { blankId: 'b4', correct: '۵ تا ۱۰ سانتی‌متر', options: ['۵ تا ۱۰ سانتی‌متر', '۱ سانتی‌متر'] },
+              ' باشد.'
+            ]
+          },
+          {
+            id: 's3',
+            parts: [
+              'داروی سیناکلست (Cinacalcet) تنها زمانی برای درمان PTH بالا تجویز می‌شود که کلسیم خون بالاتر از ',
+              { blankId: 'b5', correct: '۸.۴ mg/dL', options: ['۸.۴ mg/dL', '۶.۵ mg/dL'] },
+              ' باشد.'
+            ]
+          }
+        ]
+      },
+
+      // گام ۱۳: مرور فلش‌کارت پایانی (۸ کارت)
+      {
+        id: 13,
+        type: 'flashcards',
+        pillColor: 'bg-[#148F77]',
+        badge: 'مرور فلش‌کارت',
+        needsAction: false,
+        cards: [
+          {
+            statement: 'مایع دیالیز مورد استفاده در همودیالیز کاملاً استریل است، در حالی که مایع دیالیز صفاقی نیازی به استریل بودن ندارد.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: دقیقاً برعکس است؛ مایع همودیالیز استریل نیست (با آب تصفیه‌شده شهری ۱ به ۳۴ ترکیب می‌شود)، اما مایع دیالیز صفاقی چون مستقیماً وارد حفره صفاق می‌شود باید <strong>کاملاً استریل</strong> باشد.',
+            tags: ['مقایسه HD و PD', 'مبانی دیالیز']
+          },
+          {
+            statement: 'تجویز قرص زیرزبانی TNG درست قبل از شروع همودیالیز در بیماران با سابقه آنژین صدری به پیشگیری از درد قفسه سینه حین دیالیز کمک می‌کند.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! طبق اسلاید ۴۴، در بیماران با سابقه آنژین صدری مصرف یک قرص زیرزبانی TNG درست قبل از شروع همودیالیز توصیه می‌شود.',
+            tags: ['عوارض همودیالیز', 'آنژین صدری']
+          },
+          {
+            statement: 'در هنگام تزریق وریدی ونوفر (Iron Sucrose)، در صورت بروز درد قفسه سینه، خس‌خس سینه یا افت فشار خون باید انفوزیون دارو فوراً قطع شود.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! ونوفر می‌تواند باعث واکنش آنافیلاکتیک شود و نیاز به نگهداری در یخچال ندارد.',
+            tags: ['داروهای دیالیز', 'ونوفر']
+          },
+          {
+            statement: 'آمپول اریتروپوئتین (اپرکس) را باید قبل از تزریق به شدت تکان داد و با مالش سریع بین کف دست گرم کرد تا بهتر جذب شود.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: تکان دادن ویال و مالش شدید بین کف دست باعث غیرفعال شدن مولکول‌های اریتروپوئتین می‌شود؛ باید نیم ساعت قبل از تزریق در دمای اتاق قرار گیرد و هموگلوبین بیمار از ۱۲ g/dL بالاتر نرود.',
+            tags: ['اپرکس', 'مراقبت دارویی']
+          },
+          {
+            statement: 'استفاده از کاتتر ورید فمورال برای دسترسی اورژانسی همودیالیز بیش از ۲ بار ممنوع است و در بیماران پیوند کلیه کنترااندیکه می‌باشد.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! کاتتر فمورال به دلیل خطر بالای عفونت و ترومبوز بیش از ۲ بار مجاز نیست.',
+            tags: ['دسترسی عروقی', 'کاتتر فمورال']
+          },
+          {
+            statement: 'اگر قرص کربنات کلسیم با هدف کاهش فسفر خون تجویز شود باید ۱ ساعت بعد از غذا مصرف شود.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: برای کاهش فسفر باید <strong>در وسط غذا</strong> مصرف شود تا با فسفر غذا باند شود؛ مصرف ۱ ساعت بعد از غذا برای اصلاح کمبود کلسیم است.',
+            tags: ['کربنات کلسیم', 'زمان مصرف دارو']
+          },
+          {
+            statement: 'در دیالیز صفاقی، مشاهده مایع تخلیه‌شده صورتی یا خونی در ۱ تا ۲ روز اول شروع دیالیز طبیعی است اما تداوم آن مطرح‌کننده پارگی روده یا مثانه است.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! طبق اسلاید ۶۲، خونریزی خفیف در ۴۸ ساعت اول طبیعی است و پس از آن خودبه‌خود متوقف می‌شود.',
+            tags: ['دیالیز صفاقی', 'عوارض PD']
+          },
+          {
+            statement: 'در سندرم آب سنگین (Hard Water Syndrome)، وجود مقادیر بالای کلسیم، منیزیم و آلومینیوم در آب تصفیه‌نشده باعث تهوع، افزایش فشار خون و تشنج می‌شود.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! پیشگیری آن با تصفیه صحیح آب شهری (دیونیزاسیون و اسمز معکوس) انجام می‌شود.',
+            tags: ['سندرم آب سنگین', 'تصفیه آب']
+          }
+        ]
+      }
+    ];
+
+    // وضعیت برنامه
+    const state = {
+      unlocked: 1,
+      unifiedView: false,
+      quiz4: { picked: null, conf: null },
+      twoCases6: { picked: null },
+      spotError8: { picked: null },
+      classify11: { picks: {}, checked: false },
+      blanks12: {},
+      flashcard13: { idx: 0, answers: {} }
+    };
+
+    function toFa(num) {
+      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, x => d[x]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function isStepDone() {
+      const current = STEPS[state.unlocked - 1];
+      if (!current || !current.needsAction) return true;
+      if (current.id === 4) return Boolean(state.quiz4.picked && state.quiz4.conf);
+      if (current.id === 6) return Boolean(state.twoCases6.picked);
+      if (current.id === 8) return Boolean(state.spotError8.picked);
+      if (current.id === 11) return Boolean(state.classify11.checked);
+      if (current.id === 12) return Object.keys(state.blanks12).length >= 5;
+      return true;
+    }
+
+    function updateTopAndBottom() {
+      const pills = document.getElementById('progressPills');
+      const badge = document.getElementById('stepBadge');
+      if (badge) badge.textContent = `${toFa(state.unlocked)}/${toFa(STEPS.length)}`;
+
+      pills.innerHTML = STEPS.map((s, idx) => {
+        const active = idx < state.unlocked;
+        const cls = active ? s.pillColor : 'bg-[#DCEAE6]';
+        return `
+          <button type="button"
+            onclick="jumpToStep(${idx})"
+            title="گام ${toFa(idx + 1)}: ${s.badge}"
+            aria-label="گام ${toFa(idx + 1)}"
+            style="height: 6px;"
+            class="flex-1 rounded-full transition-all duration-300 ${cls} ${active ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}">
+          </button>
+        `;
+      }).join('');
+
+      const btn = document.getElementById('btnContinue');
+      const bar = document.getElementById('bottomBar');
+
+      if (state.unifiedView) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const ready = isStepDone();
+      btn.disabled = !ready;
+
+      if (state.unlocked >= STEPS.length) {
+        btn.textContent = 'مشاهده نمای یکپارچه جزوه (شب امتحان)';
+        btn.disabled = false;
+      } else {
+        btn.textContent = 'ادامه';
+      }
+    }
+
+    function jumpToStep(idx) {
+      if (idx >= state.unlocked && !state.unifiedView) return;
+      const el = document.getElementById(`card-step-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleContinue() {
+      if (state.unlocked >= STEPS.length) {
+        toggleStudyMode(true);
+        return;
+      }
+      if (!isStepDone()) return;
+
+      const nextIdx = state.unlocked;
+      state.unlocked += 1;
+      renderAll(nextIdx);
+
+      requestAnimationFrame(() => {
+        setTimeout(() => jumpToStep(nextIdx), 70);
+      });
+    }
+
+    function renderStepHeader(step) {
+      if (step.type === 'case') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-full bg-teal-900/10 text-[#183B37] flex items-center justify-center text-xs font-black">؟</span>
+            <span class="text-xs font-extrabold text-[#183B37]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'lesson') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2.5 px-1">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-[#F39C12] flex items-center justify-center text-xs">📖</span>
+            <span class="text-xs font-extrabold text-[#D97706]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'summary' || step.type === 'flashcards') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-lg bg-teal-100 text-[#148F77] flex items-center justify-center text-xs">${step.type === 'summary' ? '✏️' : '🃏'}</span>
+            <span class="text-xs font-extrabold text-[#148F77]">${step.badge}</span>
+          </div>
+        `;
+      }
+      const icons = {
+        quiz: '💡',
+        two_cases: '⚖️',
+        spot_error: '🔍',
+        classify: '🗂️'
+      };
+      return `
+        <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+          <span class="w-6 h-6 rounded-lg bg-purple-100 text-[#8E44AD] flex items-center justify-center text-xs">${icons[step.type] || '💡'}</span>
+          <span class="text-xs font-extrabold text-[#8E44AD]">${step.badge}</span>
+        </div>
+      `;
+    }
+
+    function buildCardHtml(step, idx, isNew, isUnified) {
+      const anim = (isNew && !isUnified) ? 'card-enter' : '';
+      const headerHtml = renderStepHeader(step);
+
+      // ۱. کیس بالینی آغازین
+      if (step.type === 'case') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="case-dark-card relative overflow-hidden bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-lg">
+              <div aria-hidden="true" class="absolute -top-3 -right-2 text-[115px] font-black text-white/[0.06] leading-none pointer-events-none select-none">؟</div>
+              <div class="relative z-10">
+                <div class="text-xs font-extrabold text-amber-300 mb-3">${step.prompt}</div>
+                ${step.html}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ۲. درسنامه + نکته + باکس توضیحات اضافه تر
+      if (step.type === 'lesson') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card relative p-5 sm:p-6 pt-7">
+              <span class="absolute -top-3 left-5 bg-[#F39C12] text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm">
+                نکته
+              </span>
+              <div>${step.html}</div>
+
+              ${step.pearl ? `
+                <div class="mt-4 bg-[#FCF6E8] border border-[#F3E5C8] rounded-2xl p-3.5 flex items-start gap-2.5">
+                  <span class="text-amber-600 text-base mt-0.5 shrink-0">💡</span>
+                  <p class="text-[13.5px] leading-7 text-amber-950/95 font-medium m-0">${step.pearl}</p>
+                </div>
+              ` : ''}
+
+              ${step.extraInfo ? `
+                <div class="extra-ref-box">
+                  <div class="inline-flex items-center gap-1.5 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                    <span>📚</span>
+                    <span>توضیحات اضافه تر (طبق هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)</span>
+                  </div>
+                  <p class="text-[13px] sm:text-[13.5px] leading-7 text-slate-800 m-0">${step.extraInfo}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۳. حدس بزن
+      if (step.type === 'quiz') {
+        const chosen = isUnified ? step.correctId : state.quiz4.picked;
+        const conf = isUnified ? 'sure' : state.quiz4.conf;
+        const showFb = Boolean(chosen && conf);
+        const isRight = chosen === step.correctId;
+
+        const opts = step.options.map((o, i) => {
+          const isPicked = chosen === o.id;
+          let box = 'border-slate-200 bg-white text-slate-800 hover:border-teal-400';
+          let num = 'bg-slate-100 text-slate-500 border-slate-200';
+
+          if (showFb) {
+            if (o.id === step.correctId) {
+              box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+              num = 'bg-[#148F77] text-white border-[#148F77]';
+            } else if (isPicked) {
+              box = 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              num = 'bg-[#C0392B] text-white border-[#C0392B]';
+            } else {
+              box = 'border-slate-200/70 bg-slate-50/70 text-slate-400';
+            }
+          } else if (isPicked) {
+            box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+            num = 'bg-[#148F77] text-white border-[#148F77]';
+          }
+
+          return `
+            <button type="button" onclick="pickQuizOpt('${o.id}')"
+              class="min-h-[48px] w-full text-right p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 cursor-pointer ${box}">
+              <span class="text-[14.5px] leading-7">${o.text}</span>
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${num}">
+                ${toFa(i + 1)}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-2.5">${opts}</div>
+
+              ${(chosen && !isUnified) ? `
+                <div class="grid grid-cols-2 gap-2.5 mt-3.5 card-enter">
+                  <button type="button" onclick="pickQuizConf('sure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer bg-[#148F77] text-white shadow-xs">
+                    <span>✓</span>
+                    <span>مطمئنم</span>
+                  </button>
+                  <button type="button" onclick="pickQuizConf('unsure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold border flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                      conf === 'unsure' ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }">
+                    <span class="w-4 h-4 rounded-full border border-current inline-flex items-center justify-center text-[10px]">؟</span>
+                    <span>شک دارم</span>
+                  </button>
+                </div>
+              ` : ''}
+
+              ${showFb ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۴. دو کیس، یه تفاوت
+      if (step.type === 'two_cases') {
+        const picked = isUnified ? step.correctId : state.twoCases6.picked;
+        const isRight = picked === step.correctId;
+
+        const clsA = picked
+          ? (step.correctId === 'A' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'A' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        const clsB = picked
+          ? (step.correctId === 'B' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'B' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="pickTwoCase('A')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsA}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseA.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseA.text}</span>
+                </button>
+                <button type="button" onclick="pickTwoCase('B')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsB}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseB.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseB.text}</span>
+                </button>
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${step.feedbackTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${step.feedbackBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۵. غلط رو پیدا کن
+      if (step.type === 'spot_error') {
+        const picked = isUnified ? 'err1' : state.spotError8.picked;
+        const targetSeg = step.segments.find(s => s.id === picked);
+        const isRight = targetSeg && targetSeg.isErr;
+
+        const inlineHtml = step.segments.map(s => {
+          if (s.kind === 'text') return s.text;
+          let cls = 'err-tag';
+          if (picked) {
+            if (s.isErr) cls += ' tag-right';
+            else if (s.id === picked) cls += ' tag-wrong';
+          }
+          return `<button type="button" onclick="pickSpotErr('${s.id}')" class="${cls}">${s.text}</button>`;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-1">${step.question}</p>
+              <p class="text-xs font-semibold text-slate-500 mb-4">${step.instruction}</p>
+
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs">
+                <div class="text-[14.5px] leading-9 text-slate-800">${inlineHtml}</div>
+                ${picked ? `
+                  <div class="mt-3.5 pt-3 border-t border-dashed border-slate-300 text-[13.5px] leading-7 text-slate-700 font-semibold card-enter">
+                    ${step.correction}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۶. دسته‌بندی سناریوها + جواب کیس اول درس
+      if (step.type === 'classify') {
+        const checked = isUnified ? true : state.classify11.checked;
+
+        const itemsHtml = step.items.map(it => {
+          const p = isUnified ? it.correct : state.classify11.picks[it.id];
+          const ok = checked && p === it.correct;
+          const wrap = checked
+            ? (ok ? 'bg-[#E8F8F5] border-[#52B79F]' : 'bg-[#FDEDEC] border-[#C0392B]')
+            : 'bg-white border-slate-200/90';
+
+          const btnA = checked
+            ? (it.correct === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'A' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          const btnB = checked
+            ? (it.correct === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'B' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          return `
+            <div class="rounded-2xl border p-3.5 transition-all shadow-2xs ${wrap}">
+              <div class="text-sm font-extrabold text-slate-900 mb-0.5">${it.title}</div>
+              <div class="text-xs text-slate-500 mb-3">${it.sub}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="pickClassify('${it.id}', 'A')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnA}">
+                  ${it.labelA}
+                </button>
+                <button type="button" onclick="pickClassify('${it.id}', 'B')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnB}">
+                  ${it.labelB}
+                </button>
+              </div>
+              ${checked ? `
+                <div class="mt-2.5 pt-2.5 border-t border-dashed border-slate-300/80 text-xs leading-6 text-slate-800 font-semibold">
+                  ${it.explain}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-3">${itemsHtml}</div>
+
+              ${!isUnified ? `
+                <button type="button" onclick="checkClassify()"
+                  class="min-h-[48px] w-full mt-4 py-2.5 rounded-full border-2 border-[#148F77] text-[#148F77] hover:bg-[#E8F8F5] text-sm font-extrabold transition cursor-pointer">
+                  بررسی
+                </button>
+              ` : ''}
+
+              ${checked ? `
+                <div class="mt-4 rounded-2xl bg-[#E8F8F5] border border-[#8AD3C5] p-4 text-teal-950 card-enter">
+                  <div class="text-xs font-extrabold text-[#148F77] mb-1">جواب کیس اول درس</div>
+                  <p class="text-[13.5px] leading-7 font-medium m-0">${step.caseResolution}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۷. جمع‌بندی جاخالی
+      if (step.type === 'summary') {
+        const sentencesHtml = step.sentences.map((sent, sIdx) => {
+          const blanksMeta = [];
+          const renderedSentence = sent.parts.map(p => {
+            if (typeof p === 'string') return p;
+            blanksMeta.push(p);
+            const val = isUnified ? p.correct : state.blanks12[p.blankId];
+            const ok = val === p.correct;
+            const cls = val
+              ? (ok ? 'bg-[#E8F8F5] text-[#148F77] border-[#148F77]' : 'bg-[#FDEDEC] text-[#C0392B] border-[#C0392B]')
+              : 'text-[#B45309] border-[#B45309]';
+            return `<span class="inline-block min-w-[96px] text-center border-b-2 border-dashed px-2 mx-1 rounded-md font-extrabold ${cls}">${val || '؟'}</span>`;
+          }).join('');
+
+          const optionGroupsHtml = blanksMeta.map((b, bIdx) => {
+            const val = isUnified ? b.correct : state.blanks12[b.blankId];
+            const buttons = b.options.map(opt => {
+              const sel = val === opt;
+              const ok = opt === b.correct;
+              let cls = 'border-slate-200 bg-white text-slate-700 hover:border-teal-400';
+              if (sel) {
+                cls = ok
+                  ? 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-extrabold'
+                  : 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              }
+              return `
+                <button type="button" onclick="pickBlank('${b.blankId}', '${opt}')"
+                  class="min-h-[48px] flex-1 text-right px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${cls}">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${sel ? (ok ? 'bg-[#148F77]' : 'bg-[#C0392B]') : 'bg-slate-300'}"></span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('');
+
+            return `
+              <div class="mt-2">
+                ${blanksMeta.length > 1 ? `<div class="text-[11px] font-bold text-slate-400 mb-1">جای خالی ${toFa(bIdx + 1)}:</div>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${buttons}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="${sIdx > 0 ? 'pt-4 mt-4 border-t border-slate-100' : ''}">
+              <div class="flex items-start gap-2.5 mb-2.5">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0 mt-1">
+                  ${toFa(sIdx + 1)}
+                </span>
+                <p class="text-[14.5px] font-bold text-slate-900 leading-8 m-0">${renderedSentence}</p>
+              </div>
+              <div class="pr-8">${optionGroupsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 mb-4">${step.title}</p>
+              ${sentencesHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۸. مرور فلش‌کارت پایانی
+      if (step.type === 'flashcards') {
+        if (isUnified) {
+          const list = step.cards.map((fc, fi) => `
+            <div class="p-3.5 rounded-2xl border ${fc.isTrue ? 'bg-[#E8F8F5]/70 border-[#8AD3C5]' : 'bg-[#FDEDEC]/70 border-[#C0392B]/50'}">
+              <div class="text-xs font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'} mb-1">
+                کارت ${toFa(fi + 1)}: ${fc.isTrue ? '✓ جمله صحیح' : '✕ جمله غلط'}
+              </div>
+              <div class="text-sm font-bold text-slate-900 mb-1">${fc.statement}</div>
+              <div class="text-xs leading-6 text-slate-700">${fc.explanation}</div>
+            </div>
+          `).join('');
+
+          return `
+            <div id="card-step-${idx}" class="scroll-mt-24">
+              ${headerHtml}
+              <div class="helix-card p-5 sm:p-6 space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">🃏 مرور سریع فلش‌کارت‌های شب امتحان</h3>
+                ${list}
+              </div>
+            </div>
+          `;
+        }
+
+        const fIdx = state.flashcard13.idx;
+        const fc = step.cards[fIdx];
+        const ans = state.flashcard13.answers[fIdx];
+        const done = Boolean(ans);
+        const right = (ans === 'true' && fc.isTrue) || (ans === 'false' && !fc.isTrue);
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6 min-h-[260px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold text-slate-400">مرور فعال حافظه</span>
+                  <span class="bg-slate-100 text-slate-600 text-xs font-extrabold px-3 py-1 rounded-lg">
+                    کارت ${toFa(fIdx + 1)} از ${toFa(step.cards.length)}
+                  </span>
+                </div>
+
+                <p class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 leading-8 text-center my-4">
+                  ${fc.statement}
+                </p>
+
+                ${done ? `
+                  <div class="mt-4 pt-3.5 border-t border-slate-100 card-enter">
+                    <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                      <span class="text-sm font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                        ${fc.isTrue ? 'این جمله درسته!' : 'این جمله غلطه!'}
+                      </span>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md ${
+                        ans === 'idk'
+                          ? 'bg-sky-100 text-sky-800'
+                          : (right ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')
+                      }">
+                        ${ans === 'idk' ? '؟ نمی‌دونستم' : (right ? '✓ درست گفتی' : '✕ اشتباه گفتی')}
+                      </span>
+                    </div>
+                    <p class="text-[13.5px] leading-7 text-slate-700 font-medium m-0">${fc.explanation}</p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center justify-end gap-1.5 mt-5 pt-3 border-t border-slate-100">
+                ${fc.tags.map(t => `<span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2.5 py-1 rounded-md">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            ${!done ? `
+              <div class="grid grid-cols-3 gap-2.5 mt-3">
+                <button type="button" onclick="answerFlashcard('false')"
+                  class="min-h-[54px] bg-[#FDEDEC] hover:bg-rose-200/80 text-[#922B21] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#C0392B] text-white flex items-center justify-center text-xs">✕</span>
+                  <span>غلطه</span>
+                </button>
+                <button type="button" onclick="answerFlashcard('idk')"
+                  class="min-h-[54px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#075985] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#0284C7] text-white flex items-center justify-center text-xs">؟</span>
+                  <span>نمی‌دونم</span>
+                </button>
+                <button type="button" onclick="answerFlashcard('true')"
+                  class="min-h-[54px] bg-[#E8F8F5] hover:bg-emerald-200/80 text-[#0E6251] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#148F77] text-white flex items-center justify-center text-xs">✓</span>
+                  <span>درسته</span>
+                </button>
+              </div>
+            ` : `
+              <button type="button" onclick="nextFlashcard()"
+                class="min-h-[52px] w-full mt-3 py-3.5 rounded-2xl bg-[#F39C12] hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-98 cursor-pointer">
+                ${fIdx < step.cards.length - 1 ? 'فهمیدم ← کارت بعدی' : 'فهمیدم ← مرور مجدد کارت‌ها'}
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function dotsSeparator() {
+      return `
+        <div class="flex items-center justify-center gap-1.5 py-4" aria-hidden="true">
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+        </div>
+      `;
+    }
+
+    // رندر فید عمودی پیش‌رونده یا نمای یکپارچه شب امتحان (همراه با ۳ جدول مقایسه جامع)
+    function renderAll(newIdx = -1) {
+      const root = document.getElementById('contentRoot');
+
+      if (state.unifiedView) {
+        const unifiedTables = `
+          <div class="helix-card p-5 mb-5 border-2 border-[#148F77]/30 space-y-5">
+            <!-- جدول ۱: مقایسه ۴ روش دسترسی به گردش خون در همودیالیز -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                📊 جدول ۱: مقایسه جامع ۴ روش دسترسی عروقی در همودیالیز (اسلایدهای ۱۹ تا ۲۷ + هاریسون ۲۰۲۵)
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#148F77]">روش دسترسی</th>
+                      <th class="p-2.5">زمان آماده‌سازی و عمر مفید</th>
+                      <th class="p-2.5">موارد مصرف و منع مصرف</th>
+                      <th class="p-2.5 bg-slate-800">عوارض و مراقبت‌های کلیدی</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۱. فیستول شریانی-وریدی<br/><span class="en" dir="ltr">AVF (Brescia-Cimino)</span></td>
+                      <td class="p-2.5">آماده‌سازی: <strong>۳ تا ۶ هفته قبل</strong><br/>عمر: <strong>۵ تا ۷ سال</strong> (بهترین)</td>
+                      <td class="p-2.5">انتخاب اول؛ نامناسب در آترواسکلروز شدید، دیابت با عروق باریک</td>
+                      <td class="p-2.5">شایع‌ترین عارضه: <strong>ترومبوز</strong>؛ ممنوعیت BP/خون‌گیری/IV در آن دست؛ سمع هر ۴ ساعت؛ فاصله سوزن‌ها ≥ ۸ cm</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۲. گرافت شریانی-وریدی<br/><span class="en" dir="ltr">AVG</span></td>
+                      <td class="p-2.5">قابل استفاده: <strong>پس از ۲ هفته</strong><br/>(رابط بیولوژیک یا مصنوعی)</td>
+                      <td class="p-2.5">مناسب بیماران دیابتی و آترواسکلروتیک؛ ساعد، بازو یا فوقانی ران</td>
+                      <td class="p-2.5">عفونت، ترومبوز، تشکیل لخته، آنوریسم؛ ورود سوزن راحت‌تر است</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۳. کاتتر ورید ساب‌کلاوین<br/><span class="en" dir="ltr">Subclavian Catheter</span></td>
+                      <td class="p-2.5">فوری؛ مدت استفاده: <strong>۴ تا ۶ هفته</strong></td>
+                      <td class="p-2.5">ممنوع در تنگی ساب‌کلاوین، ترومبوز ژوگولار، آمفیزم، شکستگی ترقوه</td>
+                      <td class="p-2.5"><strong>CXR اجباری قبل از HD</strong>؛ خطر پنوموتوراکس، آمبولی هوا و <strong>تنگی ورید مرکزی</strong> (در هاریسون ژوگولار راست ارجح است)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۴. کاتتر ورید فمورال<br/><span class="en" dir="ltr">Femoral Catheter</span></td>
+                      <td class="p-2.5">فوری / اورژانسی؛ <strong>بیش از ۲ بار ممنوع</strong></td>
+                      <td class="p-2.5"><strong>ممنوع در بیماران با پیوند کلیه</strong>؛ محدودیت حرکت مفصل ران</td>
+                      <td class="p-2.5">دسترسی آسان‌تر از ساب‌کلاوین ولی شانس عفونت بالا و درد/ناراحتی</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- جدول ۲: خلاصه اورژانس‌ها و عوارض حاد همودیالیز -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                🚨 جدول ۲: خلاصه اورژانس‌ها و عوارض حاد همودیالیز و اقدام فوری
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#C0392B]">عارضه حاد</th>
+                      <th class="p-2.5">علت و نشانه شاخص</th>
+                      <th class="p-2.5 bg-slate-800">اقدام اورژانسی و پیشگیری</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">هیپوتانسیون<br/>(شایع‌ترین عارضه حاد)</td>
+                      <td class="p-2.5">برداشت زیاد مایع، داروهای BP، دیالیزات کم‌سدیم یا گرم</td>
+                      <td class="p-2.5">بالا بردن پاها ۳۰ درجه، ۱۰۰–۵۰۰ mL نرمال سالین، کاهش UFR؛ پیشگیری: دمای ۳۴–۳۶°C، عدم مصرف غذا حین HD</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">سندرم عدم تعادل (<span class="en" dir="ltr">DDS</span>)</td>
+                      <td class="p-2.5">کاهش سریع اوره در جلسات اول ← ادم مغزی، سردرد، <strong>↑ BP</strong>، تشنج</td>
+                      <td class="p-2.5">توقف دیالیز، محلول هیپرتونیک/مانیتول، دگزامتازون، ضدتشنج؛ پیشگیری: زمان کوتاه، دور پمپ کم، Na 145–155، جریان همسو</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">آمبولی هوا (<span class="en" dir="ltr">Air Embolism</span>)</td>
+                      <td class="p-2.5">ورود هوا به مدار ← درد قفسه سینه، سرفه، تنگی نفس، سیانوز، شوک</td>
+                      <td class="p-2.5 font-bold text-rose-800">توقف فوری دیالیز، پوزیشن <strong>پهلوی چپ + سر پایین و پاها بالا (<span class="en" dir="ltr">Trendelenburg</span>)</strong>، اکسیژن ۱۰۰٪</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">همولیز (<span class="en" dir="ltr">Hemolysis</span>)</td>
+                      <td class="p-2.5">تماس با وایتکس/فرمالین یا گرمای زیاد محلول ← <strong>خون صورتی در مدار</strong></td>
+                      <td class="p-2.5">قطع فوری دیالیز (عدم بازگرداندن خون همولیزشده)، تعویض محلول و تنظیم ترموستات</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">سندرم اولین استفاده</td>
+                      <td class="p-2.5">حساسیت به <strong>اکسید اتیلن</strong> صافی نو ← خارش، دیسترس تنفسی، آنافیلاکسی</td>
+                      <td class="p-2.5">پیشگیری با پرایم کردن صافی؛ در صورت بروز، تعویض صافی و درمان آنافیلاکسی</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- جدول ۳: راهنمای سریع ۷ داروی پراستفاده در بیماران دیالیزی -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                💊 جدول ۳: راهنمای سریع ۷ داروی پراستفاده در بیماران دیالیزی
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#148F77]">نام دارو و دوز</th>
+                      <th class="p-2.5">کاربرد اصلی</th>
+                      <th class="p-2.5 bg-slate-800">قوانین مصرف، تداخلات و موارد منع</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">روکالترول (<span class="en" dir="ltr">Calcitriol 0.25 mcg</span>)</td>
+                      <td class="p-2.5">ویتامین D فعال ← کاهش PTH و افزایش جذب Ca</td>
+                      <td class="p-2.5">ممنوع در هیپرکلسمی و هیپرفسفاتمی؛ تداخل با سایمتیدین، رانیتیدین، کلستیرامین و فنی‌توئین</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">رناژل (<span class="en" dir="ltr">Sevelamer 400/800 mg</span>)</td>
+                      <td class="p-2.5">بایندر غیرکلسیمی فسفر + کاهش کلسترول (باند به صفرا)</td>
+                      <td class="p-2.5">همراه غذا به‌طور کامل بلعیده شود؛ فاصله <strong>۱ تا ۳ ساعت</strong> از ضدتشنج، آنتی‌آریتمی، وارفارین و سیپروفلوکساسین</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">کربنات کلسیم (<span class="en" dir="ltr">500 mg</span>)</td>
+                      <td class="p-2.5">کاهش فسفر یا افزایش کلسیم سرم</td>
+                      <td class="p-2.5 font-bold text-teal-800">برای کاهش فسفر: <strong>وسط غذا</strong> • برای افزایش کلسیم: <strong>۱ ساعت بعد از غذا</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">ونوفر (<span class="en" dir="ltr">Iron Sucrose 100 mg</span>)</td>
+                      <td class="p-2.5">آهن ساکروز وریدی برای درمان آنمی</td>
+                      <td class="p-2.5">تزریق در مرکز دیالیز؛ نیاز به یخچال ندارد؛ قطع فوری در صورت درد قفسه سینه، خس‌خس یا افت BP (آنافیلاکسی)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">اریتروپوئتین (<span class="en" dir="ltr">Eprex 2000/4000/10000</span>)</td>
+                      <td class="p-2.5">تحریک مغز استخوان و اصلاح کم‌خونی</td>
+                      <td class="p-2.5 font-bold text-rose-800"><strong>هموگلوبین نباید از ۱۲ بیشتر شود</strong> (خطر HTN و ترومبوز)؛ تکان ندهید؛ یخچال؛ نیم ساعت قبل در دمای اتاق</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">نفروویت (<span class="en" dir="ltr">Nephrovit</span>)</td>
+                      <td class="p-2.5">مکمل ویتامین‌های محلول در آب (B, C, فولیک اسید, بیوتین, روی)</td>
+                      <td class="p-2.5">فاقد قند؛ جبران محدودیت‌های غذایی و ویتامین‌های از دست رفته در دیالیز</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">سیناکلست (<span class="en" dir="ltr">Cinacalcet / Paracalcet</span>)</td>
+                      <td class="p-2.5">درمان اختصاصی‌تر PTH بالا (<span class="en" dir="ltr">Calcimimetic</span>)</td>
+                      <td class="p-2.5">تجویز <strong>فقط در کلسیم سرم &gt; ۸.۴ mg/dL</strong>؛ عوارض: بیماری استخوانی آدینامیک، هیپوکلسمی و تهوع</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const allStepsMarkup = STEPS.map((s, idx) => buildCardHtml(s, idx, false, true))
+          .join(dotsSeparator());
+        root.innerHTML = unifiedTables + allStepsMarkup;
+        updateTopAndBottom();
+        return;
+      }
+
+      const visibleSteps = STEPS.slice(0, state.unlocked);
+      root.innerHTML = visibleSteps
+        .map((s, idx) => buildCardHtml(s, idx, idx === newIdx, false))
+        .join(dotsSeparator());
+
+      updateTopAndBottom();
+    }
+
+    // هندلرهای تعاملی
+    function pickQuizOpt(optId) {
+      state.quiz4.picked = optId;
+      renderAll();
+    }
+
+    function pickQuizConf(conf) {
+      state.quiz4.conf = conf;
+      renderAll();
+    }
+
+    function pickTwoCase(cId) {
+      state.twoCases6.picked = cId;
+      renderAll();
+    }
+
+    function pickSpotErr(segId) {
+      state.spotError8.picked = segId;
+      renderAll();
+    }
+
+    function pickClassify(itemId, cat) {
+      state.classify11.picks[itemId] = cat;
+      state.classify11.checked = false;
+      renderAll();
+    }
+
+    function checkClassify() {
+      const step = STEPS[10];
+      if (Object.keys(state.classify11.picks).length < step.items.length) {
+        showToast('لطفاً گزینه مناسب هر ۴ سناریو را انتخاب کنید.');
+        return;
+      }
+      state.classify11.checked = true;
+      renderAll();
+    }
+
+    function pickBlank(blankId, val) {
+      state.blanks12[blankId] = val;
+      renderAll();
+    }
+
+    function answerFlashcard(choice) {
+      state.flashcard13.answers[state.flashcard13.idx] = choice;
+      renderAll();
+    }
+
+    function nextFlashcard() {
+      const total = STEPS[12].cards.length;
+      if (state.flashcard13.idx < total - 1) {
+        state.flashcard13.idx += 1;
+      } else {
+        state.flashcard13.idx = 0;
+        state.flashcard13.answers = {};
+        showToast('دور مرور فلش‌کارت‌ها از ابتدا شروع شد!');
+      }
+      renderAll();
+    }
+
+    function toggleStudyMode(forceVal) {
+      state.unifiedView = typeof forceVal === 'boolean' ? forceVal : !state.unifiedView;
+      const toolbar = document.getElementById('unifiedToolbar');
+      const headerBox = document.getElementById('headerBox');
+      const mainBox = document.getElementById('mainBox');
+      const modeBtn = document.getElementById('btnToggleMode');
+      const switchLabel = document.getElementById('modeSwitchLabel');
+
+      if (state.unifiedView) {
+        toolbar.classList.remove('hidden');
+        headerBox.classList.remove('max-w-[700px]');
+        headerBox.classList.add('max-w-[820px]');
+        mainBox.classList.remove('max-w-[700px]');
+        mainBox.classList.add('max-w-[820px]');
+        modeBtn.classList.add('bg-[#148F77]', 'text-white');
+        modeBtn.classList.remove('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'آموزش تعاملی';
+      } else {
+        toolbar.classList.add('hidden');
+        headerBox.classList.remove('max-w-[820px]');
+        headerBox.classList.add('max-w-[700px]');
+        mainBox.classList.remove('max-w-[820px]');
+        mainBox.classList.add('max-w-[700px]');
+        modeBtn.classList.remove('bg-[#148F77]', 'text-white');
+        modeBtn.classList.add('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'نمای یکپارچه جزوه';
+      }
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function downloadHtmlFile() {
+      try {
+        const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Dialysis-Complete-Handout-Harrison2025-Cecil2022.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('فایل جزوه با موفقیت آماده دانلود شد!');
+      } catch (err) {
+        showToast('خطا در ذخیره‌سازی فایل.');
+      }
+    }
+
+    document.getElementById('btnContinue').addEventListener('click', handleContinue);
+    document.getElementById('btnOpenCaseModal').addEventListener('click', openCaseModal);
+    document.getElementById('btnToggleMode').addEventListener('click', () => toggleStudyMode());
+    document.getElementById('btnReturnInteractive').addEventListener('click', () => toggleStudyMode(false));
+    document.getElementById('btnUnifiedDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('btnHeaderDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('caseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'caseModal') closeCaseModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll(0);
+    });
+  </script>
+</body>
+</html>

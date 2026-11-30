@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بیماری‌های گلومرولی (Glomerular Diseases) | اسلاید ها • هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+            en: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mintBg: '#EBF7F4',
+            tealPrimary: '#148F77',
+            tealDark: '#183B37',
+            creamBox: '#FCF6E8',
+            amberBadge: '#F39C12',
+            roseSoft: '#FDEDEC',
+            roseDark: '#C0392B',
+            purpleQuiz: '#8E44AD',
+            extraBg: '#EEF6FB',
+            extraBorder: '#93C5FD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* پس‌زمینه یکدست پاستلی نعنایی تا لبه‌های بالا و پایین صفحه بدون هیچ‌گونه سایه یا گرادیانت سفید */
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: #EBF7F4;
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* جداسازی ایمن و ایزوله اصطلاحات انگلیسی درون متن فارسی */
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      color: #148F77;
+      background-color: rgba(20, 143, 119, 0.09);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .case-dark-card .en {
+      color: #FEF08A;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* هایلایت زرد ماژیکی برای نکات کلیدی */
+    .hl-mark {
+      background: linear-gradient(transparent 50%, #FEF08A 50%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-enter {
+      animation: fadeSlideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .helix-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(24, 59, 55, 0.06);
+      border: 1px solid rgba(20, 143, 119, 0.1);
+    }
+
+    /* باکس اختصاصی توضیحات اضافه تر بر اساس هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲ */
+    .extra-ref-box {
+      background-color: #EEF6FB;
+      border: 1.5px solid #93C5FD;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    /* تگ‌های قابل کلیک در بخش غلط رو پیدا کن */
+    .err-tag {
+      display: inline;
+      padding: 3px 10px;
+      margin: 0 2px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.93em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 2;
+    }
+
+    .err-tag:hover {
+      border-color: #8E44AD;
+      background: #F5EEF8;
+      color: #6C3483;
+    }
+
+    .err-tag.tag-right {
+      background: #E8F8F5;
+      border-color: #148F77;
+      color: #0E6251;
+      font-weight: 800;
+    }
+
+    .err-tag.tag-wrong {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      color: #922B21;
+    }
+
+    /* دکمه ادامه شناور پایین صفحه بدون پس‌زمینه محوشونده یا گرادیانت سفید */
+    .cta-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-btn:not(:disabled) {
+      background-color: #148F77;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(20, 143, 119, 0.38);
+      cursor: pointer;
+    }
+
+    .cta-btn:not(:disabled):active {
+      transform: scale(0.975);
+    }
+
+    .cta-btn:disabled {
+      background-color: #DCEAE6;
+      color: #64748B;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media print {
+      header, #bottomBar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .helix-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- هدر شناور بالایی (بدون هیچ‌گونه سایه سفید، پوشش یا گرادیانت محوشونده روی پس‌زمینه) -->
+  <header class="sticky top-0 z-40 pt-3 px-3.5">
+    <div id="headerBox" class="max-w-[700px] mx-auto transition-all duration-300">
+      <div class="bg-white rounded-[20px] px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-sm border border-teal-100/80">
+        
+        <!-- نوار پیشرفت قطعه‌ای ۱۴ مرحله‌ای -->
+        <div id="progressPills" class="flex-1 flex items-center gap-1" role="progressbar" aria-label="پیشرفت درس"></div>
+
+        <!-- شمارنده مرحله -->
+        <span id="stepBadge" class="shrink-0 bg-[#E8F8F5] text-[#148F77] text-xs font-extrabold px-2.5 py-1 rounded-full border border-teal-200/70">
+          ۱/۱۴
+        </span>
+
+        <!-- دکمه‌های ابزار: یادآور کیس اول (💡)، نمای یکپارچه (📖) و دانلود HTML -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnOpenCaseModal" type="button" title="یادآوری کیس اول درس"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-amber-50 text-slate-700 hover:text-amber-600 flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">💡</span>
+          </button>
+
+          <button id="btnToggleMode" type="button" title="تغییر بین آموزش تعاملی و نمای یکپارچه جزوه"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-teal-50 text-slate-700 hover:text-[#148F77] flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">📖</span>
+          </button>
+
+          <button id="btnHeaderDownload" type="button" title="دانلود فایل آفلاین HTML"
+            class="min-h-[48px] px-3 rounded-full bg-[#E8F8F5] hover:bg-teal-100 text-[#148F77] text-xs font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer">
+            <span>⬇️</span>
+            <span class="hidden sm:inline">دانلود HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار ابزار اختصاصی نمای یکپارچه شب امتحان -->
+      <div id="unifiedToolbar" class="hidden mt-2.5 bg-white rounded-2xl px-4 py-3 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+            پوشش مطالب اسلاید ها
+          </div>
+          <div class="text-[11px] font-semibold text-[#148F77]">
+            باکس‌های تکمیلی: <span class="en" dir="ltr">Harrison's 2025 &amp; Goldman-Cecil 2022</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.print()"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🖨️ چاپ
+          </button>
+          <button id="btnUnifiedDownload" type="button"
+            class="min-h-[42px] bg-[#148F77] hover:bg-[#117864] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1">
+            <span>⬇️</span>
+            <span>دانلود HTML</span>
+          </button>
+          <button id="btnReturnInteractive" type="button"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            بازگشت به آموزش تعاملی
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مودال یادآوری سریع کیس اول درس -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="w-full max-w-[540px] bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-2xl border border-teal-700 relative card-enter">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+          <span>💡</span>
+          <span>یادآوری کیس اول درس</span>
+        </span>
+        <button type="button" onclick="closeCaseModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="case-dark-card text-sm leading-7 text-slate-100 space-y-2">
+        <p>
+          دو بیمار با درگیری گلومرولی به بیمارستان مراجعه می‌کنند:
+        </p>
+        <p>
+          • <strong>بیمار اول (پسر ۹ ساله):</strong> ۲ هفته پس از فارنژیت استرپتوکوکی با ادم دور چشم، ادرار کولا‌رنگ (<span class="en" dir="ltr">Cola-Colored Urine</span>)، الیگوری و پرفشاری خون (<span class="en" dir="ltr">HTN</span>) مراجعه کرده است.
+        </p>
+        <p>
+          • <strong>بیمار دوم (مرد ۴۵ ساله):</strong> با ادم منتشر و گوده‌گذار شدید، ادرار کف‌آلود، پروتئینوری <span class="en" dir="ltr">11 g/24h</span>، آلبومین سرم <span class="en" dir="ltr">1.8 g/dL</span> و درد ناگهانی پهلوی چپ همراه با هماچوری مراجعه کرده است.
+        </p>
+      </div>
+      <p class="text-sm font-extrabold text-white mt-3 bg-black/25 p-3 rounded-xl border border-amber-300/30">
+        چرا یکی نیازمند کنترل فشار خون و محدودیت سدیم است در حالی که دیگری در معرض خطر بالای ترومبوز ورید کلیوی (RVT) قرار دارد، و چرا این دو سندرم در دو سر مقابل آسیب سد فیلتراسیون گلومرولی قرار می‌گیرند؟
+      </p>
+    </div>
+  </div>
+
+  <!-- اعلان غیرتهاجمی -->
+  <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#183B37] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-amber-300/40">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- بدنه اصلی فید عمودی پیش‌رونده یا نمای یکپارچه -->
+  <main id="mainBox" class="max-w-[700px] mx-auto px-3.5 pt-3 pb-28 transition-all duration-300">
+    <div class="flex items-center justify-between gap-2 px-1 mb-3">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+          بیماری‌های گلومرولی (<span class="en" dir="ltr">Glomerular Diseases</span>)
+        </h1>
+        <p class="text-[11px] font-semibold text-[#148F77] truncate">
+          (فوق تخصص نفرولوژی) + توضیحات اضافه تر هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲
+        </p>
+      </div>
+      <button type="button" onclick="toggleStudyMode()"
+        class="min-h-[48px] shrink-0 bg-white hover:bg-teal-50 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-full shadow-2xs border border-teal-100 flex items-center gap-1.5 transition cursor-pointer">
+        <span>📖</span>
+        <span id="modeSwitchLabel">نمای یکپارچه جزوه</span>
+      </button>
+    </div>
+
+    <div id="contentRoot"></div>
+  </main>
+
+  <!-- دکمه ادامه شناور پایین صفحه (کاملاً شفاف و بدون هیچ‌گونه سایه سفید روی پس‌زمینه) -->
+  <div id="bottomBar" class="fixed bottom-0 left-0 right-0 z-30 pb-5 pt-2 px-3.5 pointer-events-none">
+    <div class="max-w-[700px] mx-auto pointer-events-auto">
+      <button id="btnContinue" type="button" class="cta-btn w-full">
+        ادامه
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * داده‌های کامل ۱۴ مرحله‌ای «بیماری‌های گلومرولی (Glomerular Diseases)»
+     * پوشش ۱۰۰٪ متن، نمودارها و اسلایدهای فایل «4 - بیماری های گلومرولی.pptx»
+     * همراه با باکس‌های اختصاصی «توضیحات اضافه تر» مستخرج از Harrison's 2025 و Cecil 2022
+     */
+    const STEPS = [
+      // گام ۱: کیس بالینی آغازین
+      {
+        id: 1,
+        type: 'case',
+        pillColor: 'bg-[#183B37]',
+        badge: 'کیس',
+        needsAction: false,
+        prompt: 'این سؤال رو تا آخر درس نگه دار',
+        html: `
+          <p class="text-[15px] leading-8 text-slate-100">
+            دو بیمار با درگیری گلومرولی به بیمارستان مراجعه می‌کنند:
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار اول (پسر ۹ ساله):</strong> ۲ هفته پس از فارنژیت استرپتوکوکی با ادم دور چشم، ادرار کولا‌رنگ (<span class="en" dir="ltr">Cola-Colored Urine</span>)، الیگوری و پرفشاری خون (<span class="en" dir="ltr">HTN</span>) مراجعه کرده است.
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار دوم (مرد ۴۵ ساله):</strong> با ادم منتشر و گوده‌گذار شدید، ادرار کف‌آلود، پروتئینوری <span class="en" dir="ltr">11 g/24h</span>، آلبومین سرم <span class="en" dir="ltr">1.8 g/dL</span> و درد ناگهانی پهلوی چپ همراه با هماچوری مراجعه کرده است.
+          </p>
+          <p class="text-[15.5px] font-extrabold text-white mt-4 leading-8">
+            چرا یکی نیازمند کنترل فشار خون و محدودیت سدیم است در حالی که دیگری در معرض خطر بالای ترومبوز ورید کلیوی (RVT) قرار دارد، و چرا این دو سندرم در دو سر مقابل آسیب سد فیلتراسیون گلومرولی قرار می‌گیرند؟
+          </p>
+          <p class="text-xs text-teal-200/90 mt-3.5 font-medium">
+            جوابش رو چند قدم بعد، خودت می‌دی.
+          </p>
+        `
+      },
+
+      // گام ۲: درسنامه ۱ (اسلایدهای ۲ تا ۵ و ۲۰) - مقایسه سندرم نفریتیک و نفروتیک و سد فیلتراسیون
+      {
+        id: 2,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۱',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            سندرم نفریتیک در برابر سندرم نفروتیک و ساختار سد فیلتراسیون گلومرولی
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            سد فیلتراسیون سالم گلومرول (<span class="en" dir="ltr">Healthy Glomerular Filtration Barrier</span>) از سه لایه تشکیل شده است: <strong>اندوتلیوم (<span class="en" dir="ltr">Endothelium</span>)</strong>، <strong>غشای پایه گلومرولی (<span class="en" dir="ltr">Glomerular Basement Membrane / GBM</span>)</strong> و <strong>پودوسیت‌ها همراه با زوائد پایی (<span class="en" dir="ltr">Podocyte with Foot Processes</span>)</strong>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3 text-[13.5px] leading-7">
+            <div class="p-3.5 rounded-2xl bg-[#FDEDEC]/80 border border-rose-200">
+              <div class="font-extrabold text-rose-900 mb-1">🔴 سندرم نفریتیک (<span class="en" dir="ltr">Nephritic Syndrome</span>)</div>
+              <ul class="space-y-1 text-slate-800">
+                <li>• <strong>پاتوفیزیولوژی:</strong> التهاب گلومرولی (<span class="en" dir="ltr">Inflammation of Glomeruli</span>) با ارتشاح نوتروفیل‌ها و آزادسازی سایتوکاین‌ها ← تخریب <span class="en" dir="ltr">GBM Disruption</span> و عبور گلبول‌های قرمز.</li>
+                <li>• <strong>یافته‌ها:</strong> هماچوری (ادرار کولا‌رنگ <span class="en" dir="ltr">Cola-colored urine</span>)، <span class="en" dir="ltr">Cast</span> گلبول قرمز (بسیار کمک‌کننده)، پرفشاری خون (<span class="en" dir="ltr">HTN</span> ناشی از احتباس سدیم و آب)، پروتئینوری خفیف تا متوسط (معمولاً <strong>کمتر از ۳.۵ گرم در روز</strong>) و الیگوری.</li>
+                <li>• <strong>ترفند حفظی اسلاید:</strong> <span class="hl-mark">نفریتیک = خون + فشار خون</span></li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#E8F8F5]/80 border border-teal-200">
+              <div class="font-extrabold text-teal-950 mb-1">🔵 سندرم نفروتیک (<span class="en" dir="ltr">Nephrotic Syndrome</span>)</div>
+              <ul class="space-y-1 text-slate-800">
+                <li>• <strong>پاتوفیزیولوژی:</strong> آسیب پودوسیت‌ها، فیوژن و از دست رفتن آن‌ها (<span class="en" dir="ltr">Podocyte damage, fusion, and loss</span>) همراه با از دست رفتن بار منفی <span class="en" dir="ltr">GBM</span> ← نشت پروتئین‌های سرم (<span class="en" dir="ltr">Serum Proteins</span>).</li>
+                <li>• <strong>یافته‌ها:</strong> پروتئینوری شدید (<strong>بیش از ۳.۵ گرم در روز</strong>)، هیپوآلبومینمی، ادم منتشر (اغلب واضح و گوده‌گذار)، هیپرلیپیدمی (افزایش کلسترول و تری‌گلیسرید) و لیپیدوری (اجسام چربی و <span class="en" dir="ltr">Cast</span>های چربی در ادرار).</li>
+                <li>• <strong>ترفند حفظی اسلاید:</strong> <span class="hl-mark">نفروتیک = پروتئین + ادم</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-[14px] leading-7 text-slate-700">
+            • <strong>سندرم مختلط نفریتیک-نفروتیک (<span class="en" dir="ltr">Mixed Nephritic-Nephrotic Syndrome</span>):</strong> هم‌زمانی هماچوری همراه با پروتئینوری محدوده نفروتیک (<span class="en" dir="ltr">&gt; 3.5 g/day</span>).<br/>
+            • <strong>فرمول دفع کراتینین مورد انتظار در ۲۴ ساعت (اسلاید ۲۰):</strong><br/>
+            <span class="en" dir="ltr">Expected 24h Creatinine Excretion = [140 − Age (years)] × Weight (kg) × 0.2 [× 0.85 if female]</span>
+          </p>
+        `,
+        pearl: `
+          شایع‌ترین علت گلومرولونفریت اولیه در جهان <strong>بیماری برگر (<span class="en" dir="ltr">Berger's Disease / IgA Nephropathy</span>)</strong> است که معمولاً به صورت هماچوری کولا‌رنگ تظاهر می‌یابد.
+        `,
+        extraInfo: `
+          <strong>۱) تمایز پروتئینوری محدوده نفروتیک از سندرم نفروتیک (فصل ۲۶ سیسیل ۲۰۲۲):</strong> پروتئینوری بیش از <span class="en" dir="ltr">3.5 g/24h</span> به تنهایی «پروتئینوری محدوده نفروتیک» نامیده می‌شود (که در FSGS ثانویه هم دیده می‌شود)، اما «سندرم نفروتیک» نیازمند هم‌زمانی آن با هیپوآلبومینمی (<span class="en" dir="ltr">&lt; 3.5 g/dL</span> با روش بروموکرزول سبز یا <span class="en" dir="ltr">&lt; 3.0 g/dL</span> با روش بروموکرزول ارغوانی) است؛ ادم، هیپرلیپیدمی و لیپیدوری شایع‌اند اما برای تعریف الزامی نیستند.<br/>
+          <strong>۲) حد طبیعی دفع RBC و پروتئین (فصل ۲۶ سیسیل ۲۰۲۲):</strong> دفع طبیعی RBC در ادرار <span class="en" dir="ltr">≤ 3 RBC/HPF</span> (یا کمتر از <span class="en" dir="ltr">8,000 RBC/mL</span> ادرار سانتریفیوژنشده) است و در هماچوری گلومرولی معمولاً <strong>۵۰٪ یا بیشتر</strong> گلبول‌های قرمز بدشکل (<span class="en" dir="ltr">Dysmorphic</span>) هستند. دفع طبیعی پروتئین کل در بزرگسالان <span class="en" dir="ltr">&lt; 150 mg/24h</span> و دفع طبیعی آلبومین <span class="en" dir="ltr">&lt; 20 mg/24h</span> (در هاریسون <span class="en" dir="ltr">8–10 mg/24h</span>) است.
+        `
+      },
+
+      // گام ۳: حدس بزن
+      {
+        id: 3,
+        type: 'quiz',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'حدس بزن',
+        needsAction: true,
+        question: `
+          کدام مکانیسم پاتوفیزیولوژیک در سد فیلتراسیون گلومرولی باعث ایجاد «سندرم نفروتیک» (به جای سندرم نفریتیک) می‌شود؟
+        `,
+        options: [
+          { id: '1', text: 'آسیب و محو شدن زوائد پایی پودوسیت‌ها (Podocytes) همراه با از دست رفتن بار منفی غشای پایه گلومرولی (GBM)' },
+          { id: '2', text: 'ارتشاح شدید نوتروفیل‌ها و تخریب ساختاری مویرگ‌های گلومرولی همراه با عبور گلبول‌های قرمز و احتباس سدیم' }
+        ],
+        correctId: '1',
+        rightTitle: 'حدست درست بود',
+        rightBody: `
+          درسته. در سندرم نفروتیک، آسیب پودوسیت‌ها و از دست رفتن بار الکتریکی منفی <span class="en" dir="ltr">GBM</span> باعث نشت پروتئین‌های پلاسما (<span class="en" dir="ltr">&gt; 3.5 g/day</span>) و دفع اجسام چربی (<span class="en" dir="ltr">Oval Fat Bodies</span>) و <span class="en" dir="ltr">Fatty Casts</span> می‌شود؛ در حالی که تخریب التهابی <span class="en" dir="ltr">GBM</span> با ارتشاح نوتروفیل‌ها ایجاد سندرم نفریتیک (<span class="en" dir="ltr">RBC Casts</span> و پرفشاری خون) می‌کند.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          ارتشاح نوتروفیل‌ها و تخریب ساختاری مویرگ‌های گلومرولی عامل <strong>سندرم نفریتیک</strong> (هماچوری و پرفشاری خون) است. عامل سندرم نفروتیک، آسیب پودوسیت‌ها و از دست رفتن بار منفی <span class="en" dir="ltr">GBM</span> است.
+        `
+      },
+
+      // گام ۴: درسنامه ۲ (اسلایدهای ۶ تا ۱۴) - گلومرولونفریت حاد
+      {
+        id: 4,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۲',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            گلومرولونفریت حاد (<span class="en" dir="ltr">Acute Proliferative / Poststreptococcal Glomerulonephritis</span>)
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>تعریف و اتیولوژی (اسلایدهای ۶ و ۸):</strong> در این بیماری گلومرول‌های <strong>هر دو کلیه</strong> دچار التهاب می‌شوند (به دو نوع حاد و مزمن تقسیم می‌شود). التهاب مویرگ‌های گلومرولی اغلب به دنبال یک <strong>عفونت استرپتوکوکی در گلو</strong> شروع می‌شود؛ علل دیگر شامل <strong>زردزخم (<span class="en" dir="ltr">Impetigo</span>)</strong> و <strong>عفونت‌های ویروسی حاد</strong> است.
+          </p>
+          <p class="text-[14.5px] leading-7 text-slate-800 mt-2">
+            <strong>زنجیره کامل پاتوفیزیولوژی (اسلایدهای ۸ و ۹):</strong><br/>
+            آنتی ژن (<span class="en" dir="ltr">Group A Beta-Hemolytic Streptococcus</span>؛ استرپتوکوک بتا همولیتیک A) ← تولید کمپلکس آنتی‌ژن - آنتی‌بادی (<span class="en" dir="ltr">Antigen-Antibody Complex</span>) ← ته‌نشینی کمپلکس در گلومرول‌ها ← افزایش تولید سلول‌های اپی‌تلیال پوشاننده گلومرول ← ارتشاح و ترشح گلومرولی لکوسیت‌ها ← افزایش ضخامت غشای تصفیه گلومرولی ← ایجاد اسکار و از بین رفتن غشای تصفیه گلومرولی ← کاهش میزان تصفیه گلومرولی (<span class="en" dir="ltr">GFR</span>).
+          </p>
+          <div class="mt-2.5 space-y-1.5 text-[14px] leading-7 text-slate-700">
+            <p><strong>• تظاهرات بالینی کامل (اسلایدهای ۱۰ تا ۱۲):</strong> خون‌ادراری (<span class="en" dir="ltr">Hematuria</span> همراه با کاست‌های <span class="en" dir="ltr">RBC</span>)، ادم (ابتدا دور چشم <span class="en" dir="ltr">Facial / Periorbital Edema</span> ← سپس اندام‌های تحتانی و فوقانی ← عمومی همراه با افزایش وزن)، افزایش فشار خون (<span class="en" dir="ltr">↑ BP</span> ناشی از افزایش مایع خارج سلولی)، ازتمی و افزایش سطح اوره و کراتینین سرم، پروتئینوری، الیگوری، دیزوری (<span class="en" dir="ltr">Dysuria</span>)، کم‌خونی، سردرد، بی‌حالی (<span class="en" dir="ltr">Lethargy</span>)، تب خفیف (<span class="en" dir="ltr">Low-Grade Fever</span>)، اختلال بینایی (<span class="en" dir="ltr">Disturbed Vision</span>) و درد شکم یا پهلو.</p>
+            <p><strong>• بررسی‌ها، یافته‌های تشخیصی و عوارض (اسلایدهای ۱۰ و ۱۳):</strong> در بررسی‌ها کلیه‌ها <strong>بزرگ، متورم و پرخون</strong> هستند و بیوپسی جهت تشخیص قطعی به کار می‌رود. عوارض شامل: <strong>انسفالوپاتی ناشی از افزایش فشار خون</strong>، <strong>نارسایی قلب و ادم ریه (<span class="en" dir="ltr">Pulmonary Edema / Heart Failure</span>)</strong>، <strong>گلومرولونفریت سریعاً پیشرونده (<span class="en" dir="ltr">RPGN</span>)</strong> و نارسایی کلیه (در ۱٪ موارد).</p>
+            <p><strong>• تدابیر طبی و پرستاری کامل (اسلاید ۱۴):</strong> ۱) کورتیکواستروئیدها، ۲) پنی‌سیلین درمانی (در صورتی که عامل التهاب استرپتوکوک باشد)، ۳) داروهای سرکوب‌کننده سیستم ایمنی (در صورت تبدیل به گلومرولونفریت سریعاً پیشرونده)، ۴) درمان فشار خون بالا، ۵) رژیم با محدودیت پروتئین در صورت نارسایی کلیه و احتباس نیتروژن، ۶) محدودیت سدیم در صورت افزایش فشار خون، ادم و نارسایی قلب، ۷) رژیم بدون محدودیت کربوهیدرات، و ۸) کنترل دقیق جذب و دفع (<span class="en" dir="ltr">I&amp;O</span>).</p>
+          </div>
+        `,
+        pearl: `
+          در گلومرولونفریت حاد، احتباس مایع ناشی از کاهش فیلتراسیون گلومرولی هم‌زمان باعث ادم دور چشم/اندام‌ها و پرفشاری خون می‌شود؛ بنابراین پایش دقیق جذب و دفع و محدودیت سدیم حیاتی است.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>دوره نهفته (<span class="en" dir="ltr">Latent Period</span>):</strong> در <span class="en" dir="ltr">PSGN</span> کلاسیک، بیماری <strong>۱ تا ۳ هفته</strong> پس از فارنژیت و <strong>۲ تا ۶ هفته</strong> پس از عفونت پوستی (زردزخم) ایجاد می‌شود. آنتی‌ژن‌های مسئول شامل <span class="en" dir="ltr">SPEB</span> (اگزوتوکسین پیروژنیک استرپتوکوکی B) و <span class="en" dir="ltr">NAPlr</span> هستند.<br/>
+          • <strong>سرولوژی و میکروسکوپ الکترونی:</strong> در ۹۰٪ بیماران، سطح سرمی <span class="en" dir="ltr">CH50</span> و <strong><span class="en" dir="ltr">C3</span> کاهش می‌یابد در حالی که <span class="en" dir="ltr">C4</span> طبیعی است</strong> (فعال‌سازی مسیر آلترناتیو کمپلمان) و ظرف ۶ تا ۸ هفته به حد نرمال برمی‌گردد. تست <span class="en" dir="ltr">Streptozyme</span> (شامل <span class="en" dir="ltr">ASO</span> و <span class="en" dir="ltr">Anti-DNase B</span>) در ۸۰ تا ۹۵٪ موارد مثبت است و در میکروسکوپ الکترونی رسوبات گنبدی‌شکل ساب‌اپی‌تلیال (<span class="en" dir="ltr">Subepithelial Humps</span>) دیده می‌شود. در کودکان درمان عمدتاً حمایتی است و حتی در صورت وجود هلال، سرکوب ایمنی اندیکاسیون ندارد.<br/>
+          • <strong>تمایز مهم:</strong> در سالمندان یا بیماران دچار عفونت فعال استافیلوکوکی (مثل اندوکاردیت، آبسه یا استئومیلیت)، <span class="en" dir="ltr">Infection-Associated GN</span> هم‌زمان با عفونت فعال رخ می‌دهد و اغلب با رسوب غالب <span class="en" dir="ltr">IgA</span> همراه است.
+        `
+      },
+
+      // گام ۵: درسنامه ۳ (اسلایدهای ۱۵ تا ۲۵) - سندرم نفروتیک
+      {
+        id: 5,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۳',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            سندرم نفروتیک (<span class="en" dir="ltr">Nephrotic Syndrome</span>): پاتوفیزیولوژی، عوارض و درمان
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>تعریف و زنجیره پاتوفیزیولوژی (اسلایدهای ۱۵، ۱۹ و ۲۱):</strong> دفع پایدار پروتئین کل ادرار <strong>بیش از ۳.۵ گرم در ۲۴ ساعت</strong> همراه با آلبومین سرم <strong>کمتر از ۳.۵ گرم در دسی‌لیتر</strong> (ادم، هیپرلیپیدمی و لیپیدوری یا اجسام چربی با شکست مضاعف <span class="en" dir="ltr">Doubly Refractile Fat Bodies</span> شایع‌اند ولی برای تشخیص الزامی نیستند).<br/>
+            <strong>مسیر پاتوفیزیولوژی (اسلاید ۲۱):</strong> آسیب غشای مویرگ‌های گلومرولی ← از دست دادن پروتئین پلاسما (آلبومین) ← کاهش آلبومین سرم ← <strong>۱) کاهش فشار انکوتیک</strong> ← ایجاد ادم عمومی و تحریک ساخته شدن لیپوپروتئین‌ها در کبد ← <strong>افزایش چربی خون (<span class="en" dir="ltr">Hyperlipidemia</span>)</strong>؛ و <strong>۲) فعال شدن سیستم رنین-آنژیوتانسین (<span class="en" dir="ltr">RAAS</span>)</strong> ← احتباس سدیم و تشدید ادم.
+          </p>
+          <div class="mt-2.5 space-y-1.5 text-[14px] leading-7 text-slate-700">
+            <p><strong>• تظاهرات بالینی و یافته‌های تشخیصی (اسلایدهای ۱۸، ۲۰ و ۲۳):</strong> علامت اصلی <strong>ادم</strong> است (ادم معمولاً نرم و گوده‌گذار، عمدتاً در اطراف چشم‌ها و ناحیه پا، زانوها، دست‌ها و آسیت)، پروتئینوری (غالباً آلبومینوری) بیش از ۳ تا ۳.۵ گرم در روز (این علامت برای تشخیص سندرم نفروتیک کافی است)، افزایش کلسترول خون، خستگی، سردرد، تحریک‌پذیری و ضعف.</p>
+            <p><strong>• علل شایع گلومرولی سندرم نفروتیک (اسلاید ۱۷):</strong> بیماری حداقل تغییرات (<span class="en" dir="ltr">MCD</span>)، گلومرولواسکلروز فوکال و سگمنتال (<span class="en" dir="ltr">FSGS</span>)، نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Nephropathy</span>)، نفروپاتی مرتبط با <span class="en" dir="ltr">HIV (HIVAN)</span>، آمیلوئیدوز (<span class="en" dir="ltr">Amyloidosis</span>) و نفروپاتی دیابتی (<span class="en" dir="ltr">Diabetic Nephropathy</span>).</p>
+            <p><strong>• عوارض مهم (اسلایدهای ۱۵، ۱۶ و ۲۵):</strong> ۱) <strong>عفونت</strong> (در اثر نقص واکنش ایمنی و <span class="en" dir="ltr">Hypogammaglobulinemia</span>)، ۲) <strong>کمبود ویتامین D</strong> (به علت دفع پروتئین متصل‌شونده به ویتامین D)، ۳) <strong>آنمی فقر آهن</strong> (به علت هیپوترانسفرینمی <span class="en" dir="ltr">Hypotransferrinemia</span>)، ۴) <strong>عوارض ترومبوآمبولیک</strong> (به‌خصوص <span class="hl-mark">ترومبوز ورید کلیوی <span class="en" dir="ltr">Renal Vein Thrombosis / RVT</span></span> و آمبولی ریه در اثر دفع ادراری <span class="en" dir="ltr">Antithrombin III</span>، به‌ویژه در بیماران با دفع پروتئین <strong>بیش از ۱۰ گرم در ۲۴ ساعت</strong> و آلبومین سرم <strong>کمتر از ۲ گرم در دسی‌لیتر</strong>)، ۵) <strong>نارسایی حاد کلیه (<span class="en" dir="ltr">AKI</span>)</strong> در اثر هیپوولمی هم‌زمان، سپسیس یا مصرف <span class="en" dir="ltr">NSAIDs</span>، و ۶) <strong>آترواسکلروز تسریع‌شده</strong> (به علت هیپرلیپیدمی).</p>
+            <p><strong>• تدابیر طبی و پرستاری (اسلایدهای ۱۶ و ۲۴):</strong> اهداف شامل کاهش ترشح پروتئین در ادرار، جلوگیری از عفونت و کاهش ادم است: ۱) دیورتیک درمانی جهت رفع ادم، ۲) کنترل فشار خون و کاهش پروتئینوری با <span class="en" dir="ltr">ACE Inhibitors</span> یا <span class="en" dir="ltr">ARBs</span> (ارجح)، ۳) داروهای کاهنده لیپید، ۴) رژیم غذایی کم‌نمک (کمتر از ۴ گرم در روز طبق اسلاید ۱۶) و کم‌چرب، ۵) محدودیت پروتئین رژیم بین <strong>۰.۸ تا ۱ گرم به ازای هر کیلوگرم در روز</strong> (افزایش دریافت پروتئین رژیم غذایی <strong>تنها زمانی که میزان دفع پروتئین از ادرار بیش از ۱۰ گرم در ۲۴ ساعت باشد</strong> ضرورت دارد؛ در غیر این صورت رژیم معمولی پروتئین توصیه می‌شود)، ۶) میزان مصرف مایعات تقریباً معادل میزان دفع در ۲۴ ساعت، و ۷) تجویز <strong>ضدانعقاد (<span class="en" dir="ltr">Anticoagulation</span>)</strong> در بیماران پرخطر، به‌ویژه اگر علت سندرم نفروتیک <strong>نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Nephropathy</span>)</strong> یا <strong>آمیلوئیدوز</strong> باشد.</p>
+          </div>
+        `,
+        pearl: `
+          بیماران مبتلا به سندرم نفروتیک شدید در صورت بروز هیپوولمی، سپسیس یا مصرف <span class="en" dir="ltr">NSAIDs</span> به شدت مستعد نارسایی حاد کلیه (<span class="en" dir="ltr">AKI</span>) هستند.
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۱۹ و ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>علائم بالینی ویژه هاریسون ۲۰۲۵:</strong> در هیپوآلبومینمی سریع‌الوقوع، خطوط سفید افقی در بستر ناخن به نام <strong><span class="en" dir="ltr">Muehrcke's Lines</span></strong> ظاهر می‌شود؛ همچنین ادم طناب‌های صوتی می‌تواند باعث خشونت صدا (<span class="en" dir="ltr">Hoarseness</span>) و ادم شدید اسکروتوم/آلت تناسلی باعث انسداد پیشابراه شود. در کودکان با آلبومین <span class="en" dir="ltr">&lt; 2 g/dL</span>، ایسکمی بافتی می‌تواند <span class="en" dir="ltr">Nephrotic Crisis</span> با درد شدید شکم (تقلید شکم حاد جراحی) ایجاد کند.<br/>
+          • <strong>مکانیسم مستقیم احتباس سدیم:</strong> علاوه بر فعال‌سازی <span class="en" dir="ltr">RAAS</span>، آنزیم <strong>پلاسمین (<span class="en" dir="ltr">Plasmin</span>)</strong> که از فیلتر گلومرولی آسیب‌دیده عبور می‌کند، مستقیماً کانال‌های سدیمی <span class="en" dir="ltr">ENaC</span> را در مجرای جمع‌کننده قشری فعال کرده و باعث احتباس اولیه سدیم می‌شود.<br/>
+          • <strong>پروتئین رژیم:</strong> رژیم پرپروتئین در سندرم نفروتیک توصیه نمی‌شود زیرا هایپرفیلتراسیون گلومرولی را تشدید کرده و دفع ادراری پروتئین را بیشتر می‌کند.
+        `
+      },
+
+      // گام ۶: دو کیس، یه تفاوت
+      {
+        id: 6,
+        type: 'two_cases',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دو کیس، یه تفاوت',
+        needsAction: true,
+        question: `
+          کدوم بیمار در معرض خطر بالای «ترومبوز ورید کلیوی (<span class="en" dir="ltr">Renal Vein Thrombosis</span>)» و «پریتونیت پنوموکوکی» قرار داره و نیازمند بررسی ضدانعقاد پروفیلاکتیک است؟
+        `,
+        caseA: {
+          id: 'A',
+          title: 'بیمار الف',
+          text: 'مرد ۵۰ ساله با نفروپاتی غشایی، دفع پروتئین ۱۲ گرم در ۲۴ ساعت، آلبومین سرم ۱.۷ g/dL، ادم منتشر گوده‌گذار و درد ناگهانی پهلوی چپ.'
+        },
+        caseB: {
+          id: 'B',
+          title: 'بیمار ب',
+          text: 'پسر ۱۰ ساله، ۲ هفته پس از گلودرد استرپتوکوکی با فشار خون ۱۵۰/۹۵، ادرار کولا‌رنگ، پروتئینوری ۱.۲ گرم در روز و افت C3 سرم.'
+        },
+        correctId: 'A',
+        feedbackTitle: 'پاسخ صحیح',
+        feedbackBody: `
+          بیمار الف دچار سندرم نفروتیک شدید ناشی از نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Nephropathy</span>) با دفع پروتئین <span class="en" dir="ltr">&gt; 10 g/24h</span> و آلبومین <span class="en" dir="ltr">&lt; 2 g/dL</span> است که به دلیل دفع ادراری <span class="en" dir="ltr">Antithrombin III</span> و <span class="en" dir="ltr">IgG</span> مستعد <span class="en" dir="ltr">RVT</span> و عفونت باکتری‌های کپسول‌دار است. بیمار ب دچار <span class="en" dir="ltr">PSGN</span> (سندرم نفریتیک حاد) است.
+        `
+      },
+
+      // گام ۷: درسنامه ۴ (اسلایدهای ۲۸ تا ۳۵) - گلومرولونفریت سریعاً پیشرونده (RPGN)
+      {
+        id: 7,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۴',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            گلومرولونفریت سریعاً پیشرونده (<span class="en" dir="ltr">Rapidly Progressive / Crescentic GN — RPGN</span>)
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>تعریف بالینی و پاتولوژی (اسلایدهای ۲۹، ۳۲، ۳۳ و ۳۴):</strong> <span class="en" dir="ltr">RPGN</span> یک <strong>اورژانس نفریتیک</strong> است که با افت سریع و پیشرونده عملکرد کلیه طی <strong>روزها تا ماه‌ها</strong>، رسوب ادراری فعال (هماچوری، پروتئینوری)، الیگوری شدید و در صورت عدم درمان، مرگ ناشی از نارسایی کلیه طی هفته‌ها تا ماه‌ها مشخص می‌شود. اغلب <span class="en" dir="ltr">Pulmonary-Renal Syndromes</span> (سندرم‌های کلیوی-ریوی همراه با هموپتزی) با این تابلو تظاهر می‌یابند.<br/>
+            نمای هیستوپاتولوژیک کلاسیک آن تشکیل <strong>هلال‌های سلولی و فیبروزی (<span class="en" dir="ltr">Crescents = Fibrin + Cells</span>)</strong> در فضای بومن در اکثر گلومرول‌هاست که از تکثیر سلول‌های اپی‌تلیال جداری کپسول بومن (<span class="en" dir="ltr">Parietal Epithelial Cells</span>)، ارتشاح مونوسیت‌ها/ماکروفاژها و نشت فیبرین از شکاف‌های <span class="en" dir="ltr">GBM</span> ایجاد شده، کلافه مویرگی را فشرده می‌کند و در نهایت به بافت فیبروز تبدیل می‌شود.
+          </p>
+          <div class="mt-2.5 space-y-2 text-[14px] leading-7 text-slate-700">
+            <p><strong>طبقه‌بندی کامل ایمونوفلورسانس (<span class="en" dir="ltr">Immunofluorescence</span> — جدول اسلاید ۳۰ و نمودارهای ۳۱ تا ۳۳):</strong></p>
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div>• <strong>تیپ I (<span class="en" dir="ltr">Type I RPGN — Linear IgG Staining</span>؛ رسوب خطی نواری بدون رسوب در EM):</strong> ناشی از آنتی‌بادی در گردش علیه زنجیره <span class="en" dir="ltr">α3</span> کلاژن تیپ IV در <span class="en" dir="ltr">GBM</span> (<span class="en" dir="ltr">Anti-GBM Disease</span>). شامل فرم محدود به کلیه (<span class="en" dir="ltr">Idiopathic / Renal-Limited</span>) و <strong>سندرم گودپاسچر (<span class="en" dir="ltr">Goodpasture Syndrome</span></strong>؛ درگیری هم‌زمان کلیه و ریه همراه با هموپتزی، کلاسیک در مردان جوان سیگاری یا تماس با حلال‌های هیدروکربنی).</div>
+              <div>• <strong>تیپ II (<span class="en" dir="ltr">Type II RPGN — Granular IF</span>؛ رسوب گرانولار کمپلکس ایمنی در ساب‌اندوتلیوم):</strong> شامل موارد ایدیوپاتیک، <span class="en" dir="ltr">Postinfectious GN (PSGN)</span>، نفریت لوپوسی (<span class="en" dir="ltr">SLE</span>)، <span class="en" dir="ltr">IgA Nephropathy / Henoch-Schönlein Purpura</span> و کرایوگلوبولینمی (<span class="en" dir="ltr">Cryoglobulinemia</span>).</div>
+              <div>• <strong>تیپ III (<span class="en" dir="ltr">Type III RPGN — Pauci-Immune / Negative IF</span>؛ بدون یا با حداقل رسوب ایمونوگلوبولین):</strong> شایع‌ترین علت RPGN در بزرگسالان و سالمندان (> ۶۰ سال)؛ مرتبط با <span class="en" dir="ltr">ANCA</span> شامل <strong>گرانولوماتوز همراه با پلی‌آنژئیت (<span class="en" dir="ltr">GPA / Wegener</span></strong>؛ عمدتاً <span class="en" dir="ltr">c-ANCA / Anti-PR3</span> همراه با سینوزیت نکروزان و ندول‌های ریوی)، <strong>پلی‌آنژئیت میکروسکوپیک (<span class="en" dir="ltr">MPA</span></strong>؛ عمدتاً <span class="en" dir="ltr">p-ANCA / Anti-MPO</span> بدون گرانولوم) و <span class="en" dir="ltr">EGPA / Churg-Strauss</span> (همراه با آسم و ائوزینوفیلی).</div>
+            </div>
+          </div>
+        `,
+        pearl: `
+          هنگام شک به <span class="en" dir="ltr">RPGN</span>، انجام فوری بیوپسی کلیه همراه با مطالعه ایمونوفلورسانس (<span class="en" dir="ltr">IF</span>) برای تفکیک سه تیپ خطی، گرانولار و پوسی‌ایمیون حیاتی است.
+        `,
+        extraInfo: `
+          <strong>آپدیت‌های درمانی هاریسون ۲۰۲۵ (فصل ۳۱۹ و ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>درمان <span class="en" dir="ltr">Anti-GBM / Goodpasture</span>:</strong> شروع فوری <strong>پلاسمافرز (<span class="en" dir="ltr">Plasmapheresis</span>)</strong> برای پاک‌سازی آنتی‌بادی‌های در گردش همراه با پالس متیل‌پردنیزولون (<span class="en" dir="ltr">1 g/day × 3d</span>) و سیکلوفسفامید (<span class="en" dir="ltr">Cyclophosphamide</span>). اگر بیمار هنگام مراجعه ۱۰۰٪ هلال حلقوی (<span class="en" dir="ltr">Circumferential Crescents</span>) داشته و وابسته به دیالیز باشد، کلیه برنمی‌گردد و سرکوب ایمنی شدید فقط در صورت وجود <strong>خونریزی ریوی</strong> ادامه می‌یابد.<br/>
+          • <strong>درمان واسکولیت‌های <span class="en" dir="ltr">ANCA</span>:</strong> القای بهبودی با کورتیکواستروئید + <strong>ریتوكسیماب (<span class="en" dir="ltr">Rituximab</span>) یا سیکلوفسفامید</strong> (و <span class="en" dir="ltr">Avacopan</span> مهارکننده گیرنده <span class="en" dir="ltr">C5a</span>). بر اساس کارآزمایی مرجع <strong><span class="en" dir="ltr">PEXIVAS</span></strong>، افزودن روتین پلاسمافرز در واسکولیت ANCA بقای کلیوی یا مرگ‌ومیر را بهبود نمی‌بخشد (مگر در موارد هم‌زمان <span class="en" dir="ltr">Anti-GBM+</span> یا خونریزی ریوی تهدیدکننده حیات).
+        `
+      },
+
+      // گام ۸: درسنامه ۵ (اسلایدهای ۳۶ تا ۴۱) - پودوسیتوپاتی‌های اولیه: MCD و FSGS
+      {
+        id: 8,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۵',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            پودوسیتوپاتی‌های اولیه: <span class="en" dir="ltr">Minimal Change Disease (MCD)</span> و <span class="en" dir="ltr">FSGS</span>
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>۱. بیماری حداقل تغییرات (<span class="en" dir="ltr">Minimal Change Disease / Lipoid Nephrosis</span> — اسلایدهای ۳۶ و ۳۷):</strong><br/>
+            شایع‌ترین علت سندرم نفروتیک در <strong>کودکان (۷۰ تا ۹۰٪)</strong> و مسئول تا <strong>۲۰٪</strong> سندرم نفروتیک اولیه در بزرگسالان است. در پاتوژنز آن اختلال لنفوسیت‌های T و ترشح لنفوکین سمی علیه سلول‌های اپی‌تلیال گلومرولی مطرح است. اغلب موارد ایدیوپاتیک‌اند، اما علل ثانویه شناخته‌شده شامل <strong>داروها (به‌ویژه <span class="en" dir="ltr">NSAIDs</span></strong> که هم‌زمان نفریت بینابینی هم می‌دهند)، <strong>بدخیمی‌های هماتولوژیک (عمدتاً لنفوم هوچکین <span class="en" dir="ltr">Hodgkin Lymphoma</span>)</strong> و <strong>تیموما (<span class="en" dir="ltr">Thymoma</span>)</strong> هستند.<br/>
+            <strong>یافته‌های پاتولوژی:</strong> میکروسکوپ نوری (<span class="en" dir="ltr">LM</span>) کاملاً طبیعی است، ایمونوفلورسانس (<span class="en" dir="ltr">IF</span>) منفی است، و در <strong>میکروسکوپ الکترونی (<span class="en" dir="ltr">EM</span>)</strong> محو شدن منتشر زوائد پایی پودوسیت‌ها (<span class="en" dir="ltr">Diffuse Foot Process Effacement</span>) دیده می‌شود.
+          </p>
+          <p class="text-[14.5px] leading-7 text-slate-800 mt-3">
+            <strong>۲. گلومرولواسکلروز فوکال و سگمنتال (<span class="en" dir="ltr">Focal Segmental Glomerulosclerosis / FSGS</span> — اسلایدهای ۳۸ تا ۴۱):</strong><br/>
+            با اسکلروز سگمنتال (بخشی از کلافه) و فوکال (برخی از گلومرول‌ها) مشخص می‌شود که نهایتاً به اسکلروز گلوبال پیشرفت می‌کند. از آنجا که ضایعات ابتدا در گلومرول‌های عمقی (<span class="en" dir="ltr">Corticomedullary Junction</span>) ایجاد می‌شوند، <strong>در صورت کم بودن تعداد گلومرول‌های نمونه بیوپسی ممکن است از دید پنهان بماند</strong> و به اشتباه <span class="en" dir="ltr">MCD</span> تشخیص داده شود! در فرم اولیه، یک عامل نفوذپذیری در گردش (مانند <span class="en" dir="ltr">suPAR</span>؛ که در دو سوم موارد اولیه بالاست اما اختصاصی نیست) مطرح است.<br/>
+            • <strong>علل ثانویه FSGS (اسلایدهای ۳۸ و ۴۰):</strong> الف) جهش‌های ژنتیکی در پروتئین‌های پودوسیت و دیافراگم شکافی (<span class="en" dir="ltr">NPHS1/Nephrin, NPHS2/Podocin, CD2AP, TRPC6, INF2, ACTN4, WT1</span>، کلاژن IV و بیماری فابری)؛ ب) <strong>ویروس‌ها:</strong> <span class="en" dir="ltr">HIV (HIVAN), Parvovirus B19, HBV, HCV, CMV, COVID-19</span>؛ ج) <strong>داروها:</strong> <span class="en" dir="ltr">Heroin</span> (هروئین)، <span class="en" dir="ltr">Interferon (α, β, γ)</span>، <span class="en" dir="ltr">Pamidronate</span>، مهارکننده‌های کلسینورین (<span class="en" dir="ltr">Sirolimus / Tacrolimus</span>)، لیتیوم و استروئیدهای آنابولیک؛ د) <strong>پاسخ تطابقی به کاهش توده نفرون / هایپرفیلتراسیون (<span class="en" dir="ltr">Maladaptive</span>):</strong> چاقی (<span class="en" dir="ltr">Obesity</span>)، آژنزی یک‌طرفه کلیه، کلیه باقی‌مانده (<span class="en" dir="ltr">Remnant Kidney</span>)، ریفلاکس وزیکویورترال، کم‌خونی داسی‌شکل (<span class="en" dir="ltr">Sickle Cell</span>)، آپنه خواب، بدنسازی و پیری.<br/>
+            • <strong>۵ واریانت بافت‌شناسی طبقه‌بندی کلمبیا (<span class="en" dir="ltr">Columbia Classification</span> — اسلایدهای ۳۸ و ۳۹):</strong> ۱) کلاسیک (<span class="en" dir="ltr">NOS</span>)، ۲) <span class="en" dir="ltr">Perihilar</span>، ۳) <span class="en" dir="ltr">Cellular</span>، ۴) <span class="en" dir="ltr">Tip Lesion</span> (بهترین پاسخ به استروئید)، و ۵) <strong><span class="en" dir="ltr">Collapsing Glomerulopathy</span></strong> (کلاپس و اسکلروز کل کلافه مویرگی؛ <strong>بدترین پیش‌آگهی</strong>، شایع‌تر در افراد آفریقایی-آمریکایی و مبتلایان به <span class="en" dir="ltr">HIV</span>).
+          </p>
+        `,
+        pearl: `
+          در کودکان مبتلا به سندرم نفروتیک تیپیک با ادرار آرام، تشخیص <span class="en" dir="ltr">MCD</span> است و درمان با کورتیکواستروئید بدون نیاز به بیوپسی اولیه آغاز می‌شود (> ۹۰٪ پاسخ کامل ظرف ۴ تا ۸ هفته).
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۲ و ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>ژن <span class="en" dir="ltr">APOL1</span> و درمان هدفمند جدید:</strong> پلی‌مورفیسم‌های پرخطر <span class="en" dir="ltr">G1</span> و <span class="en" dir="ltr">G2</span> در ژن <span class="en" dir="ltr">Apolipoprotein L1 (APOL1)</span> در افراد با تبار آفریقایی عامل بخش عمده‌ای از موارد FSGS، نفروپاتی HIV و <span class="en" dir="ltr">COVAN</span> است (نیازمند «ضربه دوم» مثل افزایش اینترفرون-گاما). در هاریسون ۲۰۲۵، داروی <span class="en" dir="ltr">Inaxaplin</span> به عنوان مهارکننده اختصاصی کانال <span class="en" dir="ltr">APOL1</span> برای کاهش پروتئینوری در این بیماران معرفی شده است.<br/>
+          • <strong>قانون درمانی حیاتی در FSGS:</strong> استروئیدها و سرکوب‌کننده‌های ایمنی <strong>فقط در FSGS اولیه</strong> به کار می‌روند (نیازمند درمان طولانی‌تر > ۴ تا ۶ ماه) و در <strong>FSGS ثانویه یا ژنتیکی هیچ جایگاهی ندارند</strong> (درمان آن‌ها مهارکننده <span class="en" dir="ltr">RAS</span>، <span class="en" dir="ltr">SGLT-2i</span> و رفع علت زمینه‌ای است).
+        `
+      },
+
+      // گام ۹: محک بزن
+      {
+        id: 9,
+        type: 'quiz',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'محک بزن',
+        needsAction: true,
+        question: `
+          مرد ۳۳ ساله مبتلا به <span class="en" dir="ltr">HIV</span> کنترل‌نشده با پروتئینوری <span class="en" dir="ltr">12 g/24h</span>، افت سریع <span class="en" dir="ltr">GFR</span> و کلیه‌های بزرگ و اکوژن در سونوگرافی مراجعه کرده است. بیوپسی کلیه کلاپس کل کلافه مویرگی همراه با اتساع میکروکیستیک توبول‌ها را نشان می‌دهد. کدام واریانت بافت‌شناسی مطرح است؟
+        `,
+        options: [
+          { id: '1', text: 'واریانت Collapsing از FSGS (Collapsing Glomerulopathy) با بدترین پیش‌آگهی' },
+          { id: '2', text: 'واریانت Tip Lesion از FSGS با خوش‌خیم‌ترین سیر و پاسخ سریع به استروئید' }
+        ],
+        correctId: '1',
+        rightTitle: 'کاملاً درسته',
+        rightBody: `
+          نفروپاتی مرتبط با <span class="en" dir="ltr">HIV (HIVAN)</span> به شکل کلاسیک با <strong><span class="en" dir="ltr">Collapsing Variant of FSGS</span></strong> (کلاپس و اسکلروز کل کلافه گلومرولی، هیپرتروفی سلول‌های اپی‌تلیال و اتساع میکروکیستیک توبول‌ها) تظاهر می‌یابد که بدترین پیش‌آگهی را در میان تمام واریانت‌های طبقه‌بندی کلمبیا دارد و درمان اصلی آن شروع فوری درمان ضدرتروویروسی (<span class="en" dir="ltr">ART</span>) و مهارکننده <span class="en" dir="ltr">RAS</span> است.
+        `,
+        wrongTitle: 'نیاز به دقت بیشتر',
+        wrongBody: `
+          <span class="en" dir="ltr">Tip Lesion</span> خوش‌خیم‌ترین واریانت FSGS است که پاسخ بسیار خوبی به استروئید دارد. در عفونت <span class="en" dir="ltr">HIV</span>، کلاپس کامل کلافه مویرگی نشانه <strong><span class="en" dir="ltr">Collapsing Glomerulopathy</span></strong> است که بدترین پیش‌آگهی را دارد.
+        `
+      },
+
+      // گام ۱۰: درسنامه ۶ (اسلایدهای ۴۲ تا ۴۵) - نفروپاتی غشایی (MN) و MPGN
+      {
+        id: 10,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۶',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Nephropathy</span>) و <span class="en" dir="ltr">MPGN</span>
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>۱. نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Glomerulopathy / Membranous Nephropathy — MN</span> — اسلایدهای ۴۲ و ۴۳):</strong><br/>
+            شایع‌ترین علت سندرم نفروتیک اولیه در <strong>بزرگسالان</strong> (به‌ویژه در سنین ۳۰ تا ۵۰ سال با نسبت مرد به زن ۲ به ۱) است. نمای مشخصه آن <strong>ضخیم شدن منتشر دیواره مویرگی گلومرول</strong> و تجمع رسوبات الکترون-دنس حاوی ایمونوگلوبولین (<span class="en" dir="ltr">IgG</span> و <span class="en" dir="ltr">C3</span> گرانولار) در <strong>سمت ساب‌اپی‌تلیال (<span class="en" dir="ltr">Subepithelial Deposits</span>)</strong> غشای پایه همراه با نمای <span class="en" dir="ltr">Spikes</span> (خارمانند) در رنگ‌آمیزی نقره (<span class="en" dir="ltr">Silver Stain</span>) است.<br/>
+            • <strong>علل ثانویه مهم MN (اسلاید ۴۲):</strong> ۱) <strong>داروها:</strong> پنی‌سیلامین (<span class="en" dir="ltr">Penicillamine</span>)، <span class="en" dir="ltr">NSAIDs</span>، طلا (<span class="en" dir="ltr">Gold</span>)، جیوه (<span class="en" dir="ltr">Mercury</span>) و پروبنسید؛ ۲) <strong>تومورهای بدخیم توپر (<span class="en" dir="ltr">Solid Tumors</span>):</strong> ریه، کولون، پستان، معده و پروستات (در سالمندان نیازمند غربالگری سرطان بر اساس سن است)؛ ۳) <strong><span class="en" dir="ltr">SLE</span></strong> (نفریت لوپوسی کلاس V)؛ ۴) <strong>عفونت‌ها:</strong> هپاتیت <span class="en" dir="ltr">B</span> و <span class="en" dir="ltr">C</span>، سیفلیس، مالاریا و شیستوزومیازیس؛ و ۵) سایر اختلالات خودایمنی (تیروئیدیت هاشیموتو، شوگرن).
+          </p>
+          <p class="text-[14.5px] leading-7 text-slate-800 mt-3">
+            <strong>۲. گلومرولونفریت مامبرانوپرولیفراتیو (<span class="en" dir="ltr">MPGN / Mesangiocapillary GN</span> — اسلایدهای ۴۴ و ۴۵):</strong><br/>
+            با تغییرات غشای پایه گلومرول (ایجاد نمای دوخطی یا <span class="en" dir="ltr">Double-Contour / Tram-Track</span> به دلیل ورود زوائد مزانژیال به داخل <span class="en" dir="ltr">GBM</span>)، پرولیفراسیون سلول‌های مزانژیال و ارتشاح لکوسیتی مشخص می‌شود. به دو گروه ثانویه (مرتبط با عفونت مزمن مثل <span class="en" dir="ltr">HCV</span>، کرایوگلوبولینمی، لوپوس یا مونوکلونال گاموپاتی) و اولیه تقسیم می‌شود:<br/>
+            • <strong>تیپ I (<span class="en" dir="ltr">Type I MPGN</span>):</strong> رسوبات ایمونوگلوبولین و کمپلمان در فضای ساب‌اندوتلیال و مزانژیال.<br/>
+            • <strong>تیپ II یا بیماری رسوب متراکم (<span class="en" dir="ltr">Type II MPGN / Dense Deposit Disease — DDD</span>):</strong> ناشی از اختلال مسیر آلترناتیو کمپلمان (وجود اتوآنتی‌بادی <span class="en" dir="ltr">C3 Nephritic Factor</span> که <span class="en" dir="ltr">C3 Convertase</span> را پایدار می‌کند)؛ مشخصه آن <strong>دیواره مویرگی ضخیم حاوی نوارهای متراکم و رنگ‌آمیزی شدید و ایزوله برای <span class="en" dir="ltr">C3</span></strong> (با ایمونوگلوبولین منفی) در ایمونوفلورسانس است.
+          </p>
+        `,
+        pearl: `
+          در میان تمام علل سندرم نفروتیک، <strong>نفروپاتی غشایی (<span class="en" dir="ltr">Membranous Nephropathy</span>)</strong> بیشترین میزان بروز ترومبوز ورید کلیوی (<span class="en" dir="ltr">RVT</span>)، آمبولی ریه و <span class="en" dir="ltr">DVT</span> را دارد.
+        `,
+        extraInfo: `
+          <strong>آپدیت‌های مولکولی هاریسون ۲۰۲۵ (فصل ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>اتوآنتی‌بادی‌های اختصاصی در MN اولیه:</strong> در <strong>۷۰ تا ۸۰ درصد</strong> موارد MN اولیه، اتوآنتی‌بادی‌های کلاس <span class="en" dir="ltr">IgG4</span> علیه گیرنده فسفولیپاز A2 پودوسیت (<span class="en" dir="ltr">Anti-PLA2R</span>) در خون مثبت است (در صورت مثبت بودن <span class="en" dir="ltr">Anti-PLA2R</span>، عملکرد طبیعی کلیه و رد علل ثانویه، تشخیص MN حتی <strong>بدون بیوپسی کلیه</strong> قطعی می‌شود). سایر آنتی‌ژن‌های جدید MN اولیه شامل <span class="en" dir="ltr">NELL-1</span> (شایع‌ترین آنتی‌ژن غیرPLA2R تا ۱۶٪) و <span class="en" dir="ltr">THSD7A</span> هستند؛ در حالی که <span class="en" dir="ltr">EXT1/EXT2</span> با MN ثانویه خودایمنی (لوپوس) مرتبط است. در درمان MN پرخطر، <strong>ریتوكسیماب (<span class="en" dir="ltr">Rituximab</span>)</strong> (مطالعه <span class="en" dir="ltr">MENTOR</span>) به عنوان خط اول ارجح مطرح شده است.<br/>
+          • <strong>طبقه‌بندی نوین MPGN:</strong> امروزه MPGN بر پایه ایمونوفلورسانس به دو دسته <strong>وابسته به کمپلکس ایمنی (<span class="en" dir="ltr">Immune Complex-Mediated</span></strong>؛ با حضور Ig و کمپلمان) و <strong>وابسته به کمپلمان (<span class="en" dir="ltr">Complement-Mediated / C3 Glomerulopathy</span></strong>؛ شامل <span class="en" dir="ltr">C3GN</span> و <span class="en" dir="ltr">DDD</span> با حضور غالب <span class="en" dir="ltr">C3</span> و عدم حضور Ig، که با <span class="en" dir="ltr">Eculizumab</span> درمان می‌شود) تقسیم می‌گردد.
+        `
+      },
+
+      // گام ۱۱: درسنامه ۷ (اسلایدهای ۴۶ تا ۵۳) - نفروپاتی IgA، سندرم آلپورت، TBMD و گلومرولونفریت مزمن
+      {
+        id: 11,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۷',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            نفروپاتی <span class="en" dir="ltr">IgA</span>، سندرم‌های ارثی هماچوری ایزوله و گلومرولونفریت مزمن
+          </h2>
+          <div class="space-y-2.5 text-[14px] leading-7 text-slate-700">
+            <p>
+              <strong>۱. نفروپاتی IgA یا بیماری برگر (<span class="en" dir="ltr">IgA Nephropathy / Berger Disease</span> — اسلایدهای ۴۶ تا ۴۹):</strong><br/>
+              احتمالاً <strong>شایع‌ترین نوع گلومرولونفریت اولیه در سراسر جهان</strong> است. تظاهر کلاسیک آن <strong>هماچوری ماکروسکوپیک راجعه (<span class="en" dir="ltr">Visible Blood in Urine</span>) یا هماچوری میکروسکوپیک پایدار</strong> همراه با درد پهلو (<span class="en" dir="ltr">Flank Pain</span>)، ادم و ادرار کف‌آلود با پروتئینوری خفیف است (سندرم نفروتیک تنها در کمتر از ۱۰٪ موارد رخ می‌دهد).<br/>
+              • <strong>پاتوژنز دقیق (اسلاید ۴۸):</strong> در افراد مستعد ژنتیکی (غالب در مردان)، به دنبال عفونت دستگاه تنفسی فوقانی یا گوارشی، پلاسماسل‌ها مولکول‌های <span class="en" dir="ltr">IgA1</span> با گلیکوزیلاسیون ناقص (<span class="hl-mark"><span class="en" dir="ltr">Galactose-Deficient IgA1 / Gd-IgA1</span></span>) تولید می‌کنند ← ساخت اتوآنتی‌بادی‌های ضدگلیکان (<span class="en" dir="ltr">Anti-Glycan IgG / IgA1</span>) ← تشکیل کمپلکس ایمنی در گردش (<span class="en" dir="ltr">IgG-IgA1</span>) ← رسوب در مزانژیوم گلومرول (<span class="en" dir="ltr">Mesangial Deposition</span>) ← فعال‌سازی مسیر آلترناتیو و لکتین کمپلمان ← التهاب و آسیب گلومرولی و هماچوری.<br/>
+              • <strong>علل ثانویه IgAN (اسلاید ۴۷):</strong> بیماری‌های مزمن کبدی (سیروز) و بیماری‌های روده‌ای (بیماری سلیاک، کرون، درماتیت هرپتی‌فرمیس) و اسپوندیلیت آنکیلوزان.
+            </p>
+            <p>
+              <strong>۲. سندرم‌های ارثی هماچوری ایزوله (اسلاید ۵۰):</strong><br/>
+              • <strong>سندرم آلپورت (<span class="en" dir="ltr">Alport Syndrome</span>):</strong> نفریت ارثی پیشرونده به سمت نارسایی مزمن کلیه همراه با <strong>ناشنوایی حسی-عصبی (<span class="en" dir="ltr">Nerve Deafness</span>)</strong> و <strong>اختلالات چشمی</strong> شامل دررفتگی عدسی یا لنتیکونوس قدامی (<span class="en" dir="ltr">Lens Dislocation / Anterior Lenticonus</span>)، کاتاراکت خلفی (<span class="en" dir="ltr">Posterior Cataracts</span>) و دیستروفی قرنیه (<span class="en" dir="ltr">Corneal Dystrophy</span>). در شایع‌ترین فرم (<span class="en" dir="ltr">X-Linked</span>؛ ~۸۵٪ موارد به علت جهش ژن <span class="en" dir="ltr">COL4A5</span>)، مردان سندرم کامل را نشان می‌دهند و زنان ناقل معمولاً فقط هماچوری دارند (اشکال نادر اتوزومال مغلوب و غالب <span class="en" dir="ltr">COL4A3/COL4A4</span> در هر دو جنس با شدت یکسان بروز می‌کنند).<br/>
+              • <strong>بیماری غشای پایه نازک (<span class="en" dir="ltr">Thin Basement Membrane Disease / Benign Familial Hematuria</span>):</strong> هماچوری فامیلی بدون علامت که در آزمایش ادرار روتین کشف می‌شود؛ با نازک شدن منتشر <span class="en" dir="ltr">GBM</span> به ضخامت <span class="hl-mark">۱۵۰ تا ۲۵۰ نانومتر</span> (در مقایسه با ۳۰۰ تا ۴۰۰ نانومتر در بزرگسال سالم) در میکروسکوپ الکترونی مشخص می‌شود. عملکرد کلیه کاملاً طبیعی و پیش‌آگهی عالی است.
+            </p>
+            <p>
+              <strong>۳. گلومرولونفریت مزمن (<span class="en" dir="ltr">Chronic Glomerulonephritis</span> — اسلایدهای ۵۱ تا ۵۳):</strong><br/>
+              • <strong>علل:</strong> دوره‌های تکراری گلومرولونفریت حاد، نفرواسکلروز ناشی از افزایش فشار خون، آسیب‌های توبولی-بینابینی مزمن، و بیماری‌های خودایمنی (لوپوس).<br/>
+              • <strong>پاتوفیزیولوژی:</strong> <strong>کاهش ابعاد کلیه به یک‌پنجم ابعاد طبیعی</strong> + ایجاد بافت‌های فیبروزی و اسکارهای متعدد در پارانشیم کلیه + سطح ناهموار و نامنظم قشر کلیه.<br/>
+              • <strong>تظاهرات بالینی (علائم نارسایی کلیه — اسلاید ۵۲):</strong> برخی بیماران مبتلا به بیماری شدید تا چندین سال هیچ‌گونه نشانه‌ای ندارند؛ سپس افزایش تحریک‌پذیری، سردرد، سرگیجه، اختلالات گوارشی، سوءتغذیه و کاهش وزن، ادم دور چشمی و عمومی، رنگدانه‌های زرد-خاکستری پوست (<span class="en" dir="ltr">Uremic Hue</span>)، فشار خون طبیعی یا به شدت بالا و خونریزی شبکیه، کاردیومگالی و وریدهای متسع گردنی، نوروپاتی محیطی، گیجی و عدم تمرکز، و پریکاردیت بروز می‌کند.<br/>
+              • <strong>تدابیر طبی (اسلاید ۵۳):</strong> ۱) درمان فشار خون: محدود کردن آب و سدیم + دارودرمانی، ۲) دیورتیک جهت درمان احتباس مایع، ۳) مصرف پروتئین با ارزش بیولوژیک بالا، ۴) مصرف کالری کافی، و ۵) شروع دیالیز در زمان مناسب برای کاهش عوارض و علائم اورمیک.
+            </p>
+          </div>
+        `,
+        pearl: `
+          تفاوت طلایی <span class="en" dir="ltr">IgA Nephropathy</span> با <span class="en" dir="ltr">PSGN</span>: در <span class="en" dir="ltr">IgAN</span> هماچوری <strong>هم‌زمان (۱ تا ۳ روز پس از شروع)</strong> با عفونت تنفسی فوقانی (<span class="en" dir="ltr">Synpharyngitic Hematuria</span>) رخ می‌دهد و <strong>سطح سرمی C3 کاملاً نرمال است</strong>؛ در حالی که در <span class="en" dir="ltr">PSGN</span> دوره نهفته ۱ تا ۳ هفته‌ای وجود دارد و C3 سرم پایین است!
+        `,
+        extraInfo: `
+          <strong>نکات تکمیلی هاریسون ۲۰۲۵ (فصل ۳۲۶) و سیسیل ۲۰۲۲ (فصل ۲۶):</strong><br/>
+          • <strong>پاتولوژی و درمان نوین در IgAN:</strong> بیوپسی کلیه با امتیاز <strong><span class="en" dir="ltr">MEST-C (Oxford Classification)</span></strong> ارزیابی می‌شود. علاوه بر مهارکننده‌های <span class="en" dir="ltr">RAS</span> و <span class="en" dir="ltr">SGLT-2i</span>، در هاریسون ۲۰۲۵ داروهای هدفمند جدید شامل بودزوناید با رهش هدفمند روده‌ای (<span class="en" dir="ltr">Targeted-Release Budesonide</span>؛ مهار تولید <span class="en" dir="ltr">Gd-IgA1</span> در پلاک‌های پیر)، <span class="en" dir="ltr">Sparsentan</span> (آنتاگونیست دوگانه اندوتلین-۱ و آنژیوتانسین II) و <span class="en" dir="ltr">Avacopan</span> ذکر شده‌اند.<br/>
+          • <strong>تشخیص و پیوند در سندرم آلپورت:</strong> در میکروسکوپ الکترونی، لایه‌لایه شدن و شکافته شدن <span class="en" dir="ltr">GBM</span> نمای کلاسیک <strong>سبدبافته (<span class="en" dir="ltr">Basket-Weave Appearance</span>)</strong> ایجاد می‌کند و نبود زنجیره <span class="en" dir="ltr">α5(IV)</span> در بیوپسی پوست می‌تواند فرم وابسته به X را بدون نیاز به بیوپسی کلیه تشخیص دهد. نکته مهم پیوند: چون بیماران آلپورت فاقد زنجیره <span class="en" dir="ltr">α3(IV)</span> هستند، پس از پیوند کلیه سالم در ۵ تا ۱۰٪ موارد دچار <strong>بیماری ضد غشای پایه گلومرولی (<span class="en" dir="ltr">De Novo Anti-GBM Disease</span>)</strong> در کلیه پیوندی می‌شوند!
+        `
+      },
+
+      // گام ۱۲: غلط رو پیدا کن
+      {
+        id: 12,
+        type: 'spot_error',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'غلط رو پیدا کن',
+        needsAction: true,
+        question: `
+          توی برگه خلاصه پرونده جوان ۲۴ ساله‌ای که با هماچوری واضح هنگام گلودرد مراجعه کرده، کدوم عبارت خطای علمی داره؟
+        `,
+        instruction: 'روی بخشی بزن که ایراد داره. فقط یکی از بخش‌های مشخص‌شده غلطه.',
+        segments: [
+          { kind: 'text', text: 'مرد ۲۴ ساله، ۲ روز پس از شروع فارنژیت ویروسی با ادرار قرمز-قهوه‌ای مراجعه کرد. آزمایش ادرار ' },
+          { kind: 'tag', id: 'ok1', text: 'گلبول‌های قرمز بدشکل و کاست RBC', isErr: false },
+          { kind: 'text', text: ' را نشان داد. پزشک تشخیص ' },
+          { kind: 'tag', id: 'ok2', text: 'نفروپاتی IgA (بیماری برگر) ناشی از رسوب مزانژیال Gd-IgA1', isErr: false },
+          { kind: 'text', text: ' را مطرح کرد و اشاره نمود که ' },
+          { kind: 'tag', id: 'err1', text: 'سطح سرمی کمپلمان C3 در این بیماری به شدت کاهش می‌یابد و برای تشخیص ضروری است', isErr: true },
+          { kind: 'text', text: ' و همچنین ' },
+          { kind: 'tag', id: 'ok3', text: 'درمان اولیه شامل کنترل فشار خون و پروتئینوری با مهارکننده ACE است', isErr: false },
+          { kind: 'text', text: '.' }
+        ],
+        correction: `
+          <strong>اصلاح علمی:</strong> در <span class="en" dir="ltr">IgA Nephropathy</span> (برخلاف <span class="en" dir="ltr">PSGN</span> که C3 سرم پایین است)، با وجود رسوب C3 در مزانژیوم بیوپسی، <strong>سطح سرمی کمپلمان C3 و C4 کاملاً طبیعی است</strong>!
+        `,
+        rightTitle: 'درسته',
+        rightBody: `
+          درسته. طبیعی بودن سطح سرمی C3 یکی از مهم‌ترین کلیدهای افتراق <span class="en" dir="ltr">IgA Nephropathy</span> (هماچوری هم‌زمان با گلودرد) از <span class="en" dir="ltr">PSGN</span> (هماچوری ۲ تا ۳ هفته پس از گلودرد با C3 پایین) است.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          این بخش از نظر علمی کاملاً صحیحه (هماچوری هم‌زمان با فارنژیت، رسوب مزانژیال Gd-IgA1 و درمان پایه با ACEi). به نتیجه آزمایش سرمی کمپلمان C3 دقت کن!
+        `
+      },
+
+      // گام ۱۳: دسته‌بندی سناریوها + جواب کیس اول درس
+      {
+        id: 13,
+        type: 'classify',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دسته‌بندی سناریوها',
+        needsAction: true,
+        question: `
+          هر کدوم از این ۴ سناریوی بالینی رو به تشخیص گلومرولی متناظرش وصل کن:
+        `,
+        catA: 'گروه اول',
+        catB: 'گروه دوم',
+        items: [
+          {
+            id: 'm1',
+            title: 'پسر ۸ ساله، ۲ هفته پس از زردزخم پوستی با ادم دور چشم، فشار خون 150/92 و C3 سرم پایین',
+            sub: 'مشاهده کاست‌های RBC و رسوبات گنبدی‌شکل ساب‌اپی‌تلیال (Humps)',
+            labelA: 'PSGN (سندرم نفریتیک حاد)',
+            labelB: 'Minimal Change Disease',
+            correct: 'A',
+            explain: 'دوره نهفته ۲ هفته‌ای پس از زردزخم، پرفشاری خون، کاست RBC و افت ایزوله C3 نمای کلاسیک PSGN است.'
+          },
+          {
+            id: 'm2',
+            title: 'مرد ۵۲ ساله با پروتئینوری ۱۱ گرم در روز، آلبومین ۱.۷، Anti-PLA2R+ و ترومبوز ورید کلیوی چپ',
+            sub: 'ضخیم شدن منتشر دیواره مویرگی و نمای Spikes در رنگ‌آمیزی نقره',
+            labelA: 'Membranous Nephropathy',
+            labelB: 'IgA Nephropathy',
+            correct: 'A',
+            explain: 'نفروپاتی غشایی شایع‌ترین علت سندرم نفروتیک اولیه در بزرگسالان است و بیشترین ریسک RVT را دارد.'
+          },
+          {
+            id: 'm3',
+            title: 'مرد ۲۵ ساله سیگاری با هموپتزی شدید، الیگوری، کراتینین ۵.۲ و رسوب خطی IgG در ایمونوفلورسانس',
+            sub: 'اتوآنتی‌بادی علیه زنجیره α3 کلاژن تیپ IV در GBM و آلوئول ریه',
+            labelA: 'Type I RPGN (سندرم گودپاسچر)',
+            labelB: 'Type III RPGN (واسکولیت ANCA)',
+            correct: 'A',
+            explain: 'سندرم کلیوی-ریوی همراه با الگوی خطی (Linear) ایمونوفلورسانس مشخصه بیماری Anti-GBM / Goodpasture است.'
+          },
+          {
+            id: 'm4',
+            title: 'جوان ۱۹ ساله با هماچوری پایدار، ناشنوایی حسی-عصبی دوطرفه و لنتیکونوس قدامی عدسی چشم',
+            sub: 'نمای سبدبافته (Basket-Weave) غشای پایه در میکروسکوپ الکترونی',
+            labelA: 'Alport Syndrome (جهش COL4A5)',
+            labelB: 'Thin Basement Membrane Disease',
+            correct: 'A',
+            explain: 'هم‌زمانی نفریت ارثی پیشرونده با ناشنوایی عصبی و اختلالات عدسی چشم تشخیص سندرم آلپورت را قطعی می‌کند.'
+          }
+        ],
+        caseResolution: `
+          حالا هر دو بخش معمای <strong>کیس اول درس</strong> کاملاً روشن شد:<br/>
+          <strong>۱) بیمار اول (پسر ۹ ساله با <span class="en" dir="ltr">PSGN</span> — سندرم نفریتیک حاد):</strong> التهاب حاد مویرگ‌های گلومرولی باعث تخریب <span class="en" dir="ltr">GBM</span>، عبور گلبول‌های قرمز (ادرار کولا‌رنگ) و افت <span class="en" dir="ltr">GFR</span> همراه با <strong>احتباس اولیه سدیم و آب</strong> می‌شود؛ این افزایش حجم داخل عروقی مستقیماً پرفشاری خون (<span class="en" dir="ltr">HTN</span>) و خطر ادم ریه ایجاد می‌کند، بنابراین محدودیت سدیم و کنترل فشار خون محور درمان است.<br/>
+          <strong>۲) بیمار دوم (مرد ۴۵ ساله با <span class="en" dir="ltr">Nephrotic Syndrome</span> شدید):</strong> مشکل اصلی آسیب پودوسیت‌ها و از دست رفتن بار منفی <span class="en" dir="ltr">GBM</span> است که به نشت عظیم پروتئین (<span class="en" dir="ltr">11 g/24h</span>) و افت شدید آلبومین (<span class="en" dir="ltr">1.8 g/dL</span>) منجر می‌شود؛ هم‌زمان با آلبومین، پروتئین ضدانعقاد طبیعی <strong><span class="en" dir="ltr">Antithrombin III</span></strong> نیز از ادرار دفع شده و کبد به صورت جبرانی فیبرینوژن بیشتری می‌سازد که با ایجاد حالت هیپرکوآگولابل شدید منجر به <strong>ترومبوز ورید کلیوی چپ (<span class="en" dir="ltr">RVT</span>)</strong> (درد پهلوی چپ و هماچوری) شده است.
+        `
+      },
+
+      // گام ۱۴: جمع‌بندی جاخالی + مرور فلش‌کارت پایانی
+      {
+        id: 14,
+        type: 'final_summary_cards',
+        pillColor: 'bg-[#148F77]',
+        badge: 'جمع‌بندی و مرور نهایی',
+        needsAction: true,
+        summaryTitle: 'خلاصه این مفهوم؛ جاهای خالی با خودته:',
+        sentences: [
+          {
+            id: 'z1',
+            parts: [
+              'در سندرم نفروتیک، افزایش دریافت پروتئین رژیم غذایی تنها زمانی ضرورت دارد که دفع پروتئین ادرار بیش از ',
+              { blankId: 'q1', correct: '۱۰ گرم در ۲۴ ساعت', options: ['۱۰ گرم در ۲۴ ساعت', '۳.۵ گرم در ۲۴ ساعت'] },
+              ' باشد و در موارد پرخطر مثل نفروپاتی غشایی و آمیلوئیدوز تجویز ',
+              { blankId: 'q2', correct: 'ضدانعقاد (Anticoagulation)', options: ['ضدانعقاد (Anticoagulation)', 'آنتی‌بیوتیک روزانه'] },
+              ' مد نظر قرار می‌گیرد.'
+            ]
+          },
+          {
+            id: 'z2',
+            parts: [
+              'الگوی ایمونوفلورسانس در سندرم گودپاسچر (تیپ I RPGN) به صورت ',
+              { blankId: 'q3', correct: 'خطی (Linear IgG)', options: ['خطی (Linear IgG)', 'منفی (Pauci-immune)'] },
+              ' و در واسکولیت‌های مرتبط با ANCA (تیپ III RPGN) به صورت ',
+              { blankId: 'q4', correct: 'منفی (Pauci-immune)', options: ['منفی (Pauci-immune)', 'گرانولار (Granular)'] },
+              ' دیده می‌شود.'
+            ]
+          },
+          {
+            id: 'z3',
+            parts: [
+              'در بیماری غشای پایه نازک (هماچوری فامیلی خوش‌خیم)، ضخامت GBM در میکروسکوپ الکترونی به ',
+              { blankId: 'q5', correct: '۱۵۰ تا ۲۵۰ نانومتر', options: ['۱۵۰ تا ۲۵۰ نانومتر', 'بیش از ۶۰۰ نانومتر'] },
+              ' کاهش می‌یابد و عملکرد کلیه طبیعی باقی می‌ماند.'
+            ]
+          }
+        ],
+        cards: [
+          {
+            statement: 'در بیماری حداقل تغییرات (MCD)، میکروسکوپ نوری کاملاً نرمال است و محو شدن زوائد پایی پودوسیت‌ها فقط با میکروسکوپ الکترونی دیده می‌شود.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! همچنین ایمونوفلورسانس در MCD منفی است و این بیماری شایع‌ترین علت سندرم نفروتیک در کودکان (۷۰–۹۰٪) است.',
+            tags: ['MCD', 'پاتولوژی']
+          },
+          {
+            statement: 'واریانت Tip Lesion در طبقه‌بندی کلمبیا دارای بدترین پیش‌آگهی در میان تمام انواع FSGS است و در بیماران HIV دیده می‌شود.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: واریانت Collapsing (Collapsing Glomerulopathy) بدترین پیش‌آگهی را دارد و با HIV و افراد آفریقایی-آمریکایی مرتبط است؛ Tip Lesion خوش‌خیم‌ترین پاسخ را به استروئید می‌دهد.',
+            tags: ['FSGS', 'طبقه‌بندی کلمبیا']
+          },
+          {
+            statement: 'اگر نمونه بیوپسی کلیه تعداد کمی گلومرول داشته باشد یا فقط از قشر سطحی گرفته شود، ممکن است تشخیص FSGS به اشتباه Minimal Change Disease گزارش شود.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! ضایعات اولیه FSGS فوکال و سگمنتال هستند و ابتدا در گلومرول‌های عمقی نزدیک مرز کورتیکومدولاری ایجاد می‌شوند.',
+            tags: ['بیوپسی کلیه', 'FSGS']
+          },
+          {
+            statement: 'در گلومرولونفریت مزمن، ابعاد کلیه‌ها به دلیل التهاب و ادم به ۲ برابر اندازه طبیعی افزایش می‌یابد.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: در گلومرولونفریت مزمن ابعاد کلیه به یک‌پنجم ابعاد طبیعی کاهش می‌یابد و پارانشیم دچار فیبروز، اسکار و سطح ناهموار قشری می‌شود.',
+            tags: ['گلومرولونفریت مزمن', 'پاتوفیزیولوژی']
+          },
+          {
+            statement: 'در بیماری رسوب متراکم (Dense Deposit Disease یا MPGN تیپ II)، ایمونوفلورسانس رنگ‌آمیزی شدید و ایزوله برای کمپلمان C3 نشان می‌دهد.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! این بیماری ناشی از اختلال مسیر آلترناتیو کمپلمان (اغلب با حضور C3 Nephritic Factor) و رسوب نوارهای متراکم داخل GBM است.',
+            tags: ['MPGN تیپ II', 'کمپلمان C3']
+          },
+          {
+            statement: 'بیمار مبتلا به سندرم نفروتیک با دفع پروتئین ۶ گرم در روز باید فوراً تحت رژیم غذایی پرپروتئین (۲ گرم/کیلوگرم/روز) قرار گیرد.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: رژیم معمولی پروتئین (۰.۸ تا ۱ گرم/کیلوگرم/روز) توصیه می‌شود و افزایش پروتئین رژیم تنها زمانی ضرورت دارد که دفع پروتئین از ۱۰ گرم در ۲۴ ساعت بیشتر باشد.',
+            tags: ['تغذیه در نفروتیک', 'تدابیر طبی']
+          },
+          {
+            statement: 'در سندرم آلپورت وابسته به کروموزوم X، مردان سندرم کامل (نفریت، ناشنوایی عصبی و دررفتگی عدسی/لنتیکونوس) را بروز می‌دهند و زنان ناقل معمولاً فقط هماچوری دارند.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! حدود ۸۵٪ موارد آلپورت به صورت X-linked (جهش COL4A5) به ارث می‌رسند.',
+            tags: ['سندرم آلپورت', 'ژنتیک']
+          },
+          {
+            statement: 'سندرم گودپاسچر (Goodpasture Syndrome) به علت اتوآنتی‌بادی علیه زنجیره α3 کلاژن تیپ IV در غشای پایه گلومرولی و آلوئولار ایجاد می‌شود.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! در مردان جوان سیگاری یا تماس با حلال‌های هیدروکربنی با هموپتزی و RPGN همراه با ایمونوفلورسانس خطی IgG تظاهر می‌یابد.',
+            tags: ['سندرم گودپاسچر', 'Anti-GBM']
+          }
+        ]
+      }
+    ];
+
+    // وضعیت برنامه
+    const state = {
+      unlocked: 1,
+      unifiedView: false,
+      quiz3: { picked: null, conf: null },
+      twoCases6: { picked: null },
+      quiz9: { picked: null, conf: null },
+      spotError12: { picked: null },
+      classify13: { picks: {}, checked: false },
+      blanks14: {},
+      flashcard14: { idx: 0, answers: {} }
+    };
+
+    function toFa(num) {
+      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, x => d[x]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function isStepDone() {
+      const current = STEPS[state.unlocked - 1];
+      if (!current || !current.needsAction) return true;
+      if (current.id === 3) return Boolean(state.quiz3.picked && state.quiz3.conf);
+      if (current.id === 6) return Boolean(state.twoCases6.picked);
+      if (current.id === 9) return Boolean(state.quiz9.picked && state.quiz9.conf);
+      if (current.id === 12) return Boolean(state.spotError12.picked);
+      if (current.id === 13) return Boolean(state.classify13.checked);
+      if (current.id === 14) return Object.keys(state.blanks14).length >= 5;
+      return true;
+    }
+
+    function updateTopAndBottom() {
+      const pills = document.getElementById('progressPills');
+      const badge = document.getElementById('stepBadge');
+      if (badge) badge.textContent = `${toFa(state.unlocked)}/${toFa(STEPS.length)}`;
+
+      pills.innerHTML = STEPS.map((s, idx) => {
+        const active = idx < state.unlocked;
+        const cls = active ? s.pillColor : 'bg-[#DCEAE6]';
+        return `
+          <button type="button"
+            onclick="jumpToStep(${idx})"
+            title="گام ${toFa(idx + 1)}: ${s.badge}"
+            aria-label="گام ${toFa(idx + 1)}"
+            style="height: 6px;"
+            class="flex-1 rounded-full transition-all duration-300 ${cls} ${active ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}">
+          </button>
+        `;
+      }).join('');
+
+      const btn = document.getElementById('btnContinue');
+      const bar = document.getElementById('bottomBar');
+
+      if (state.unifiedView) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const ready = isStepDone();
+      btn.disabled = !ready;
+
+      if (state.unlocked >= STEPS.length) {
+        btn.textContent = 'مشاهده نمای یکپارچه جزوه (شب امتحان)';
+        btn.disabled = false;
+      } else {
+        btn.textContent = 'ادامه';
+      }
+    }
+
+    function jumpToStep(idx) {
+      if (idx >= state.unlocked && !state.unifiedView) return;
+      const el = document.getElementById(`card-step-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleContinue() {
+      if (state.unlocked >= STEPS.length) {
+        toggleStudyMode(true);
+        return;
+      }
+      if (!isStepDone()) return;
+
+      const nextIdx = state.unlocked;
+      state.unlocked += 1;
+      renderAll(nextIdx);
+
+      requestAnimationFrame(() => {
+        setTimeout(() => jumpToStep(nextIdx), 70);
+      });
+    }
+
+    function renderStepHeader(step) {
+      if (step.type === 'case') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-full bg-teal-900/10 text-[#183B37] flex items-center justify-center text-xs font-black">؟</span>
+            <span class="text-xs font-extrabold text-[#183B37]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'lesson') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2.5 px-1">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-[#F39C12] flex items-center justify-center text-xs">📖</span>
+            <span class="text-xs font-extrabold text-[#D97706]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'final_summary_cards') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-lg bg-teal-100 text-[#148F77] flex items-center justify-center text-xs">🎓</span>
+            <span class="text-xs font-extrabold text-[#148F77]">${step.badge}</span>
+          </div>
+        `;
+      }
+      const icons = {
+        quiz: step.id === 9 ? '🎯' : '💡',
+        two_cases: '⚖️',
+        spot_error: '🔍',
+        classify: '🗂️'
+      };
+      return `
+        <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+          <span class="w-6 h-6 rounded-lg bg-purple-100 text-[#8E44AD] flex items-center justify-center text-xs">${icons[step.type] || '💡'}</span>
+          <span class="text-xs font-extrabold text-[#8E44AD]">${step.badge}</span>
+        </div>
+      `;
+    }
+
+    function buildCardHtml(step, idx, isNew, isUnified) {
+      const anim = (isNew && !isUnified) ? 'card-enter' : '';
+      const headerHtml = renderStepHeader(step);
+
+      // ۱. کیس بالینی آغازین
+      if (step.type === 'case') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="case-dark-card relative overflow-hidden bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-lg">
+              <div aria-hidden="true" class="absolute -top-3 -right-2 text-[115px] font-black text-white/[0.06] leading-none pointer-events-none select-none">؟</div>
+              <div class="relative z-10">
+                <div class="text-xs font-extrabold text-amber-300 mb-3">${step.prompt}</div>
+                ${step.html}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ۲. درسنامه + نکته + باکس توضیحات اضافه تر
+      if (step.type === 'lesson') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card relative p-5 sm:p-6 pt-7">
+              <span class="absolute -top-3 left-5 bg-[#F39C12] text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm">
+                نکته
+              </span>
+              <div>${step.html}</div>
+
+              ${step.pearl ? `
+                <div class="mt-4 bg-[#FCF6E8] border border-[#F3E5C8] rounded-2xl p-3.5 flex items-start gap-2.5">
+                  <span class="text-amber-600 text-base mt-0.5 shrink-0">💡</span>
+                  <p class="text-[13.5px] leading-7 text-amber-950/95 font-medium m-0">${step.pearl}</p>
+                </div>
+              ` : ''}
+
+              ${step.extraInfo ? `
+                <div class="extra-ref-box">
+                  <div class="inline-flex items-center gap-1.5 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                    <span>📚</span>
+                    <span>توضیحات اضافه تر (هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)</span>
+                  </div>
+                  <p class="text-[13px] sm:text-[13.5px] leading-7 text-slate-800 m-0">${step.extraInfo}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۳. حدس بزن / محک بزن
+      if (step.type === 'quiz') {
+        const slice = step.id === 3 ? state.quiz3 : state.quiz9;
+        const chosen = isUnified ? step.correctId : slice.picked;
+        const conf = isUnified ? 'sure' : slice.conf;
+        const showFb = Boolean(chosen && conf);
+        const isRight = chosen === step.correctId;
+
+        const opts = step.options.map((o, i) => {
+          const isPicked = chosen === o.id;
+          let box = 'border-slate-200 bg-white text-slate-800 hover:border-teal-400';
+          let num = 'bg-slate-100 text-slate-500 border-slate-200';
+
+          if (showFb) {
+            if (o.id === step.correctId) {
+              box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+              num = 'bg-[#148F77] text-white border-[#148F77]';
+            } else if (isPicked) {
+              box = 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              num = 'bg-[#C0392B] text-white border-[#C0392B]';
+            } else {
+              box = 'border-slate-200/70 bg-slate-50/70 text-slate-400';
+            }
+          } else if (isPicked) {
+            box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+            num = 'bg-[#148F77] text-white border-[#148F77]';
+          }
+
+          return `
+            <button type="button" onclick="pickQuizOpt(${step.id}, '${o.id}')"
+              class="min-h-[48px] w-full text-right p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 cursor-pointer ${box}">
+              <span class="text-[14.5px] leading-7">${o.text}</span>
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${num}">
+                ${toFa(i + 1)}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-2.5">${opts}</div>
+
+              ${(chosen && !isUnified) ? `
+                <div class="grid grid-cols-2 gap-2.5 mt-3.5 card-enter">
+                  <button type="button" onclick="pickQuizConf(${step.id}, 'sure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer bg-[#148F77] text-white shadow-xs">
+                    <span>✓</span>
+                    <span>مطمئنم</span>
+                  </button>
+                  <button type="button" onclick="pickQuizConf(${step.id}, 'unsure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold border flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                      conf === 'unsure' ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }">
+                    <span class="w-4 h-4 rounded-full border border-current inline-flex items-center justify-center text-[10px]">؟</span>
+                    <span>شک دارم</span>
+                  </button>
+                </div>
+              ` : ''}
+
+              ${showFb ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۴. دو کیس، یه تفاوت
+      if (step.type === 'two_cases') {
+        const picked = isUnified ? step.correctId : state.twoCases6.picked;
+        const isRight = picked === step.correctId;
+
+        const clsA = picked
+          ? (step.correctId === 'A' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'A' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        const clsB = picked
+          ? (step.correctId === 'B' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'B' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="pickTwoCase('A')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsA}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseA.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseA.text}</span>
+                </button>
+                <button type="button" onclick="pickTwoCase('B')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsB}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseB.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseB.text}</span>
+                </button>
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${step.feedbackTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${step.feedbackBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۵. غلط رو پیدا کن
+      if (step.type === 'spot_error') {
+        const picked = isUnified ? 'err1' : state.spotError12.picked;
+        const targetSeg = step.segments.find(s => s.id === picked);
+        const isRight = targetSeg && targetSeg.isErr;
+
+        const inlineHtml = step.segments.map(s => {
+          if (s.kind === 'text') return s.text;
+          let cls = 'err-tag';
+          if (picked) {
+            if (s.isErr) cls += ' tag-right';
+            else if (s.id === picked) cls += ' tag-wrong';
+          }
+          return `<button type="button" onclick="pickSpotErr('${s.id}')" class="${cls}">${s.text}</button>`;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-1">${step.question}</p>
+              <p class="text-xs font-semibold text-slate-500 mb-4">${step.instruction}</p>
+
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs">
+                <div class="text-[14.5px] leading-9 text-slate-800">${inlineHtml}</div>
+                ${picked ? `
+                  <div class="mt-3.5 pt-3 border-t border-dashed border-slate-300 text-[13.5px] leading-7 text-slate-700 font-semibold card-enter">
+                    ${step.correction}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۶. دسته‌بندی سناریوها + جواب کیس اول درس
+      if (step.type === 'classify') {
+        const checked = isUnified ? true : state.classify13.checked;
+
+        const itemsHtml = step.items.map(it => {
+          const p = isUnified ? it.correct : state.classify13.picks[it.id];
+          const ok = checked && p === it.correct;
+          const wrap = checked
+            ? (ok ? 'bg-[#E8F8F5] border-[#52B79F]' : 'bg-[#FDEDEC] border-[#C0392B]')
+            : 'bg-white border-slate-200/90';
+
+          const btnA = checked
+            ? (it.correct === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'A' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          const btnB = checked
+            ? (it.correct === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'B' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          return `
+            <div class="rounded-2xl border p-3.5 transition-all shadow-2xs ${wrap}">
+              <div class="text-sm font-extrabold text-slate-900 mb-0.5">${it.title}</div>
+              <div class="text-xs text-slate-500 mb-3">${it.sub}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="pickClassify('${it.id}', 'A')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnA}">
+                  ${it.labelA}
+                </button>
+                <button type="button" onclick="pickClassify('${it.id}', 'B')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnB}">
+                  ${it.labelB}
+                </button>
+              </div>
+              ${checked ? `
+                <div class="mt-2.5 pt-2.5 border-t border-dashed border-slate-300/80 text-xs leading-6 text-slate-800 font-semibold">
+                  ${it.explain}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-3">${itemsHtml}</div>
+
+              ${!isUnified ? `
+                <button type="button" onclick="checkClassify()"
+                  class="min-h-[48px] w-full mt-4 py-2.5 rounded-full border-2 border-[#148F77] text-[#148F77] hover:bg-[#E8F8F5] text-sm font-extrabold transition cursor-pointer">
+                  بررسی
+                </button>
+              ` : ''}
+
+              ${checked ? `
+                <div class="mt-4 rounded-2xl bg-[#E8F8F5] border border-[#8AD3C5] p-4 text-teal-950 card-enter">
+                  <div class="text-xs font-extrabold text-[#148F77] mb-1">جواب کیس اول درس</div>
+                  <p class="text-[13.5px] leading-7 font-medium m-0">${step.caseResolution}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۷. گام ۱۴: جمع‌بندی جاخالی + مرور فلش‌کارت پایانی
+      if (step.type === 'final_summary_cards') {
+        const sentencesHtml = step.sentences.map((sent, sIdx) => {
+          const blanksMeta = [];
+          const renderedSentence = sent.parts.map(p => {
+            if (typeof p === 'string') return p;
+            blanksMeta.push(p);
+            const val = isUnified ? p.correct : state.blanks14[p.blankId];
+            const ok = val === p.correct;
+            const cls = val
+              ? (ok ? 'bg-[#E8F8F5] text-[#148F77] border-[#148F77]' : 'bg-[#FDEDEC] text-[#C0392B] border-[#C0392B]')
+              : 'text-[#B45309] border-[#B45309]';
+            return `<span class="inline-block min-w-[96px] text-center border-b-2 border-dashed px-2 mx-1 rounded-md font-extrabold ${cls}">${val || '؟'}</span>`;
+          }).join('');
+
+          const optionGroupsHtml = blanksMeta.map((b, bIdx) => {
+            const val = isUnified ? b.correct : state.blanks14[b.blankId];
+            const buttons = b.options.map(opt => {
+              const sel = val === opt;
+              const ok = opt === b.correct;
+              let cls = 'border-slate-200 bg-white text-slate-700 hover:border-teal-400';
+              if (sel) {
+                cls = ok
+                  ? 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-extrabold'
+                  : 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              }
+              return `
+                <button type="button" onclick="pickBlank('${b.blankId}', '${opt}')"
+                  class="min-h-[48px] flex-1 text-right px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${cls}">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${sel ? (ok ? 'bg-[#148F77]' : 'bg-[#C0392B]') : 'bg-slate-300'}"></span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('');
+
+            return `
+              <div class="mt-2">
+                ${blanksMeta.length > 1 ? `<div class="text-[11px] font-bold text-slate-400 mb-1">جای خالی ${toFa(bIdx + 1)}:</div>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${buttons}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="${sIdx > 0 ? 'pt-4 mt-4 border-t border-slate-100' : ''}">
+              <div class="flex items-start gap-2.5 mb-2.5">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0 mt-1">
+                  ${toFa(sIdx + 1)}
+                </span>
+                <p class="text-[14.5px] font-bold text-slate-900 leading-8 m-0">${renderedSentence}</p>
+              </div>
+              <div class="pr-8">${optionGroupsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        if (isUnified) {
+          const list = step.cards.map((fc, fi) => `
+            <div class="p-3.5 rounded-2xl border ${fc.isTrue ? 'bg-[#E8F8F5]/70 border-[#8AD3C5]' : 'bg-[#FDEDEC]/70 border-[#C0392B]/50'}">
+              <div class="text-xs font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'} mb-1">
+                کارت ${toFa(fi + 1)}: ${fc.isTrue ? '✓ جمله صحیح' : '✕ جمله غلط'}
+              </div>
+              <div class="text-sm font-bold text-slate-900 mb-1">${fc.statement}</div>
+              <div class="text-xs leading-6 text-slate-700">${fc.explanation}</div>
+            </div>
+          `).join('');
+
+          return `
+            <div id="card-step-${idx}" class="scroll-mt-24 space-y-5">
+              <div>
+                ${headerHtml}
+                <div class="helix-card p-5 sm:p-6">
+                  <p class="text-[15.5px] font-extrabold text-slate-900 mb-4">${step.summaryTitle}</p>
+                  ${sentencesHtml}
+                </div>
+              </div>
+              <div class="helix-card p-5 sm:p-6 space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">🃏 مرور سریع فلش‌کارت‌های شب امتحان</h3>
+                ${list}
+              </div>
+            </div>
+          `;
+        }
+
+        const fIdx = state.flashcard14.idx;
+        const fc = step.cards[fIdx];
+        const ans = state.flashcard14.answers[fIdx];
+        const done = Boolean(ans);
+        const right = (ans === 'true' && fc.isTrue) || (ans === 'false' && !fc.isTrue);
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 space-y-6 ${anim}">
+            <div>
+              ${headerHtml}
+              <div class="helix-card p-5 sm:p-6">
+                <p class="text-[15.5px] font-extrabold text-slate-900 mb-4">${step.summaryTitle}</p>
+                ${sentencesHtml}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+                <span class="w-6 h-6 rounded-lg bg-teal-100 text-[#148F77] flex items-center justify-center text-xs">🃏</span>
+                <span class="text-xs font-extrabold text-[#148F77]">مرور فلش‌کارت</span>
+              </div>
+
+              <div class="helix-card p-5 sm:p-6 min-h-[260px] flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-slate-400">مرور فعال حافظه</span>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-extrabold px-3 py-1 rounded-lg">
+                      کارت ${toFa(fIdx + 1)} از ${toFa(step.cards.length)}
+                    </span>
+                  </div>
+
+                  <p class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 leading-8 text-center my-4">
+                    ${fc.statement}
+                  </p>
+
+                  ${done ? `
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 card-enter">
+                      <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                        <span class="text-sm font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                          ${fc.isTrue ? 'این جمله درسته!' : 'این جمله غلطه!'}
+                        </span>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md ${
+                          ans === 'idk'
+                            ? 'bg-sky-100 text-sky-800'
+                            : (right ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')
+                        }">
+                          ${ans === 'idk' ? '؟ نمی‌دونستم' : (right ? '✓ درست گفتی' : '✕ اشتباه گفتی')}
+                        </span>
+                      </div>
+                      <p class="text-[13.5px] leading-7 text-slate-700 font-medium m-0">${fc.explanation}</p>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="flex items-center justify-end gap-1.5 mt-5 pt-3 border-t border-slate-100">
+                  ${fc.tags.map(t => `<span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2.5 py-1 rounded-md">${t}</span>`).join('')}
+                </div>
+              </div>
+
+              ${!done ? `
+                <div class="grid grid-cols-3 gap-2.5 mt-3">
+                  <button type="button" onclick="answerFlashcard('false')"
+                    class="min-h-[54px] bg-[#FDEDEC] hover:bg-rose-200/80 text-[#922B21] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                    <span class="w-7 h-7 rounded-full bg-[#C0392B] text-white flex items-center justify-center text-xs">✕</span>
+                    <span>غلطه</span>
+                  </button>
+                  <button type="button" onclick="answerFlashcard('idk')"
+                    class="min-h-[54px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#075985] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                    <span class="w-7 h-7 rounded-full bg-[#0284C7] text-white flex items-center justify-center text-xs">؟</span>
+                    <span>نمی‌دونم</span>
+                  </button>
+                  <button type="button" onclick="answerFlashcard('true')"
+                    class="min-h-[54px] bg-[#E8F8F5] hover:bg-emerald-200/80 text-[#0E6251] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                    <span class="w-7 h-7 rounded-full bg-[#148F77] text-white flex items-center justify-center text-xs">✓</span>
+                    <span>درسته</span>
+                  </button>
+                </div>
+              ` : `
+                <button type="button" onclick="nextFlashcard()"
+                  class="min-h-[52px] w-full mt-3 py-3.5 rounded-2xl bg-[#F39C12] hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-98 cursor-pointer">
+                  ${fIdx < step.cards.length - 1 ? 'فهمیدم ← کارت بعدی' : 'فهمیدم ← مرور مجدد کارت‌ها'}
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function dotsSeparator() {
+      return `
+        <div class="flex items-center justify-center gap-1.5 py-4" aria-hidden="true">
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+        </div>
+      `;
+    }
+
+    // رندر فید عمودی پیش‌رونده یا نمای یکپارچه شب امتحان (همراه با ۳ جدول مقایسه جامع)
+    function renderAll(newIdx = -1) {
+      const root = document.getElementById('contentRoot');
+
+      if (state.unifiedView) {
+        const unifiedTables = `
+          <div class="helix-card p-5 mb-5 border-2 border-[#148F77]/30 space-y-5">
+            <!-- جدول ۱: مقایسه سندرم نفریتیک و سندرم نفروتیک -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                📊 جدول ۱: مقایسه جامع سندرم نفریتیک و سندرم نفروتیک (اسلایدهای اساتید + هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5">ویژگی بالینی / پاتوفیزیولوژیک</th>
+                      <th class="p-2.5 bg-[#C0392B]">سندرم نفریتیک (<span class="en" dir="ltr" style="color:#fff;background:transparent;padding:0;">Nephritic</span>)</th>
+                      <th class="p-2.5 bg-[#148F77]">سندرم نفروتیک (<span class="en" dir="ltr" style="color:#fff;background:transparent;padding:0;">Nephrotic</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">پاتوفیزیولوژی سد فیلتراسیون</td>
+                      <td class="p-2.5">التهاب گلومرولی، ارتشاح نوتروفیل‌ها و تخریب <span class="en" dir="ltr">GBM</span> ← عبور گلبول‌های قرمز</td>
+                      <td class="p-2.5">آسیب و محو شدن زوائد پایی پودوسیت‌ها + از دست رفتن بار منفی <span class="en" dir="ltr">GBM</span> ← نشت پروتئین</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">پروتئینوری ۲۴ ساعته</td>
+                      <td class="p-2.5">خفیف تا متوسط (معمولاً <strong>کمتر از ۳.۵ گرم در روز</strong>)</td>
+                      <td class="p-2.5 font-extrabold text-teal-800">شدید: <strong>بیش از ۳.۵ گرم در روز</strong> (برای تشخیص کافی است)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">هماچوری و رسوب ادراری</td>
+                      <td class="p-2.5 font-bold text-rose-800">هماچوری واضح (ادرار کولا‌رنگ)، <span class="en" dir="ltr">Dysmorphic RBCs</span> و <span class="en" dir="ltr">RBC Casts</span></td>
+                      <td class="p-2.5">معمولاً آرام و بدون سلول؛ لیپیدوری (<span class="en" dir="ltr">Oval Fat Bodies</span> و <span class="en" dir="ltr">Fatty Casts</span>)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">فشار خون و ادم</td>
+                      <td class="p-2.5 font-bold text-rose-800">پرفشاری خون (<span class="en" dir="ltr">HTN</span>) و الیگوری ناشی از احتباس سدیم و آب + ادم دور چشم</td>
+                      <td class="p-2.5">ادم منتشر نرم و گوده‌گذار (دور چشم، اندام‌ها و آسیت)؛ فشار خون اغلب نرمال</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">آلبومین و لیپید سرم</td>
+                      <td class="p-2.5">معمولاً نرمال</td>
+                      <td class="p-2.5">هیپوآلبومینمی (<span class="en" dir="ltr">&lt; 3.5 g/dL</span>) و هیپرلیپیدمی شدید (کلسترول و TG بالا)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">عوارض و کلید تدابیر</td>
+                      <td class="p-2.5">انسفالوپاتی هیپرتانسیو، ادم ریه، <span class="en" dir="ltr">RPGN</span>؛ کنترل BP، محدودیت سدیم و مایعات</td>
+                      <td class="p-2.5">عفونت، کمبود Vit D، آنمی، <strong>ترومبوز ورید کلیوی (<span class="en" dir="ltr">RVT</span>)</strong>؛ <span class="en" dir="ltr">ACEi/ARB</span>، دیورتیک، استاتین، ضدانعقاد</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- جدول ۲: ۷ بیماری گلومرولی اصلی و طبقه‌بندی ایمونوفلورسانس RPGN -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                🔬 جدول ۲: جمع‌بندی ۷ بیماری گلومرولی اصلی و سه تیپ <span class="en" dir="ltr">RPGN</span> (پوشش کامل اسلایدها + رفرنس‌ها)
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#148F77]">بیماری گلومرولی</th>
+                      <th class="p-2.5">پاتولوژی / ایمونوفلورسانس / EM</th>
+                      <th class="p-2.5 bg-slate-800">تظاهرات بالینی و نکات کلیدی امتحان</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۱. <span class="en" dir="ltr">Acute Proliferative GN (PSGN)</span></td>
+                      <td class="p-2.5">پرولیفراسیون اندوکاپیلاری + نوتروفیل؛ IF گرانولار IgG/C3؛ EM: <span class="en" dir="ltr">Subepithelial Humps</span></td>
+                      <td class="p-2.5">۱–۳ هفته پس از فارنژیت یا ۲–۶ هفته پس از زردزخم استرپتوکوکی؛ <strong>افت C3 سرم با C4 نرمال</strong>؛ درمان حمایتی و پنی‌سیلین در عفونت فعال</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۲. <span class="en" dir="ltr">RPGN (Crescentic GN)</span></td>
+                      <td class="p-2.5">هلال (<span class="en" dir="ltr">Crescent</span>) در فضای بومن:<br/><strong>تیپ I:</strong> Linear IgG (Anti-GBM)<br/><strong>تیپ II:</strong> Granular (SLE, PSGN, IgA)<br/><strong>تیپ III:</strong> Pauci-immune (ANCA+)</td>
+                      <td class="p-2.5 font-bold text-rose-800">اورژانس نفریتیک با افت سریع GFR؛ سندرم گودپاسچر (مرد جوان سیگاری + هموپتزی) نیازمند <strong>پلاسمافرز فوری</strong> + استروئید + سیکلوفسفامید</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۳. <span class="en" dir="ltr">Minimal Change Disease (MCD)</span></td>
+                      <td class="p-2.5"><strong>LM:</strong> نرمال • <strong>IF:</strong> منفی • <strong>EM:</strong> محو شدن منتشر زوائد پایی پودوسیت‌ها</td>
+                      <td class="p-2.5">شایع‌ترین علت نفروتیک کودکان (۷۰–۹۰٪)؛ مرتبط با لنفوم هوچکین، NSAIDs و تیموما؛ پاسخ عالی (> ۹۰٪) به استروئید</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۴. <span class="en" dir="ltr">FSGS</span></td>
+                      <td class="p-2.5">اسکلروز فوکال و سگمنتال (شروع در گلومرول‌های عمقی)؛ ۵ واریانت کلمبیا (NOS, Perihilar, Cellular, Tip, Collapsing)</td>
+                      <td class="p-2.5">علل ثانویه: HIV (Collapsing با بدترین پیش‌آگهی)، چاقی، آژنزی، هروئین، IFN، ژنتیک (<span class="en" dir="ltr">APOL1</span>)؛ <span class="en" dir="ltr">suPAR</span> غیر اختصاصی است</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۵. <span class="en" dir="ltr">Membranous Nephropathy</span></td>
+                      <td class="p-2.5">ضخیم شدن منتشر GBM + رسوبات ساب‌اپی‌تلیال (<span class="en" dir="ltr">Spikes</span>)؛ IgG و C3 گرانولار</td>
+                      <td class="p-2.5 font-bold text-teal-800">شایع‌ترین علت نفروتیک اولیه بزرگسالان (<span class="en" dir="ltr">Anti-PLA2R+</span> در ۷۰–۸۰٪)؛ ثانویه به تومور توپر، HBV/HCV، SLE، پنی‌سیلامین؛ بیشترین ریسک RVT</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۶. <span class="en" dir="ltr">MPGN / C3 Glomerulopathy</span></td>
+                      <td class="p-2.5">نمای دوخطی (<span class="en" dir="ltr">Tram-Track</span>)؛ تیپ I (ساب‌اندوتلیال) و تیپ II یا <span class="en" dir="ltr">DDD</span> (رنگ‌آمیزی شدید و ایزوله C3)</td>
+                      <td class="p-2.5">مرتبط با HCV و کرایوگلوبولینمی یا اختلال مسیر آلترناتیو کمپلمان (<span class="en" dir="ltr">C3 Nephritic Factor</span>)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">۷. <span class="en" dir="ltr">IgA Nephropathy (Berger)</span></td>
+                      <td class="p-2.5">پرولیفراسیون مزانژیال + رسوب غالب <span class="en" dir="ltr">IgA</span> در مزانژیوم بیوپسی</td>
+                      <td class="p-2.5">شایع‌ترین GN اولیه جهان؛ هماچوری هم‌زمان (۱–۳ روز) با عفونت تنفسی؛ پاتوژنز <span class="en" dir="ltr">Gd-IgA1</span>؛ <strong>سطح سرمی C3 کاملاً نرمال است</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- جدول ۳: سندرم‌های ارثی هماچوری ایزوله و گلومرولونفریت مزمن -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                🧬 جدول ۳: مقایسه سندرم‌های ارثی هماچوری ایزوله و گلومرولونفریت مزمن
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#148F77]">بیماری</th>
+                      <th class="p-2.5">ژنتیک و پاتولوژی GBM</th>
+                      <th class="p-2.5 bg-slate-800">تظاهرات بالینی و پیش‌آگهی</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50"><span class="en" dir="ltr">Alport Syndrome</span></td>
+                      <td class="p-2.5">جهش کلاژن تیپ IV (<span class="en" dir="ltr">COL4A5</span> وابسته به X در ۸۵٪؛ یا <span class="en" dir="ltr">COL4A3/4</span>)؛ نمای سبدبافته (<span class="en" dir="ltr">Basket-Weave</span>) GBM</td>
+                      <td class="p-2.5">نفریت پیشرونده به CRF + <strong>ناشنوایی عصبی</strong> + <strong>دررفتگی عدسی/لنتیکونوس، کاتاراکت خلفی و دیستروفی قرنیه</strong>؛ ریسک Anti-GBM پس از پیوند</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50"><span class="en" dir="ltr">Thin Basement Membrane Disease</span></td>
+                      <td class="p-2.5">نازک شدن منتشر GBM به ضخامت <strong>۱۵۰ تا ۲۵۰ نانومتر</strong> (در برابر ۳۰۰–۴۰۰ نانومتر طبیعی)</td>
+                      <td class="p-2.5 font-bold text-teal-800">هماچوری فامیلی بدون علامت؛ عملکرد کلیه کاملاً نرمال، فاقد درگیری گوش و چشم، و پیش‌آگهی عالی</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50"><span class="en" dir="ltr">Chronic Glomerulonephritis</span></td>
+                      <td class="p-2.5">کاهش ابعاد کلیه به <strong>یک‌پنجم ابعاد طبیعی</strong> + فیبروز و اسکار پارانشیم + سطح ناهموار قشر</td>
+                      <td class="p-2.5">بی‌علامت تا مراحل دیررس؛ اورمی، پوست زرد-خاکستری، پریکاردیت، نوروپاتی؛ کنترل BP، دیورتیک، پروتئین با ارزش بیولوژیک بالا و دیالیز</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const allStepsMarkup = STEPS.map((s, idx) => buildCardHtml(s, idx, false, true))
+          .join(dotsSeparator());
+        root.innerHTML = unifiedTables + allStepsMarkup;
+        updateTopAndBottom();
+        return;
+      }
+
+      const visibleSteps = STEPS.slice(0, state.unlocked);
+      root.innerHTML = visibleSteps
+        .map((s, idx) => buildCardHtml(s, idx, idx === newIdx, false))
+        .join(dotsSeparator());
+
+      updateTopAndBottom();
+    }
+
+    // هندلرهای تعاملی
+    function pickQuizOpt(stepId, optId) {
+      if (stepId === 3) state.quiz3.picked = optId;
+      else if (stepId === 9) state.quiz9.picked = optId;
+      renderAll();
+    }
+
+    function pickQuizConf(stepId, conf) {
+      if (stepId === 3) state.quiz3.conf = conf;
+      else if (stepId === 9) state.quiz9.conf = conf;
+      renderAll();
+    }
+
+    function pickTwoCase(cId) {
+      state.twoCases6.picked = cId;
+      renderAll();
+    }
+
+    function pickSpotErr(segId) {
+      state.spotError12.picked = segId;
+      renderAll();
+    }
+
+    function pickClassify(itemId, cat) {
+      state.classify13.picks[itemId] = cat;
+      state.classify13.checked = false;
+      renderAll();
+    }
+
+    function checkClassify() {
+      const step = STEPS[12];
+      if (Object.keys(state.classify13.picks).length < step.items.length) {
+        showToast('لطفاً تشخیص مناسب هر ۴ سناریو را انتخاب کنید.');
+        return;
+      }
+      state.classify13.checked = true;
+      renderAll();
+    }
+
+    function pickBlank(blankId, val) {
+      state.blanks14[blankId] = val;
+      renderAll();
+    }
+
+    function answerFlashcard(choice) {
+      state.flashcard14.answers[state.flashcard14.idx] = choice;
+      renderAll();
+    }
+
+    function nextFlashcard() {
+      const total = STEPS[13].cards.length;
+      if (state.flashcard14.idx < total - 1) {
+        state.flashcard14.idx += 1;
+      } else {
+        state.flashcard14.idx = 0;
+        state.flashcard14.answers = {};
+        showToast('دور مرور فلش‌کارت‌ها از ابتدا شروع شد!');
+      }
+      renderAll();
+    }
+
+    function toggleStudyMode(forceVal) {
+      state.unifiedView = typeof forceVal === 'boolean' ? forceVal : !state.unifiedView;
+      const toolbar = document.getElementById('unifiedToolbar');
+      const headerBox = document.getElementById('headerBox');
+      const mainBox = document.getElementById('mainBox');
+      const modeBtn = document.getElementById('btnToggleMode');
+      const switchLabel = document.getElementById('modeSwitchLabel');
+
+      if (state.unifiedView) {
+        toolbar.classList.remove('hidden');
+        headerBox.classList.remove('max-w-[700px]');
+        headerBox.classList.add('max-w-[820px]');
+        mainBox.classList.remove('max-w-[700px]');
+        mainBox.classList.add('max-w-[820px]');
+        modeBtn.classList.add('bg-[#148F77]', 'text-white');
+        modeBtn.classList.remove('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'آموزش تعاملی';
+      } else {
+        toolbar.classList.add('hidden');
+        headerBox.classList.remove('max-w-[820px]');
+        headerBox.classList.add('max-w-[700px]');
+        mainBox.classList.remove('max-w-[820px]');
+        mainBox.classList.add('max-w-[700px]');
+        modeBtn.classList.remove('bg-[#148F77]', 'text-white');
+        modeBtn.classList.add('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'نمای یکپارچه جزوه';
+      }
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function downloadHtmlFile() {
+      try {
+        const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Glomerular-Diseases-Complete-Helix.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('فایل جزوه با موفقیت آماده دانلود شد!');
+      } catch (err) {
+        showToast('خطا در ذخیره‌سازی فایل.');
+      }
+    }
+
+    document.getElementById('btnContinue').addEventListener('click', handleContinue);
+    document.getElementById('btnOpenCaseModal').addEventListener('click', openCaseModal);
+    document.getElementById('btnToggleMode').addEventListener('click', () => toggleStudyMode());
+    document.getElementById('btnReturnInteractive').addEventListener('click', () => toggleStudyMode(false));
+    document.getElementById('btnUnifiedDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('btnHeaderDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('caseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'caseModal') closeCaseModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll(0);
+    });
+  </script>
+</body>
+</html>

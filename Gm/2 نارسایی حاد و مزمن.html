@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نارسایی حاد و مزمن کلیه (AKI &amp; CKD) |  • هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+            en: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mintBg: '#EBF7F4',
+            tealPrimary: '#148F77',
+            tealDark: '#183B37',
+            creamBox: '#FCF6E8',
+            amberBadge: '#F39C12',
+            roseSoft: '#FDEDEC',
+            roseDark: '#C0392B',
+            purpleQuiz: '#8E44AD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* پس‌زمینه کاملاً یکدست پاستلی نعنایی تا لبه‌های بالا و پایین صفحه بدون هیچ‌گونه سایه سفید یا گرادیانت */
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: #EBF7F4;
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* جداسازی ایمن و ایزوله اصطلاحات انگلیسی درون متن فارسی */
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      color: #148F77;
+      background-color: rgba(20, 143, 119, 0.09);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .case-dark-card .en {
+      color: #FEF08A;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* هایلایت زرد ماژیکی برای نکات کلیدی */
+    .hl-mark {
+      background: linear-gradient(transparent 50%, #FEF08A 50%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-enter {
+      animation: fadeSlideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .helix-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(24, 59, 55, 0.06);
+      border: 1px solid rgba(20, 143, 119, 0.1);
+    }
+
+    /* باکس اختصاصی توضیحات اضافه تر بر اساس هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲ */
+    .extra-ref-box {
+      background-color: #EEF6FB;
+      border: 1.5px solid #93C5FD;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    /* تگ‌های قابل کلیک در بخش غلط رو پیدا کن */
+    .err-tag {
+      display: inline;
+      padding: 3px 10px;
+      margin: 0 2px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.93em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 2;
+    }
+
+    .err-tag:hover {
+      border-color: #8E44AD;
+      background: #F5EEF8;
+      color: #6C3483;
+    }
+
+    .err-tag.tag-right {
+      background: #E8F8F5;
+      border-color: #148F77;
+      color: #0E6251;
+      font-weight: 800;
+    }
+
+    .err-tag.tag-wrong {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      color: #922B21;
+    }
+
+    /* دکمه ادامه شناور پایین صفحه بدون پس‌زمینه محوشونده یا گرادیانت سفید */
+    .cta-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-btn:not(:disabled) {
+      background-color: #148F77;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(20, 143, 119, 0.38);
+      cursor: pointer;
+    }
+
+    .cta-btn:not(:disabled):active {
+      transform: scale(0.975);
+    }
+
+    .cta-btn:disabled {
+      background-color: #DCEAE6;
+      color: #64748B;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media print {
+      header, #bottomBar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .helix-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- هدر شناور بالایی (بدون هیچ‌گونه سایه سفید، پوشش یا گرادیانت محوشونده روی پس‌زمینه) -->
+  <header class="sticky top-0 z-40 pt-3 px-3.5">
+    <div id="headerBox" class="max-w-[700px] mx-auto transition-all duration-300">
+      <div class="bg-white rounded-[20px] px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-sm border border-teal-100/80">
+        
+        <!-- نوار پیشرفت قطعه‌ای ۱۱ مرحله‌ای -->
+        <div id="progressPills" class="flex-1 flex items-center gap-1" role="progressbar" aria-label="پیشرفت درس"></div>
+
+        <!-- شمارنده مرحله -->
+        <span id="stepBadge" class="shrink-0 bg-[#E8F8F5] text-[#148F77] text-xs font-extrabold px-2.5 py-1 rounded-full border border-teal-200/70">
+          ۱/۱۱
+        </span>
+
+        <!-- دکمه‌های ابزار: یادآور کیس اول (💡)، نمای یکپارچه (📖) و دانلود HTML -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnOpenCaseModal" type="button" title="یادآوری کیس اول درس"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-amber-50 text-slate-700 hover:text-amber-600 flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">💡</span>
+          </button>
+
+          <button id="btnToggleMode" type="button" title="تغییر بین آموزش تعاملی و نمای یکپارچه جزوه"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-teal-50 text-slate-700 hover:text-[#148F77] flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">📖</span>
+          </button>
+
+          <button id="btnHeaderDownload" type="button" title="دانلود فایل آفلاین HTML"
+            class="min-h-[48px] px-3 rounded-full bg-[#E8F8F5] hover:bg-teal-100 text-[#148F77] text-xs font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer">
+            <span>⬇️</span>
+            <span class="hidden sm:inline">دانلود فایل HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار ابزار اختصاصی نمای یکپارچه شب امتحان -->
+      <div id="unifiedToolbar" class="hidden mt-2.5 bg-white rounded-2xl px-4 py-3 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+            نارسایی حاد و مزمن کلیه (AKI &amp; CKD) — نمای یکپارچه جزوه
+          </div>
+          <div class="text-[11px] font-semibold text-[#148F77]">
+            اسلایدها • باکس‌های تکمیلی: <span class="en" dir="ltr">Harrison's 2025 (Ch. 321–322) &amp; Cecil 2022 (Ch. 24, 29, 30)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.print()"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🖨️ چاپ
+          </button>
+          <button id="btnUnifiedDownload" type="button"
+            class="min-h-[42px] bg-[#148F77] hover:bg-[#117864] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1">
+            <span>⬇️</span>
+            <span>دانلود فایل HTML</span>
+          </button>
+          <button id="btnReturnInteractive" type="button"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            بازگشت به آموزش تعاملی
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مودال یادآوری سریع کیس اول درس -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="w-full max-w-[540px] bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-2xl border border-teal-700 relative card-enter">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+          <span>💡</span>
+          <span>یادآوری کیس اول درس</span>
+        </span>
+        <button type="button" onclick="closeCaseModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="case-dark-card text-sm leading-7 text-slate-100 space-y-2">
+        <p>
+          دو بیمار با افزایش کراتینین سرم و کاهش برون‌ده ادراری در اورژانس بستری می‌شوند:
+        </p>
+        <p>
+          • <strong>بیمار اول:</strong> شروع ناگهانی پس از کم‌آبی شدید و مصرف <span class="en" dir="ltr">NSAIDs</span>؛ در سونوگرافی کلیه‌ها <strong>بزرگ و رنگ‌پریده</strong> هستند و در رسوب ادرار <span class="en" dir="ltr">Granular Casts</span> و <span class="en" dir="ltr">Epithelial Cell Casts</span> دیده می‌شود.
+        </p>
+        <p>
+          • <strong>بیمار دوم:</strong> پوست زرد-خاکستری همراه با <strong>شبنم اورمیک (<span class="en" dir="ltr">Uremic Frost</span>)</strong>؛ در سونوگرافی کلیه‌ها <strong>کوچک، چروکیده (یک‌پنجم اندازه طبیعی) با سطح ناهموار</strong> هستند و در ادرار <span class="en" dir="ltr">Waxy Casts</span> (کست‌های مومی پهن با لبه‌های شکسته) و هیپرپاراتیروئیدیسم شدید ثانویه دیده می‌شود.
+        </p>
+      </div>
+      <p class="text-sm font-extrabold text-white mt-3 bg-black/25 p-3 rounded-xl border border-amber-300/30">
+        چرا بیماری اول معمولاً موقتی و قابل برگشت در طی ۴ مرحله بالینی است، در حالی که بیماری دوم غیرقابل برگشت بوده و نیازمند محدودیت پروتئین (۰.۶ g/kg/day پیش از دیالیز) و درمان جایگزین کلیه (RRT) مادام‌العمر است؟
+      </p>
+    </div>
+  </div>
+
+  <!-- اعلان غیرتهاجمی -->
+  <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#183B37] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-amber-300/40">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- بدنه اصلی فید عمودی پیش‌رونده یا نمای یکپارچه -->
+  <main id="mainBox" class="max-w-[700px] mx-auto px-3.5 pt-3 pb-28 transition-all duration-300">
+    <div class="flex items-center justify-between gap-2 px-1 mb-3">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+          نارسایی حاد و مزمن کلیه (<span class="en" dir="ltr">AKI &amp; CKD</span>)
+        </h1>
+        <p class="text-[11px] font-semibold text-[#148F77] truncate">
+          اسلایدها + توضیحات اضافه تر هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲
+        </p>
+      </div>
+      <button type="button" onclick="toggleStudyMode()"
+        class="min-h-[48px] shrink-0 bg-white hover:bg-teal-50 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-full shadow-2xs border border-teal-100 flex items-center gap-1.5 transition cursor-pointer">
+        <span>📖</span>
+        <span id="modeSwitchLabel">نمای یکپارچه جزوه</span>
+      </button>
+    </div>
+
+    <div id="contentRoot"></div>
+  </main>
+
+  <!-- دکمه ادامه شناور پایین صفحه (کاملاً شفاف و بدون هیچ‌گونه سایه سفید روی پس‌زمینه) -->
+  <div id="bottomBar" class="fixed bottom-0 left-0 right-0 z-30 pb-5 pt-2 px-3.5 pointer-events-none">
+    <div class="max-w-[700px] mx-auto pointer-events-auto">
+      <button id="btnContinue" type="button" class="cta-btn w-full">
+        ادامه
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * داده‌های کامل ۱۱ گام آموزشی «نارسایی حاد و مزمن کلیه (AKI & CKD)»
+     * پوشش ۱۰۰٪ تمام اسلایدهای فایل «2 - نارسایی حاد و مزمن کلیه بیصدا.pptx»
+     * همراه با باکس‌های اختصاصی «توضیحات اضافه تر» از Harrison's 2025 و Goldman-Cecil 2022
+     */
+    const STEPS = [
+      // گام ۱: کیس بالینی آغازین
+      {
+        id: 1,
+        type: 'case',
+        pillColor: 'bg-[#183B37]',
+        badge: 'کیس',
+        needsAction: false,
+        prompt: 'این سؤال رو تا آخر درس نگه دار',
+        html: `
+          <p class="text-[15px] leading-8 text-slate-100">
+            دو بیمار با افزایش کراتینین سرم و کاهش برون‌ده ادراری به اورژانس مراجعه می‌کنند:
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار اول:</strong> شروع ناگهانی طی چند ساعت پس از کم‌آبی شدید و مصرف <span class="en" dir="ltr">NSAIDs</span> (داروهای ضدالتهاب غیراستروئیدی)؛ در سونوگرافی کلیه‌ها <strong>بزرگ و متورم</strong> هستند و در رسوب ادرار <span class="en" dir="ltr">Granular Casts</span> (کست‌های دانه‌دار) و <span class="en" dir="ltr">Epithelial Cell Casts</span> (کست‌های سلول اپی‌تلیال) دیده می‌شود.
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2.5">
+            • <strong>بیمار دوم:</strong> پوست زرد-خاکستری همراه با <strong>شبنم اورمیک (<span class="en" dir="ltr">Uremic Frost</span></strong>؛ رسوب بلورهای اوره روی پوست)؛ در سونوگرافی کلیه‌ها <strong>کوچک، چروکیده (به اندازه یک‌پنجم کلیه سالم) با سطح ناهموار</strong> هستند و در ادرار <span class="en" dir="ltr">Waxy Casts</span> (کست‌های مومی پهن با لبه‌های شکسته) و هیپرپاراتیروئیدیسم شدید ثانویه دیده می‌شود.
+          </p>
+          <p class="text-[15.5px] font-extrabold text-white mt-4 leading-8">
+            چرا بیماری اول معمولاً موقتی و قابل برگشت در طی ۴ مرحله بالینی است، در حالی که بیماری دوم غیرقابل برگشت بوده و نیازمند محدودیت پروتئین (۰.۶ g/kg/day پیش از دیالیز) و درمان جایگزین کلیه (RRT) مادام‌العمر است؟
+          </p>
+          <p class="text-xs text-teal-200/90 mt-3.5 font-medium">
+            جوابش رو چند قدم بعد، خودت می‌دی.
+          </p>
+        `
+      },
+
+      // گام ۲: درسنامه ۱ (اسلایدهای ۲ تا ۷) - تعریف نارسایی کلیه و مقایسه بنیادی AKI و CKD
+      {
+        id: 2,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۱',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            تعریف نارسایی کلیه و مقایسه بنیادی نوع حاد (<span class="en" dir="ltr">AKI</span>) و مزمن (<span class="en" dir="ltr">CKD/CRF</span>)
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>اختلال عملکرد کلیه‌ها (اسلایدهای ۲، ۳ و ۵):</strong> نارسایی کلیه زمانی رخ می‌دهد که کارایی کلیه‌ها به <span class="hl-mark">کمتر از ۱۰٪ تا ۲۰٪</span> برسد و کلیه‌ها توانایی دفع مواد زائد متابولیک و کارکردهای تنظیمی را از دست بدهند که منجر به ۴ پیامد اصلی می‌شود: <strong>۱) تجمع مواد زاید و سمی ناشی از متابولیسم</strong>، <strong>۲) اختلال در آب و الکترولیت‌ها</strong>، <strong>۳) اختلال در تعادل اسید و باز</strong>، و <strong>۴) اختلال در عملکرد آندوکرین</strong> (ساخت اریتروپوئتین، کلسیتریول و رنین).
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3 text-[13.5px] leading-7">
+            <div class="p-3.5 rounded-2xl bg-[#FDEDEC]/80 border border-rose-200">
+              <div class="font-extrabold text-rose-900 mb-1">⚡ صدمه کلیوی حاد (<span class="en" dir="ltr">AKI / ARF</span> — اسلایدهای ۴، ۵، ۶ و ۷)</div>
+              <ul class="space-y-1 text-slate-800">
+                <li>• <strong>سیر زمانی:</strong> <strong>شروع ناگهانی (طی چند ساعت تا چند روز)</strong> و کاهش تقریباً کامل عملکرد کلیه.</li>
+                <li>• <strong>برگشت‌پذیری:</strong> <strong>معمولاً موقتی و قابل برگشت</strong> (در صورت تشخیص و درمان به موقع).</li>
+                <li>• <strong>یافته آزمایشگاهی:</strong> کاهش <span class="en" dir="ltr">GFR</span> + افزایش میزان اوره و کراتینین؛ <strong>کراتینین سرم ۵۰٪ یا بیشتر بالاتر از حد پایه</strong>.</li>
+                <li>• <strong>اندازه کلیه (اسلاید ۴):</strong> بزرگ و متورم (به علت ادم پارانشیم).</li>
+                <li>• <strong>شایع‌ترین علت:</strong> کاهش پرفیوژن کلیه (<span class="en" dir="ltr">Prerenal</span>).</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#E8F8F5]/80 border border-teal-200">
+              <div class="font-extrabold text-teal-950 mb-1">⏳ نارسایی مزمن کلیه (<span class="en" dir="ltr">CRF / CKD</span> — اسلایدهای ۴، ۵ و ۱۷)</div>
+              <ul class="space-y-1 text-slate-800">
+                <li>• <strong>سیر زمانی:</strong> <strong>شروع آرام‌تر</strong> و تخریب پیشرونده نفرون‌ها طی ماه‌ها تا سال‌ها.</li>
+                <li>• <strong>برگشت‌پذیری:</strong> <strong>پیشرونده و غیرقابل برگشت</strong>.</li>
+                <li>• <strong>اندازه کلیه (اسلاید ۴):</strong> کوچک، چروکیده، اسکارشده با سطح ناهموار.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        pearl: `
+          افزایش کراتینین سرم به میزان <strong>۵۰٪ یا بیشتر نسبت به حد پایه</strong> طی چند ساعت تا چند روز معیار کلاسیک تشخیص صدمه کلیوی حاد (<span class="en" dir="ltr">AKI</span>) است.
+        `,
+        extraInfo: `
+          <strong>معیارهای دقیق تشخیصی <span class="en" dir="ltr">KDIGO</span> در هاریسون ۲۰۲۵ (فصل ۳۲۱ و ۳۲۲) و سیسیل ۲۰۲۲ (فصل ۲۹ و ۳۰):</strong><br/>
+          • <strong>تعریف <span class="en" dir="ltr">AKI (KDIGO)</span>:</strong> وجود حداقل یکی از ۳ معیار زیر: ۱) افزایش کراتینین سرم <span class="en" dir="ltr">≥ 0.3 mg/dL</span> طی <strong>۴۸ ساعت</strong>؛ ۲) افزایش کراتینین سرم به <span class="en" dir="ltr">≥ 1.5</span> برابر مقدار پایه طی <strong>۷ روز</strong>؛ یا ۳) حجم ادرار کمتر از <span class="en" dir="ltr">0.5 mL/kg/h</span> به مدت <strong>بیش از ۶ ساعت</strong> (اختلال عملکرد بین ۷ روز تا کمتر از ۳ ماه را <span class="en" dir="ltr">Acute Kidney Disease / AKD</span> می‌نامند).<br/>
+          • <strong>تعریف <span class="en" dir="ltr">CKD (KDIGO)</span>:</strong> ناهنجاری‌های ساختاری یا عملکردی کلیه (مانند <span class="en" dir="ltr">eGFR &lt; 60 mL/min/1.73 m²</span> یا آلبومینوری <span class="en" dir="ltr">UACR &gt; 30 mg/g</span>) به مدت <strong>حداقل ۳ ماه (<span class="en" dir="ltr">≥ 3 Months</span>)</strong>.
+        `
+      },
+
+      // گام ۳: حدس بزن (اسلایدهای ۸ تا ۱۲ - اتیولوژی و ۴ مرحله بالینی AKI)
+      {
+        id: 3,
+        type: 'quiz',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'حدس بزن',
+        needsAction: true,
+        question: `
+          بر اساس اسلایدهای ۸ تا ۱۲، شایع‌ترین گروه اتیولوژیک <span class="en" dir="ltr">AKI/ARF</span> کدام است (با سهم ۵۵ تا ۶۰ درصد) و در مرحله سوم بالینی <span class="en" dir="ltr">AKI</span> (مرحله دیورز — <span class="en" dir="ltr">Diuretic Phase</span>) که چند هفته تا ۲ ماه طول می‌کشد، کدام خطر بیمار را تهدید می‌کند؟
+        `,
+        options: [
+          { id: '1', text: 'Pre-renal (۵۵–۶۰٪)؛ در مرحله دیورز حجم ادرار زیاد می‌شود اما توانایی تغلیظ ادرار هنوز برنگشته و بیمار در معرض کم‌آبی و اختلالات الکترولیتی است' },
+          { id: '2', text: 'Post-renal (۵۵–۶۰٪)؛ در مرحله دیورز کلیه‌ها کاملاً ترمیم شده‌اند و هیچ نیازی به کنترل مایعات و الکترولیت‌ها نیست' }
+        ],
+        correctId: '1',
+        rightTitle: 'حدست درست بود',
+        rightBody: `
+          درسته. بر اساس اسلایدهای ۸ تا ۱۱، سه گروه اتیولوژی <span class="en" dir="ltr">AKI</span> عبارت‌اند از: <strong>۱) <span class="en" dir="ltr">Pre-renal</span> (پیش‌کلیوی: ۵۵–۶۰٪)</strong>، <strong>۲) <span class="en" dir="ltr">Intra-renal / Intrinsic</span> (داخل کلیوی: ۳۵–۴۰٪)</strong>، و <strong>۳) <span class="en" dir="ltr">Post-renal</span> (پس‌کلیوی: ۵٪)</strong>.<br/>
+          همچنین ۴ مرحله بالینی <span class="en" dir="ltr">AKI</span> (اسلاید ۱۲) عبارت‌اند از: <strong>۱. مرحله شروع (<span class="en" dir="ltr">Initiation</span>):</strong> از شروع ناگهانی حادثه (۱ تا ۲ ساعت) تا ایجاد اولین علائم کلیوی (۱ تا ۲ روز بعد)؛ <strong>۲. مرحله اولیگوری (<span class="en" dir="ltr">Oliguric</span>):</strong> ۲ تا ۳۰ روز طول می‌کشد؛ <strong>۳. مرحله دیورز (<span class="en" dir="ltr">Diuretic</span>):</strong> چند هفته تا ۲ ماه طول می‌کشد (افزایش حجم ادرار به علت دیورز اسموتیک اوره و تاخیر در بازگشت قدرت تغلیظ توبول‌ها ← خطر دهیدراتاسیون و هیپوکالمی/هیپوناترمی)؛ و <strong>۴. مرحله بهبودی (<span class="en" dir="ltr">Recovery</span>):</strong> ۳ تا ۱۲ ماه طول می‌کشد.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          <span class="en" dir="ltr">Post-renal</span> تنها <strong>۵٪</strong> موارد <span class="en" dir="ltr">AKI</span> را تشکیل می‌دهد؛ شایع‌ترین علت <span class="en" dir="ltr">Pre-renal</span> (<strong>۵۵ تا ۶۰٪</strong>) و پس از آن <span class="en" dir="ltr">Intra-renal</span> (<strong>۳۵ تا ۴۰٪</strong>) است. در مرحله دیورز نیز با وجود افزایش حجم ادرار، قدرت تغلیظ توبول‌ها هنوز ترمیم نشده و خطر کم‌آبی وجود دارد.
+        `,
+        extraInfo: `
+          <strong>توضیحات اضافه تر (هاریسون ۲۰۲۵، فصل ۳۲۱):</strong><br/>
+          • <strong>شکست اتورگولاسیون کلیوی در <span class="en" dir="ltr">Prerenal AKI</span>:</strong> کلیه سالم از طریق گشادی شریانچه آوران (<span class="en" dir="ltr">Prostaglandins / NO</span>) و انقباض شریانچه وابران (<span class="en" dir="ltr">Angiotensin II</span>) فیلتراسیون را حفظ می‌کند؛ اما با افت فشار سیستولیک به زیر <strong><span class="en" dir="ltr">SBP &lt; 80 mmHg</span></strong> یا مصرف هم‌زمان <span class="en" dir="ltr">NSAIDs</span> (مهار اتساع آوران) و <span class="en" dir="ltr">ACEi / ARB</span> (مهار انقباض وابران) این مکانیسم در هم می‌شکند. همچنین شاخص‌های آزمایشگاهی <span class="en" dir="ltr">Prerenal</span> شامل <span class="en" dir="ltr">FENa &lt; 1%</span>، <span class="en" dir="ltr">UNa &lt; 20 mEq/L</span>، <span class="en" dir="ltr">BUN/Cr &gt; 20:1</span> و <span class="en" dir="ltr">Uosm &gt; 500 mOsm/kg</span> است (در بیماران مصرف‌کننده دیورتیک از <span class="en" dir="ltr">FEUrea &lt; 35%</span> استفاده می‌شود).<br/>
+          • <strong>پیش‌آگهی اولیگوریک در برابر غیراولیگوریک:</strong> <span class="en" dir="ltr">Oliguric AKI</span> (<span class="en" dir="ltr">&lt; 400 mL/day</span>) و به‌ویژه <span class="en" dir="ltr">Anuria</span> (<span class="en" dir="ltr">&lt; 50–100 mL/day</span>؛ مطرح‌کننده انسداد کامل، انسداد شریان کلیوی یا نکروز قشری) پیش‌آگهی به مراتب بدتری نسبت به <span class="en" dir="ltr">Non-oliguric AKI</span> (<span class="en" dir="ltr">&gt; 400 mL/day</span>؛ شایع در آمینوگلیکوزیدها و سیس‌پلاتین) دارد.
+        `
+      },
+
+      // گام ۴: درسنامه ۲ (اسلایدهای ۱۳ تا ۱۶) - تظاهرات بالینی، پیشگیری، تدابیر طبی و تغذیه در AKI
+      {
+        id: 4,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۲',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            تظاهرات بالینی، پیشگیری، تدابیر طبی و تغذیه در <span class="en" dir="ltr">AKI</span> (اسلایدهای ۱۳ تا ۱۶)
+          </h2>
+          <div class="space-y-2.5 text-[14px] leading-7 text-slate-700">
+            <p>
+              <strong>۱. تظاهرات بالینی <span class="en" dir="ltr">AKI</span> (اسلاید ۱۳):</strong> اختلال در تمام دستگاه‌های بدن؛ بیمار به شدت مریض و بی‌حال؛ <strong>خشکی پوست و غشاهای مخاطی</strong> به علت دهیدراتاسیون؛ علائم عصبی ناشی از <strong>آنسفالوپاتی اورمیک</strong> (خواب‌آلودگی، سردرد، انقباضات عضلانی و تشنج)؛ علائم گوارشی؛ افزایش <span class="en" dir="ltr">BUN</span> و کراتینین؛ <strong>هیپرکالمی</strong>؛ <strong>اسیدوز متابولیک</strong>؛ کم‌خونی؛ و در <strong>فاز اولیگوری</strong> بروز <strong>ادم اندام‌ها، نارسایی احتقانی قلب (<span class="en" dir="ltr">CHF</span>) و افزایش فشار خون</strong>.
+            </p>
+            <p>
+              <strong>۲. پیشگیری از <span class="en" dir="ltr">AKI</span> (اسلاید ۱۴):</strong><br/>
+              • کنترل <span class="en" dir="ltr">BUN</span> و کراتینین <strong>حداقل هفته‌ای دوبار</strong> در صورت مصرف داروهای نفروتوکسیک (<span class="hl-mark">جنتامایسین، توبرامایسین، آمفوتریسین B، ونکومایسین، آمیکاسین، سیکلوسپورین</span>) و <span class="en" dir="ltr">NSAIDs</span>.<br/>
+              • کنترل هیدراتاسیون بیمار قبل، حین و بعد از اعمال جراحی و تزریق ماده حاجب (<span class="en" dir="ltr">Radiocontrast</span>).<br/>
+              • پیشگیری و درمان سریع هیپوتانسیون و شوک، اندازه‌گیری فشار خون و برون‌ده ادراری بعد از اعمال جراحی، درمان سریع هیپرتانسیون و عفونت‌های آسیب‌رسان به کلیه، مراقبت دقیق از بیماران با کاتتر ادراری و ترانسفوزیون خون مناسب.
+            </p>
+            <p>
+              <strong>۳. تدابیر طبی در <span class="en" dir="ltr">AKI</span> (اسلاید ۱۵):</strong> رفع کردن علت زمینه‌ای؛ حفظ تعادل مایع و اجتناب از مصرف زیاد مایع در صورت ادم؛ تجویز <strong>رزین‌های دفع‌کننده پتاسیم (کی‌اگزالات / <span class="en" dir="ltr">Kayexalate</span>)</strong> در صورت هیپرکالمی؛ تزریق <strong>دکستروز ۵۰٪ داخل وریدی، انسولین و کلسیم</strong> جهت کشیدن پتاسیم به داخل سلول و محافظت قلبی؛ <strong>دیالیز اورژانسی</strong>؛ دیورتیک درمانی؛ و تزریق <strong>بی‌کربنات سدیم</strong> در صورت اسیدوز شدید.
+            </p>
+            <p>
+              <strong>۴. درمان تغذیه‌ای در <span class="en" dir="ltr">AKI</span> (اسلاید ۱۶):</strong> محدودیت مصرف مایعات در صورت ادم؛ رژیم <strong>پرکربوهیدرات</strong> (برای جلوگیری از کاتابولیسم پروتئین‌ها)؛ محدودیت <strong>پتاسیم و فسفر</strong>؛ <span class="hl-mark">رژیم پرپروتئین و پرکالری در مرحله دیورز و بهبودی</span>؛ و فرمول میزان دریافت مایعات در شبانه‌روز:<br/>
+              <span class="en" dir="ltr">Daily Fluid Input = Urine Output + 500 mL</span>
+            </p>
+          </div>
+        `,
+        pearl: `
+          در بیمار مبتلا به <span class="en" dir="ltr">AKI</span> که داروهای نفروتوکسیک (آمینوگلیکوزیدها، ونکومایسین، آمفوتریسین B، سیکلوسپورین یا NSAIDs) دریافت می‌کند، کنترل <span class="en" dir="ltr">BUN</span> و کراتینین <strong>حداقل هفته‌ای دوبار</strong> ضروری است.
+        `,
+        extraInfo: `
+          <strong>توضیحات اضافه تر (هاریسون ۲۰۲۵، فصل ۳۲۱ و جدول ۳۲۱-۳):</strong><br/>
+          • <strong>مکانیسم دقیق درمان هیپرکالمی حاد:</strong> <strong>گلوکونات کلسیم (<span class="en" dir="ltr">Calcium Gluconate 1g IV</span>)</strong> پتاسیم سرم را پایین نمی‌آورد و پتاسیم را به داخل سلول نمی‌برد، بلکه با تغییر پتانسیل آستانه، <strong>غشای میوکارد را در برابر آریتمی تثبیت می‌کند</strong> (در هر تغییر ECG مثل موج T نوک‌تیز یا پهن شدن QRS فوری تزریق می‌شود). انتقال واقعی پتاسیم به داخل سلول (<span class="en" dir="ltr">Intracellular Shift</span>) با <strong>انسولین + دکستروز</strong>، بتا-آگونیست استنشاقی (<span class="en" dir="ltr">Albuterol</span>) و بی‌کربنات سدیم انجام می‌شود؛ و خروج پتاسیم از بدن با لوپ دیورتیک، بایندرهای جدیدتر (<span class="en" dir="ltr">Patiromer</span> یا <span class="en" dir="ltr">Sodium Zirconium Cyclosilicate</span> که برخلاف <span class="en" dir="ltr">Kayexalate</span> خطر نکروز روده ندارند) یا دیالیز صورت می‌گیرد.<br/>
+          • <strong>اهداف تغذیه KDIGO در AKI:</strong> انرژی <span class="en" dir="ltr">20–30 kcal/kg/day</span>؛ پروتئین <span class="en" dir="ltr">0.8–1.0 g/kg/day</span> در AKI غیرکاتابولیک بدون دیالیز، <span class="en" dir="ltr">1.0–1.5 g/kg/day</span> در بیماران تحت دیالیز و تا <span class="en" dir="ltr">1.7 g/kg/day</span> در بیماران هایپرکاتابولیک تحت <span class="en" dir="ltr">CRRT</span>.
+        `
+      },
+
+      // گام ۵: دو کیس، یه تفاوت (اسلایدهای ۱۷ تا ۱۹ - اتیولوژی و ۵ مرحله CKD)
+      {
+        id: 5,
+        type: 'two_cases',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دو کیس، یه تفاوت',
+        needsAction: true,
+        question: `
+          بر اساس اسلایدهای ۱۷ تا ۱۹، کدوم بیمار در «مرحله ۴ نارسایی مزمن کلیه (<span class="en" dir="ltr">Stage 4 CKD</span>)» قرار دارد که در آن آماده‌سازی برای درمان جایگزین کلیه (<span class="en" dir="ltr">RRT</span>) ضروری می‌شود؟
+        `,
+        caseA: {
+          id: 'A',
+          title: 'بیمار الف',
+          text: 'مرد ۵۸ ساله مبتلا به دیابت شیرین (عامل ۴۴٪ موارد CRF) با eGFR پایدار برابر با ۲۲ mL/min/1.73 m² طی ۶ ماه گذشته.'
+        },
+        caseB: {
+          id: 'B',
+          title: 'بیمار ب',
+          text: 'خانم ۶۲ ساله مبتلا به هیپرتانسیون (عامل ۲۸–۲۹٪ موارد CRF) با eGFR پایدار برابر با ۴۲ mL/min/1.73 m² طی ۶ ماه گذشته.'
+        },
+        correctId: 'A',
+        feedbackTitle: 'پاسخ صحیح',
+        feedbackBody: `
+          بر اساس اسلایدهای ۱۸ و ۱۹، مراحل ۵ گانه <span class="en" dir="ltr">CRF/CKD</span> عبارت‌اند از: <strong>مرحله ۱:</strong> <span class="en" dir="ltr">GFR ≥ 90</span>؛ <strong>مرحله ۲:</strong> <span class="en" dir="ltr">GFR = 60–89</span>؛ <strong>مرحله ۳:</strong> <span class="en" dir="ltr">GFR = 30–59</span> (بیمار ب با ۴۲ در مرحله ۳ قرار دارد)؛ <strong>مرحله ۴:</strong> <span class="en" dir="ltr">GFR = 15–29</span> (بیمار الف با ۲۲ که نیازمند آماده‌سازی برای RRT است)؛ و <strong>مرحله ۵ (<span class="en" dir="ltr">ESRD</span>):</strong> <span class="en" dir="ltr">GFR &lt; 15 mL/min</span>. میزان پیشرفت <span class="en" dir="ltr">ESRD</span> به <strong>دفع ادراری پروتئین و بالا بودن فشار خون</strong> بستگی دارد.
+        `,
+        extraInfo: `
+          <strong>توضیحات اضافه تر (هاریسون ۲۰۲۵، فصل ۳۲۲):</strong><br/>
+          • <strong>تقسیم‌بندی G3a و G3b و آلبومینوری در KDIGO:</strong> در هاریسون ۲۰۲۵، مرحله ۳ به دو زیرگروه <span class="en" dir="ltr">G3a (45–59)</span> و <span class="en" dir="ltr">G3b (30–44)</span> تقسیم می‌شود و شدت آلبومینوری نیز در سه رده <span class="en" dir="ltr">A1 (&lt; 30 mg/g)</span>، <span class="en" dir="ltr">A2 (30–300 mg/g)</span> و <span class="en" dir="ltr">A3 (&gt; 300 mg/g)</span> ثبت می‌گردد.<br/>
+          • <strong>کند کردن پیشرفت CKD:</strong> کنترل فشار خون به زیر <span class="en" dir="ltr">130/80 mmHg</span> با مهارکننده‌های <span class="en" dir="ltr">RAS (ACEi یا ARB)</span> همراه با داروهای مهارکننده <span class="en" dir="ltr">SGLT-2</span> (که با فعال‌سازی <span class="en" dir="ltr">Tubuloglomerular Feedback</span> فشار داخل گلومرول و هایپرفیلتراسیون را کم می‌کنند) اصلی‌ترین ستون‌های کند کردن سیر CKD دیابتی و غیردیابتی هستند.
+        `
+      },
+
+      // گام ۶: درسنامه ۳ (اسلایدهای ۲۰ تا ۲۸) - تظاهرات مولتی‌سیستم CRF و تفسیر کست‌های ادراری
+      {
+        id: 6,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۳',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            تظاهرات ۹ سیستم بدن در <span class="en" dir="ltr">CRF / ESRD</span> و کست‌های ادراری (اسلایدهای ۲۰ تا ۲۸)
+          </h2>
+          <div class="space-y-2 text-[13.5px] sm:text-[14px] leading-7 text-slate-700">
+            <p><strong>۱. سیستم عصبی (اسلاید ۲۱):</strong> لتارژی و گیجی، کاهش هوشیاری، کرختی، تحریک‌پذیری، <strong>آستریکسی (<span class="en" dir="ltr">Asterixis</span>)</strong>، تشنج، اختلال در درک و قضاوت و حافظه، کما، و <strong>سندرم پاهای بی‌قرار (<span class="en" dir="ltr">Restless Legs Syndrome</span>)</strong>.</p>
+            <p><strong>۲. سیستم گوارشی (<span class="hl-mark">زودرس‌ترین و شایع‌ترین علائم</span> — اسلاید ۲۲):</strong> بی‌اشتهایی، تهوع و استفراغ، <strong>بوی آمونیاک در تنفس (<span class="en" dir="ltr">Uremic Fetor</span>)</strong>، طعم فلزی در دهان (<span class="en" dir="ltr">Metallic Taste</span>)، زخم‌های دهان و لثه، و خونریزی گوارشی.</p>
+            <p><strong>۳. سیستم قلبی-عروقی (اسلاید ۲۳):</strong> پرفشاری خون (<span class="en" dir="ltr">↑ BP</span> ناشی از احتباس آب و سدیم + فعال شدن <span class="en" dir="ltr">RAAS</span>)، ادم گوده‌گذار (<span class="en" dir="ltr">Pitting Edema</span>) و دور چشم (<span class="en" dir="ltr">Periorbital Edema</span>)، افزایش <span class="en" dir="ltr">CVP</span>، <strong>پریکاردیت، افیوژن پریکارد و تامپوناد قلبی</strong>.</p>
+            <p><strong>۴. سیستم خونساز (اسلاید ۲۴):</strong> کم‌خونی (به علت کاهش اریتروپوئتین کلیوی) و تمایل به خونریزی (<span class="en" dir="ltr">Bleeding Tendencies</span>).</p>
+            <p><strong>۵. سیستم عضلانی-اسکلتی (اسلاید ۲۵):</strong> کرامپ‌های عضلانی، <strong>استئودیستروفی کلیوی (<span class="en" dir="ltr">Renal Osteodystrophy</span>)</strong> و درد استخوانی.</p>
+            <p><strong>۶. سیستم ادراری و کست‌های ادراری (اسلایدهای ۲۶ و ۲۷):</strong> کاهش برون‌ده ادرار، کاهش وزن مخصوص ادرار (ایزواستنوری)، پروتئینوری و وجود انواع <span class="en" dir="ltr">Cast</span> در ادرار:<br/>
+            • <strong><span class="en" dir="ltr">Waxy Casts</span> (کست‌های مومی — اسلاید ۲۷):</strong> دارای ضریب شکست نور بالا (<span class="en" dir="ltr">High Refractive Index</span>)، لبه‌های موازی دندانه‌دار (<span class="en" dir="ltr">Notched parallel margins</span>) و انتهای شکسته (<span class="en" dir="ltr">Broken-off ends</span>) که نشان‌دهنده <strong>بیماری مزمن کلیه (<span class="en" dir="ltr">Chronic Renal Disease</span>)</strong> هستند.<br/>
+            • <strong>سایر کست‌ها:</strong> <span class="en" dir="ltr">Hyaline Cast</span> (شفاف)، <span class="en" dir="ltr">Granular Cast</span> (دانه‌دار)، <span class="en" dir="ltr">Fatty Casts</span> (چربی — سندرم نفروتیک)، <span class="en" dir="ltr">WBC Casts</span> (پیلونفریت / AIN)، <span class="en" dir="ltr">Epithelial Cell Casts</span> (ATN) و <span class="en" dir="ltr">RBC Casts</span> (گلومرولونفریت).</p>
+            <p><strong>۷. سیستم تنفسی، تناسلی و پوست (اسلاید ۲۸):</strong> تاکی‌پنه، تنگی نفس و رال ریوی؛ کاهش میل جنسی و عقیمی در مردان و اختلالات قاعدگی در زنان؛ رنگ‌پریدگی، اکیموز، پورپورا، خارش بسیار شدید و <strong>شبنم اورمیک (<span class="en" dir="ltr">Uremic Frost</span>)</strong>.</p>
+          </div>
+        `,
+        pearl: `
+          <strong>زودرس‌ترین و شایع‌ترین علائم بالینی</strong> در نارسایی مزمن کلیه (<span class="en" dir="ltr">CRF</span>)، علائم گوارشی (بی‌اشتهایی، تهوع و استفراغ، طعم فلزی و بوی آمونیاک در تنفس) هستند.
+        `,
+        extraInfo: `
+          <strong>توضیحات اضافه تر (هاریسون ۲۰۲۵، فصل ۳۲۲ و سیسیل ۲۰۲۲، فصل ۳۰):</strong><br/>
+          • <strong>پاتوفیزیولوژی استئودیستروفی کلیوی و <span class="en" dir="ltr">FGF-23</span>:</strong> با افت GFR به زیر ۶۰، احتباس فسفر باعث افزایش ترشح <strong><span class="en" dir="ltr">FGF-23</span></strong> از استئوسیت‌ها و <strong><span class="en" dir="ltr">PTH</span></strong> از پاراتیروئید می‌شود؛ FGF-23 و احتباس فسفر آنزیم <span class="en" dir="ltr">1α-Hydroxylase</span> کلیه را مهار کرده و سطح <strong>کلسیتریول (<span class="en" dir="ltr">1,25(OH)2D3</span>)</strong> را کاهش می‌دهند که منجر به هیپوکلسمی و هیپرپاراتیروئیدیسم ثانویه (<span class="en" dir="ltr">Osteitis Fibrosa Cystica</span> و <span class="en" dir="ltr">Brown Tumors</span>) می‌گردد.<br/>
+          • <strong>اختلال خونریزی‌دهنده در اورمی:</strong> شمارش پلاکت در CKD معمولاً نرمال است، اما تجمع سموم اورمیک باعث اختلال عملکرد چسبندگی و تجمع پلاکت‌ها (افزایش <span class="en" dir="ltr">Bleeding Time</span>) می‌شود که در صورت خونریزی یا نیاز به بیوپسی با <strong>دسموپرسین (<span class="en" dir="ltr">DDAVP</span>)</strong>، کرایوپرسیپیتات یا دیالیز اصلاح می‌گردد.
+        `
+      },
+
+      // گام ۷: غلط رو پیدا کن (اسلاید ۲۹ - یافته‌های تشخیصی و عوارض CRF)
+      {
+        id: 7,
+        type: 'spot_error',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'غلط رو پیدا کن',
+        needsAction: true,
+        question: `
+          توی برگه خلاصه آزمایش‌ها و عوارض بیمار مبتلا به <span class="en" dir="ltr">Stage 5 CKD</span>، کدوم عبارت خطای علمی داره؟
+        `,
+        instruction: 'روی بخشی بزن که ایراد داره. فقط یکی از بخش‌های مشخص‌شده غلطه.',
+        segments: [
+          { kind: 'text', text: 'در بررسی بیمار مبتلا به نارسایی مزمن پیشرفته کلیه، ' },
+          { kind: 'tag', id: 'ok1', text: 'کاهش شدید GFR و کلیرانس کراتینین همراه با احتباس آب و سدیم', isErr: false },
+          { kind: 'text', text: ' ثبت گردید. در الکترولیت‌ها و متابولیسم استخوان، ' },
+          { kind: 'tag', id: 'err1', text: 'افزایش سطح کلسیتریول (ویتامین D فعال) همراه با هیپوفسفاتمی و آلکالوز متابولیک', isErr: true },
+          { kind: 'text', text: ' مشاهده شد. همچنین بیمار به علت ' },
+          { kind: 'tag', id: 'ok2', text: 'پریکاردیت اورمیک و خطر تامپوناد قلبی', isErr: false },
+          { kind: 'text', text: ' و ' },
+          { kind: 'tag', id: 'ok3', text: 'هیپرکالمی ناشی از کاهش دفع و کاتابولیسم', isErr: false },
+          { kind: 'text', text: ' کاندید شروع فوری همودیالیز شد.' }
+        ],
+        correction: `
+          <strong>اصلاح علمی:</strong> در CKD پیشرفته به دلیل تخریب پارانشیم کلیه و مهار آنزیم <span class="en" dir="ltr">1α-Hydroxylase</span>، سطح <strong>کلسیتریول کاهش می‌یابد</strong>، <strong>فسفر خون بالا می‌رود (<span class="en" dir="ltr">Hyperphosphatemia</span>)</strong>، کلسیم کاهش می‌یابد و بیمار دچار <strong>اسیدوز متابولیک</strong> می‌شود!
+        `,
+        rightTitle: 'درسته',
+        rightBody: `
+          درسته. کاهش کلسیتریول، هیپرفسفاتمی، هیپوکلسمی و اسیدوز متابولیک چهارگانه کلاسیک آزمایشگاهی در CKD پیشرفته هستند.
+        `,
+        wrongTitle: 'دقت کن!',
+        wrongBody: `
+          این بخش کاملاً مطابق اسلایدهای ۲۸ و ۲۹ است (احتباس آب و سدیم، هیپرکالمی و پریکاردیت اورمیک). به وضعیت ویتامین D فعال، فسفر و تعادل اسید و باز دقت کن!
+        `
+      },
+
+      // گام ۸: درسنامه ۴ (اسلایدهای ۳۰ تا ۳۶) - تدابیر طبی، دارویی و اعداد دقیق تغذیه در CRF
+      {
+        id: 8,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۴',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            تدابیر طبی، دارویی و رژیم غذایی دقیق در <span class="en" dir="ltr">CRF / CKD</span> (اسلایدهای ۳۰ تا ۳۶)
+          </h2>
+          <div class="space-y-2 text-[13.5px] sm:text-[14px] leading-7 text-slate-700">
+            <p><strong>۱. درمان خارش و علائم عصبی (اسلاید ۳۰):</strong> برای خارش: <strong>محدودیت فسفر + آنتی‌هیستامین</strong>. برای علائم عصبی: <strong>محدودیت پروتئین</strong>، مسکن جهت سردرد، و <strong>دیازپام یا فنی‌توئین</strong> جهت رفع تشنج.</p>
+            <p><strong>۲. درمان علائم گوارشی و قلبی-عروقی (اسلاید ۳۲):</strong> گوارشی: <strong>آنتی‌اسید، پلازیل (<span class="en" dir="ltr">Metoclopramide</span>) و دمیترون (<span class="en" dir="ltr">Ondansetron</span>)</strong>. قلبی-عروقی: کنترل هیپرتانسیون (محدودیت مایعات و سدیم + دارودرمانی) و کنترل هیپرلیپیدمی.</p>
+            <p><strong>۳. درمان آنمی (اسلاید ۳۳):</strong> تزریق <strong>اریتروپوئتین (<span class="en" dir="ltr">CinnaPoietin / Eprex</span>)</strong>، تجویز <strong>آهن تزریقی (<span class="en" dir="ltr">Venofer / Iron Sucrose</span>) یا خوراکی</strong>، <strong>اسید فولیک (۱ میلی‌گرم در روز)</strong> و ترانسفوزیون خون در موارد شدید.</p>
+            <p><strong>۴. درمان علائم استخوانی و آرتریت (اسلاید ۳۴):</strong> استخوانی: داروی <strong>کلسیتریول</strong>، <strong>کلسیم کربنات</strong>، محدودیت دریافت مواد غذایی با فسفر بالا و در موارد مقاوم <strong>پاراتیروئیدکتومی</strong>. درمان آرتریت: محدودیت فسفر و پروتئین، مسکن و <strong>آلوپورینول (<span class="en" dir="ltr">Allopurinol</span>)</strong>.</p>
+            <p><strong>۵. کنترل آب و الکترولیت‌ها (اسلاید ۳۵):</strong> میزان مایعات روزانه: <span class="en" dir="ltr">Input = Output + 500 cc</span>؛ درمان هیپرکالمی: محدودیت رژیم پتاسیم‌دار + داروی <strong>کی‌اگزالات (<span class="en" dir="ltr">Sodium Polystyrene Sulfonate</span>)</strong>.</p>
+            <div class="p-3.5 rounded-2xl bg-[#FCF6E8] border border-amber-200 mt-2">
+              <strong class="text-amber-950 block mb-1">۶. اعداد طلایی رژیم غذایی در CRF (اسلاید ۳۶ — بسیار پرتکرار در امتحان):</strong>
+              • <strong>میزان دریافت پروتئین:</strong><br/>
+              – قبل از دیالیز (<span class="en" dir="ltr">Pre-dialysis</span>): <span class="hl-mark">۰.۶ گرم به ازای هر کیلوگرم در روز</span> (<span class="en" dir="ltr">0.6 g/kg/day</span>)<br/>
+              – همودیالیز (<span class="en" dir="ltr">Hemodialysis</span>): <span class="hl-mark">۱.۲ گرم به ازای هر کیلوگرم در روز</span> (<span class="en" dir="ltr">1.2 g/kg/day</span>)<br/>
+              – دیالیز صفاقی (<span class="en" dir="ltr">Peritoneal Dialysis</span>): <span class="hl-mark">۱.۳ تا ۱.۵ گرم به ازای هر کیلوگرم در روز</span> (<span class="en" dir="ltr">1.3–1.5 g/kg/day</span>)<br/>
+              • <strong>کالری و درشت‌مغذی‌ها:</strong> کربوهیدرات بالا، میزان کالری مورد نیاز روزانه <strong>۳۵ تا ۴۰ کیلوکالری به ازای هر کیلوگرم در روز</strong> (<span class="en" dir="ltr">35–40 kcal/kg/day</span>).<br/>
+              • <strong>محدودیت الکترولیت‌ها:</strong> پتاسیم کمتر از <strong>۶۰ میلی‌اکی‌والان در روز</strong> (<span class="en" dir="ltr">&lt; 60 mEq/day</span>)، سدیم کمتر از <strong>۲ تا ۳ گرم در روز</strong> (<span class="en" dir="ltr">&lt; 2–3 g/day</span>) و محدودیت فسفر.
+            </div>
+          </div>
+        `,
+        pearl: `
+          به تفاوت مهم پروتئین رژیم دقت کنید: <strong>قبل از دیالیز</strong> برای کاهش بار اورمیک پروتئین را به <strong>۰.۶ g/kg/day</strong> محدود می‌کنیم، اما با شروع <strong>همودیالیز (۱.۲)</strong> و <strong>دیالیز صفاقی (۱.۳–۱.۵)</strong> به علت دفع پروتئین و اسیدهای آمینه حین دیالیز، دریافت پروتئین باید افزایش یابد!
+        `,
+        extraInfo: `
+          <strong>توضیحات اضافه تر (هاریسون ۲۰۲۵، فصل ۳۲۲):</strong><br/>
+          • <strong>اصلاح اسیدوز متابولیک در CKD:</strong> طبق هاریسون ۲۰۲۵، تجویز مکمل بی‌کربنات سدیم خوراکی (<span class="en" dir="ltr">NaHCO3</span>) زمانی که بی‌کربنات سرم به زیر <strong><span class="en" dir="ltr">20–23 mmol/L</span></strong> می‌رسد توصیه می‌شود؛ زیرا اسیدوز مزمن باعث کاتابولیسم پروتئین عضلانی، تشدید بیماری استخوان و تسریع پیشرفت CKD می‌شود.<br/>
+          • <strong>هشدارهای دارویی در GFR پایین:</strong> در بیماران CKD باید از مصرف <strong>متفورمین</strong> (در <span class="en" dir="ltr">eGFR &lt; 30</span>)، <strong><span class="en" dir="ltr">NSAIDs / COX-2i</span></strong>، ملین‌های حاوی فسفات و <strong>مپریدین (<span class="en" dir="ltr">Meperidine</span>)</strong> (تجمع متابولیت نورمپریدین و ایجاد تشنج) خودداری کرد؛ همچنین دوز داروهایی مثل آلوپورینول، گاباپنتین و آنتی‌بیوتیک‌های کلیوی باید بر اساس <span class="en" dir="ltr">eGFR</span> تعدیل شود.
+        `
+      },
+
+      // گام ۹: دسته‌بندی سناریوها + جواب کیس اول درس
+      {
+        id: 9,
+        type: 'classify',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دسته‌بندی سناریوها',
+        needsAction: true,
+        question: `
+          هر کدوم از این ۴ سناریوی بالینی رو به دسته مناسب وصل کن:
+        `,
+        catA: 'مدیریت / ویژگی AKI',
+        catB: 'مدیریت / ویژگی CRF / CKD',
+        items: [
+          {
+            id: 'c1',
+            title: 'بیمار با کراتینین پایه ۵.۴، کلیه‌های ۸ سانتی‌متری اکوژن و Broad Waxy Casts در ادرار',
+            sub: 'نیازمند محدودیت پروتئین به ۰.۶ g/kg/day پیش از دیالیز',
+            correct: 'B',
+            explain: 'کلیه‌های کوچک چروکیده، کست‌های مومی پهن و رژیم ۰.۶ g/kg/day مشخصه نارسایی مزمن کلیه (CRF) است.'
+          },
+          {
+            id: 'c2',
+            title: 'بیمار بستری پس از جراحی قلب که وارد مرحله دیورز شده و نیازمند رژیم پرپروتئین و پرکالری است',
+            sub: 'جایگزینی مایعات بر اساس Input = Output + 500 mL برای پیشگیری از کم‌آبی',
+            correct: 'A',
+            explain: 'در مرحله دیورز و بهبودی AKI برای بازسازی اپی‌تلیوم توبولی به رژیم پرپروتئین و پرکالری نیاز است.'
+          },
+          {
+            id: 'c3',
+            title: 'بیمار با پریکاردیت اورمیک، شبنم اورمیک روی پوست و بی‌کربنات سرم ۱۶ mEq/L',
+            sub: 'نیازمند شروع همودیالیز بدون هپارین و کنترل هم‌زمان فسفر و پتاسیم',
+            correct: 'B',
+            explain: 'پریکاردیت اورمیک و شبنم اورمیک تظاهرات کلاسیک اورمی پیشرفته در Stage 5 CKD هستند.'
+          },
+          {
+            id: 'c4',
+            title: 'بیمار تحت درمان با جنتامایسین و ونکومایسین که باید حداقل هفته‌ای دوبار BUN و Cr چک شود',
+            sub: 'هدف: پیشگیری و تشخیص زودهنگام افت حاد عملکرد کلیه',
+            correct: 'A',
+            explain: 'پایش دوبار در هفته BUN و Cr هنگام مصرف داروهای نفروتوکسیک جزء پروتکل پیشگیری از AKI است.'
+          }
+        ],
+        caseResolution: `
+          حالا هر دو بخش معمای <strong>کیس اول درس</strong> کاملاً حل شد:<br/>
+          <strong>۱) بیمار اول (<span class="en" dir="ltr">AKI / ATN</span>):</strong> در اثر افت ناگهانی پرفیوژن کلیه (کم‌آبی + <span class="en" dir="ltr">NSAIDs</span>)، سلول‌های اپی‌تلیال توبولی دچار آسیب حاد و ریزش (<span class="en" dir="ltr">Granular &amp; Epithelial Casts</span>) و کلیه‌ها دچار ادم و بزرگی شده‌اند؛ اما چون چارچوب غشای پایه نفرون‌ها حفظ شده، اپی‌تلیوم توبولی قادر به بازسازی است و بیماری طی ۴ مرحله بالینی (شروع، اولیگوری، دیورز و بهبودی) معمولاً قابل برگشت است.<br/>
+          <strong>۲) بیمار دوم (<span class="en" dir="ltr">CRF / Stage 5 CKD</span>):</strong> تخریب تدریجی و مزمن طی سال‌ها جایگزین پارانشیم سالم شده و کلیه‌ها را به <strong>یک‌پنجم اندازه طبیعی</strong> با فیبروز، اسکار و توبول‌های متسع (<span class="en" dir="ltr">Broad Waxy Casts</span>) تبدیل کرده است. در این مرحله اسکلروز غیرقابل برگشت است و برای جلوگیری از تجمع سموم اورمیک (شبنم اورمیک، پریکاردیت، انسفالوپاتی)، بیمار نیازمند محدودیت پروتئین (۰.۶ g/kg/day پیش از دیالیز) و نهایتاً <span class="en" dir="ltr">RRT</span> (همودیالیز، دیالیز صفاقی یا پیوند کلیه) است.
+        `
+      },
+
+      // گام ۱۰: جمع‌بندی جاخالی
+      {
+        id: 10,
+        type: 'summary',
+        pillColor: 'bg-[#148F77]',
+        badge: 'جمع‌بندی',
+        needsAction: true,
+        title: 'خلاصه این مفهوم؛ جاهای خالی با خودته:',
+        sentences: [
+          {
+            id: 's1',
+            parts: [
+              'در میان اتیولوژی‌های نارسایی حاد کلیه (AKI)، علل پیش‌کلیوی (Pre-renal) حدود ',
+              { blankId: 'b1', correct: '۵۵ تا ۶۰ درصد', options: ['۵۵ تا ۶۰ درصد', '۵ درصد'] },
+              ' و علل پس‌کلیوی (Post-renal) حدود ',
+              { blankId: 'b2', correct: '۵ درصد', options: ['۵ درصد', '۴۰ درصد'] },
+              ' موارد را تشکیل می‌دهند.'
+            ]
+          },
+          {
+            id: 's2',
+            parts: [
+              'میزان دریافت پروتئین روزانه در بیماران CKD قبل از شروع دیالیز برابر با ',
+              { blankId: 'b3', correct: '۰.۶ g/kg/day', options: ['۰.۶ g/kg/day', '۱.۵ g/kg/day'] },
+              ' و در بیماران تحت دیالیز صفاقی برابر با ',
+              { blankId: 'b4', correct: '۱.۳ تا ۱.۵ g/kg/day', options: ['۱.۳ تا ۱.۵ g/kg/day', '۰.۶ g/kg/day'] },
+              ' است.'
+            ]
+          },
+          {
+            id: 's3',
+            parts: [
+              'فرمول محاسبه مایعات دریافتی روزانه در نارسایی کلیه برابر با حجم ادرار خروجی به علاوه ',
+              { blankId: 'b5', correct: '۵۰۰ میلی‌لیتر', options: ['۵۰۰ میلی‌لیتر', '۱۵۰۰ میلی‌لیتر'] },
+              ' است.'
+            ]
+          }
+        ]
+      },
+
+      // گام ۱۱: مرور فلش‌کارت پایانی
+      {
+        id: 11,
+        type: 'flashcards',
+        pillColor: 'bg-[#148F77]',
+        badge: 'مرور فلش‌کارت',
+        needsAction: false,
+        cards: [
+          {
+            statement: 'در نارسایی مزمن کلیه (CRF)، زودرس‌ترین و شایع‌ترین تظاهرات بالینی مربوط به سیستم قلبی-عروقی و پریکاردیت است.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: طبق اسلاید ۲۲، زودرس‌ترین و شایع‌ترین علائم CRF علائم گوارشی (بی‌اشتهایی، تهوع، استفراغ، طعم فلزی و بوی آمونیاک در تنفس) هستند.',
+            tags: ['تظاهرات CRF', 'اسلاید ۲۲']
+          },
+          {
+            statement: 'تزریق وریدی کلسیم (گلوکونات کلسیم) در درمان اورژانسی هیپرکالمی حاد، سطح پتاسیم سرم را با انتقال آن به داخل سلول کاهش می‌دهد.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: کلسیم پتاسیم سرم را کاهش نمی‌دهد، بلکه با تثبیت غشای میوکارد از آریتمی‌های کشنده قلبی جلوگیری می‌کند؛ انتقال پتاسیم به داخل سلول توسط انسولین + دکستروز ۵۰٪ انجام می‌شود.',
+            tags: ['هیپرکالمی', 'فارماکولوژی']
+          },
+          {
+            statement: 'کست‌های مومی (Waxy Casts) با ضریب شکست نور بالا، لبه‌های موازی دندانه‌دار و انتهای شکسته نشانه کلاسیک بیماری مزمن کلیه هستند.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! طبق اسلاید ۲۷، این کست‌ها در مجاری جمع‌کننده متسعِ بیماری مزمن کلیه (CKD) تشکیل می‌شوند.',
+            tags: ['کست‌های ادراری', 'CKD']
+          },
+          {
+            statement: 'در بیمار مبتلا به AKI، در مرحله دیورز و بهبودی به دلیل بازسازی بافت کلیه به رژیم غذایی پرپروتئین و پرکالری نیاز است.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! طبق اسلاید ۱۶، در فاز دیورز و بهبودی AKI رژیم پرپروتئین و پرکالری تجویز می‌شود.',
+            tags: ['تغذیه AKI', 'اسلاید ۱۶']
+          },
+          {
+            statement: 'شایع‌ترین علت ایجادکننده نارسایی مزمن کلیه (CRF) دیابت شیرین (۴۴٪) و پس از آن هیپرتانسیون و نفرواسکلروز (۲۸–۲۹٪) است.',
+            isTrue: true,
+            explanation: 'این جمله <strong class="text-[#148F77] font-extrabold">درسته</strong>! طبق اسلایدهای ۱۷ و ۱۸، دیابت (۴۴٪)، فشار خون بالا (۲۸–۲۹٪)، گلومرولونفریت (۷٪) و کلیه پلی‌کیستیک (۱.۶–۲٪) علل اصلی CRF هستند.',
+            tags: ['اپیدمیولوژی CRF', 'اسلاید ۱۷']
+          },
+          {
+            statement: 'در بیماران مبتلا به CRF که وارد مرحله همودیالیز می‌شوند، میزان پروتئین رژیم غذایی همچنان باید روی ۰.۶ g/kg/day محدود باقی بماند.',
+            isTrue: false,
+            explanation: 'این جمله <strong class="text-[#C0392B] font-extrabold">غلطه</strong>! اصلاح علمی: محدودیت ۰.۶ g/kg/day مربوط به دوره <strong>قبل از دیالیز</strong> است؛ پس از شروع همودیالیز میزان پروتئین به <strong>۱.۲ g/kg/day</strong> و در دیالیز صفاقی به <strong>۱.۳–۱.۵ g/kg/day</strong> افزایش می‌یابد.',
+            tags: ['رژیم غذایی CRF', 'اسلاید ۳۶']
+          }
+        ]
+      }
+    ];
+
+    // وضعیت برنامه
+    const state = {
+      unlocked: 1,
+      unifiedView: false,
+      quiz3: { picked: null, conf: null },
+      twoCases5: { picked: null },
+      spotError7: { picked: null },
+      classify9: { picks: {}, checked: false },
+      blanks10: {},
+      flashcard11: { idx: 0, answers: {} }
+    };
+
+    function toFa(num) {
+      const d = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, x => d[x]);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function isStepDone() {
+      const current = STEPS[state.unlocked - 1];
+      if (!current || !current.needsAction) return true;
+      if (current.id === 3) return Boolean(state.quiz3.picked && state.quiz3.conf);
+      if (current.id === 5) return Boolean(state.twoCases5.picked);
+      if (current.id === 7) return Boolean(state.spotError7.picked);
+      if (current.id === 9) return Boolean(state.classify9.checked);
+      if (current.id === 10) return Object.keys(state.blanks10).length >= 5;
+      return true;
+    }
+
+    function updateTopAndBottom() {
+      const pills = document.getElementById('progressPills');
+      const badge = document.getElementById('stepBadge');
+      if (badge) badge.textContent = `${toFa(state.unlocked)}/${toFa(STEPS.length)}`;
+
+      pills.innerHTML = STEPS.map((s, idx) => {
+        const active = idx < state.unlocked;
+        const cls = active ? s.pillColor : 'bg-[#DCEAE6]';
+        return `
+          <button type="button"
+            onclick="jumpToStep(${idx})"
+            title="گام ${toFa(idx + 1)}: ${s.badge}"
+            aria-label="گام ${toFa(idx + 1)}"
+            style="height: 6px;"
+            class="flex-1 rounded-full transition-all duration-300 ${cls} ${active ? 'cursor-pointer hover:opacity-80' : 'cursor-default'}">
+          </button>
+        `;
+      }).join('');
+
+      const btn = document.getElementById('btnContinue');
+      const bar = document.getElementById('bottomBar');
+
+      if (state.unifiedView) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const ready = isStepDone();
+      btn.disabled = !ready;
+
+      if (state.unlocked >= STEPS.length) {
+        btn.textContent = 'مشاهده نمای یکپارچه جزوه (شب امتحان)';
+        btn.disabled = false;
+      } else {
+        btn.textContent = 'ادامه';
+      }
+    }
+
+    function jumpToStep(idx) {
+      if (idx >= state.unlocked && !state.unifiedView) return;
+      const el = document.getElementById(`card-step-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleContinue() {
+      if (state.unlocked >= STEPS.length) {
+        toggleStudyMode(true);
+        return;
+      }
+      if (!isStepDone()) return;
+
+      const nextIdx = state.unlocked;
+      state.unlocked += 1;
+      renderAll(nextIdx);
+
+      requestAnimationFrame(() => {
+        setTimeout(() => jumpToStep(nextIdx), 70);
+      });
+    }
+
+    function renderStepHeader(step) {
+      if (step.type === 'case') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-full bg-teal-900/10 text-[#183B37] flex items-center justify-center text-xs font-black">؟</span>
+            <span class="text-xs font-extrabold text-[#183B37]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'lesson') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2.5 px-1">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-[#F39C12] flex items-center justify-center text-xs">📖</span>
+            <span class="text-xs font-extrabold text-[#D97706]">${step.badge}</span>
+          </div>
+        `;
+      }
+      if (step.type === 'summary' || step.type === 'flashcards') {
+        return `
+          <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+            <span class="w-6 h-6 rounded-lg bg-teal-100 text-[#148F77] flex items-center justify-center text-xs">${step.type === 'summary' ? '✏️' : '🃏'}</span>
+            <span class="text-xs font-extrabold text-[#148F77]">${step.badge}</span>
+          </div>
+        `;
+      }
+      const icons = {
+        quiz: '💡',
+        two_cases: '⚖️',
+        spot_error: '🔍',
+        classify: '🗂️'
+      };
+      return `
+        <div class="flex items-center justify-start gap-1.5 mb-2 px-1">
+          <span class="w-6 h-6 rounded-lg bg-purple-100 text-[#8E44AD] flex items-center justify-center text-xs">${icons[step.type] || '💡'}</span>
+          <span class="text-xs font-extrabold text-[#8E44AD]">${step.badge}</span>
+        </div>
+      `;
+    }
+
+    function buildCardHtml(step, idx, isNew, isUnified) {
+      const anim = (isNew && !isUnified) ? 'card-enter' : '';
+      const headerHtml = renderStepHeader(step);
+
+      // ۱. کیس بالینی آغازین
+      if (step.type === 'case') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="case-dark-card relative overflow-hidden bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-lg">
+              <div aria-hidden="true" class="absolute -top-3 -right-2 text-[115px] font-black text-white/[0.06] leading-none pointer-events-none select-none">؟</div>
+              <div class="relative z-10">
+                <div class="text-xs font-extrabold text-amber-300 mb-3">${step.prompt}</div>
+                ${step.html}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ۲. درسنامه + نکته + باکس توضیحات اضافه تر
+      if (step.type === 'lesson') {
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card relative p-5 sm:p-6 pt-7">
+              <span class="absolute -top-3 left-5 bg-[#F39C12] text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm">
+                نکته
+              </span>
+              <div>${step.html}</div>
+
+              ${step.pearl ? `
+                <div class="mt-4 bg-[#FCF6E8] border border-[#F3E5C8] rounded-2xl p-3.5 flex items-start gap-2.5">
+                  <span class="text-amber-600 text-base mt-0.5 shrink-0">💡</span>
+                  <p class="text-[13.5px] leading-7 text-amber-950/95 font-medium m-0">${step.pearl}</p>
+                </div>
+              ` : ''}
+
+              ${step.extraInfo ? `
+                <div class="extra-ref-box">
+                  <div class="inline-flex items-center gap-1.5 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                    <span>📚</span>
+                    <span>توضیحات اضافه تر (طبق هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)</span>
+                  </div>
+                  <p class="text-[13px] sm:text-[13.5px] leading-7 text-slate-800 m-0">${step.extraInfo}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۳. حدس بزن
+      if (step.type === 'quiz') {
+        const chosen = isUnified ? step.correctId : state.quiz3.picked;
+        const conf = isUnified ? 'sure' : state.quiz3.conf;
+        const showFb = Boolean(chosen && conf);
+        const isRight = chosen === step.correctId;
+
+        const opts = step.options.map((o, i) => {
+          const isPicked = chosen === o.id;
+          let box = 'border-slate-200 bg-white text-slate-800 hover:border-teal-400';
+          let num = 'bg-slate-100 text-slate-500 border-slate-200';
+
+          if (showFb) {
+            if (o.id === step.correctId) {
+              box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+              num = 'bg-[#148F77] text-white border-[#148F77]';
+            } else if (isPicked) {
+              box = 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              num = 'bg-[#C0392B] text-white border-[#C0392B]';
+            } else {
+              box = 'border-slate-200/70 bg-slate-50/70 text-slate-400';
+            }
+          } else if (isPicked) {
+            box = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-bold';
+            num = 'bg-[#148F77] text-white border-[#148F77]';
+          }
+
+          return `
+            <button type="button" onclick="pickQuizOpt('${o.id}')"
+              class="min-h-[48px] w-full text-right p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 cursor-pointer ${box}">
+              <span class="text-[14.5px] leading-7">${o.text}</span>
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${num}">
+                ${toFa(i + 1)}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-2.5">${opts}</div>
+
+              ${(chosen && !isUnified) ? `
+                <div class="grid grid-cols-2 gap-2.5 mt-3.5 card-enter">
+                  <button type="button" onclick="pickQuizConf('sure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer bg-[#148F77] text-white shadow-xs">
+                    <span>✓</span>
+                    <span>مطمئنم</span>
+                  </button>
+                  <button type="button" onclick="pickQuizConf('unsure')"
+                    class="min-h-[48px] py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold border flex items-center justify-center gap-1.5 transition cursor-pointer ${
+                      conf === 'unsure' ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }">
+                    <span class="w-4 h-4 rounded-full border border-current inline-flex items-center justify-center text-[10px]">؟</span>
+                    <span>شک دارم</span>
+                  </button>
+                </div>
+              ` : ''}
+
+              ${showFb ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+
+              ${(showFb && step.extraInfo) ? `
+                <div class="extra-ref-box card-enter">
+                  <div class="inline-flex items-center gap-1.5 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                    <span>📚</span>
+                    <span>توضیحات اضافه تر (طبق هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)</span>
+                  </div>
+                  <p class="text-[13px] sm:text-[13.5px] leading-7 text-slate-800 m-0">${step.extraInfo}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۴. دو کیس، یه تفاوت
+      if (step.type === 'two_cases') {
+        const picked = isUnified ? step.correctId : state.twoCases5.picked;
+        const isRight = picked === step.correctId;
+
+        const clsA = picked
+          ? (step.correctId === 'A' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'A' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        const clsB = picked
+          ? (step.correctId === 'B' ? 'border-[#148F77] bg-[#E8F8F5]' : (picked === 'B' ? 'border-[#C0392B] bg-[#FDEDEC]' : 'border-slate-200 bg-white'))
+          : 'border-slate-200 bg-white hover:border-teal-400';
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="pickTwoCase('A')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsA}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseA.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseA.text}</span>
+                </button>
+                <button type="button" onclick="pickTwoCase('B')"
+                  class="min-h-[48px] text-right p-3.5 rounded-2xl border-2 transition-all flex flex-col justify-start gap-1.5 shadow-2xs cursor-pointer ${clsB}">
+                  <span class="text-xs font-extrabold text-[#F39C12]">${step.caseB.title}</span>
+                  <span class="text-[13.5px] leading-6 text-slate-800 font-semibold">${step.caseB.text}</span>
+                </button>
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${step.feedbackTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${step.feedbackBody}</p>
+                </div>
+              ` : ''}
+
+              ${(picked && step.extraInfo) ? `
+                <div class="extra-ref-box card-enter">
+                  <div class="inline-flex items-center gap-1.5 bg-sky-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                    <span>📚</span>
+                    <span>توضیحات اضافه تر (طبق هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲)</span>
+                  </div>
+                  <p class="text-[13px] sm:text-[13.5px] leading-7 text-slate-800 m-0">${step.extraInfo}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۵. غلط رو پیدا کن
+      if (step.type === 'spot_error') {
+        const picked = isUnified ? 'err1' : state.spotError7.picked;
+        const targetSeg = step.segments.find(s => s.id === picked);
+        const isRight = targetSeg && targetSeg.isErr;
+
+        const inlineHtml = step.segments.map(s => {
+          if (s.kind === 'text') return s.text;
+          let cls = 'err-tag';
+          if (picked) {
+            if (s.isErr) cls += ' tag-right';
+            else if (s.id === picked) cls += ' tag-wrong';
+          }
+          return `<button type="button" onclick="pickSpotErr('${s.id}')" class="${cls}">${s.text}</button>`;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-1">${step.question}</p>
+              <p class="text-xs font-semibold text-slate-500 mb-4">${step.instruction}</p>
+
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs">
+                <div class="text-[14.5px] leading-9 text-slate-800">${inlineHtml}</div>
+                ${picked ? `
+                  <div class="mt-3.5 pt-3 border-t border-dashed border-slate-300 text-[13.5px] leading-7 text-slate-700 font-semibold card-enter">
+                    ${step.correction}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${picked ? `
+                <div class="mt-4 rounded-2xl p-4 border card-enter ${
+                  isRight ? 'bg-[#E8F8F5] border-[#8AD3C5] text-teal-950' : 'bg-[#FDEDEC] border-[#C0392B] text-rose-950'
+                }">
+                  <div class="font-extrabold text-sm mb-1 flex items-center gap-1.5 ${isRight ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                    <span>${isRight ? '✓' : '✕'}</span>
+                    <span>${isRight ? step.rightTitle : step.wrongTitle}</span>
+                  </div>
+                  <p class="text-[13.5px] leading-7 m-0">${isRight ? step.rightBody : step.wrongBody}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۶. دسته‌بندی سناریوها + جواب کیس اول درس
+      if (step.type === 'classify') {
+        const checked = isUnified ? true : state.classify9.checked;
+
+        const itemsHtml = step.items.map(it => {
+          const p = isUnified ? it.correct : state.classify9.picks[it.id];
+          const ok = checked && p === it.correct;
+          const wrap = checked
+            ? (ok ? 'bg-[#E8F8F5] border-[#52B79F]' : 'bg-[#FDEDEC] border-[#C0392B]')
+            : 'bg-white border-slate-200/90';
+
+          const btnA = checked
+            ? (it.correct === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'A' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          const btnB = checked
+            ? (it.correct === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : (p === 'B' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-500 border-slate-200'))
+            : (p === 'B' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400');
+
+          return `
+            <div class="rounded-2xl border p-3.5 transition-all shadow-2xs ${wrap}">
+              <div class="text-sm font-extrabold text-slate-900 mb-0.5">${it.title}</div>
+              <div class="text-xs text-slate-500 mb-3">${it.sub}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="pickClassify('${it.id}', 'A')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnA}">
+                  ${step.catA}
+                </button>
+                <button type="button" onclick="pickClassify('${it.id}', 'B')"
+                  class="min-h-[48px] py-2 px-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${btnB}">
+                  ${step.catB}
+                </button>
+              </div>
+              ${checked ? `
+                <div class="mt-2.5 pt-2.5 border-t border-dashed border-slate-300/80 text-xs leading-6 text-slate-800 font-semibold">
+                  ${it.explain}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 leading-8 mb-4">${step.question}</p>
+              <div class="space-y-3">${itemsHtml}</div>
+
+              ${!isUnified ? `
+                <button type="button" onclick="checkClassify()"
+                  class="min-h-[48px] w-full mt-4 py-2.5 rounded-full border-2 border-[#148F77] text-[#148F77] hover:bg-[#E8F8F5] text-sm font-extrabold transition cursor-pointer">
+                  بررسی
+                </button>
+              ` : ''}
+
+              ${checked ? `
+                <div class="mt-4 rounded-2xl bg-[#E8F8F5] border border-[#8AD3C5] p-4 text-teal-950 card-enter">
+                  <div class="text-xs font-extrabold text-[#148F77] mb-1">جواب کیس اول درس</div>
+                  <p class="text-[13.5px] leading-7 font-medium m-0">${step.caseResolution}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۷. جمع‌بندی جاخالی
+      if (step.type === 'summary') {
+        const sentencesHtml = step.sentences.map((sent, sIdx) => {
+          const blanksMeta = [];
+          const renderedSentence = sent.parts.map(p => {
+            if (typeof p === 'string') return p;
+            blanksMeta.push(p);
+            const val = isUnified ? p.correct : state.blanks10[p.blankId];
+            const ok = val === p.correct;
+            const cls = val
+              ? (ok ? 'bg-[#E8F8F5] text-[#148F77] border-[#148F77]' : 'bg-[#FDEDEC] text-[#C0392B] border-[#C0392B]')
+              : 'text-[#B45309] border-[#B45309]';
+            return `<span class="inline-block min-w-[96px] text-center border-b-2 border-dashed px-2 mx-1 rounded-md font-extrabold ${cls}">${val || '؟'}</span>`;
+          }).join('');
+
+          const optionGroupsHtml = blanksMeta.map((b, bIdx) => {
+            const val = isUnified ? b.correct : state.blanks10[b.blankId];
+            const buttons = b.options.map(opt => {
+              const sel = val === opt;
+              const ok = opt === b.correct;
+              let cls = 'border-slate-200 bg-white text-slate-700 hover:border-teal-400';
+              if (sel) {
+                cls = ok
+                  ? 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-extrabold'
+                  : 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              }
+              return `
+                <button type="button" onclick="pickBlank('${b.blankId}', '${opt}')"
+                  class="min-h-[48px] flex-1 text-right px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition cursor-pointer ${cls}">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${sel ? (ok ? 'bg-[#148F77]' : 'bg-[#C0392B]') : 'bg-slate-300'}"></span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('');
+
+            return `
+              <div class="mt-2">
+                ${blanksMeta.length > 1 ? `<div class="text-[11px] font-bold text-slate-400 mb-1">جای خالی ${toFa(bIdx + 1)}:</div>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${buttons}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="${sIdx > 0 ? 'pt-4 mt-4 border-t border-slate-100' : ''}">
+              <div class="flex items-start gap-2.5 mb-2.5">
+                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0 mt-1">
+                  ${toFa(sIdx + 1)}
+                </span>
+                <p class="text-[14.5px] font-bold text-slate-900 leading-8 m-0">${renderedSentence}</p>
+              </div>
+              <div class="pr-8">${optionGroupsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6">
+              <p class="text-[15.5px] font-extrabold text-slate-900 mb-4">${step.title}</p>
+              ${sentencesHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // ۸. مرور فلش‌کارت پایانی
+      if (step.type === 'flashcards') {
+        if (isUnified) {
+          const list = step.cards.map((fc, fi) => `
+            <div class="p-3.5 rounded-2xl border ${fc.isTrue ? 'bg-[#E8F8F5]/70 border-[#8AD3C5]' : 'bg-[#FDEDEC]/70 border-[#C0392B]/50'}">
+              <div class="text-xs font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'} mb-1">
+                کارت ${toFa(fi + 1)}: ${fc.isTrue ? '✓ جمله صحیح' : '✕ جمله غلط'}
+              </div>
+              <div class="text-sm font-bold text-slate-900 mb-1">${fc.statement}</div>
+              <div class="text-xs leading-6 text-slate-700">${fc.explanation}</div>
+            </div>
+          `).join('');
+
+          return `
+            <div id="card-step-${idx}" class="scroll-mt-24">
+              ${headerHtml}
+              <div class="helix-card p-5 sm:p-6 space-y-3">
+                <h3 class="text-base font-extrabold text-slate-900">🃏 مرور سریع فلش‌کارت‌های شب امتحان</h3>
+                ${list}
+              </div>
+            </div>
+          `;
+        }
+
+        const fIdx = state.flashcard11.idx;
+        const fc = step.cards[fIdx];
+        const ans = state.flashcard11.answers[fIdx];
+        const done = Boolean(ans);
+        const right = (ans === 'true' && fc.isTrue) || (ans === 'false' && !fc.isTrue);
+
+        return `
+          <div id="card-step-${idx}" class="scroll-mt-24 ${anim}">
+            ${headerHtml}
+            <div class="helix-card p-5 sm:p-6 min-h-[260px] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold text-slate-400">مرور فعال حافظه</span>
+                  <span class="bg-slate-100 text-slate-600 text-xs font-extrabold px-3 py-1 rounded-lg">
+                    کارت ${toFa(fIdx + 1)} از ${toFa(step.cards.length)}
+                  </span>
+                </div>
+
+                <p class="text-[16px] sm:text-[17px] font-extrabold text-slate-900 leading-8 text-center my-4">
+                  ${fc.statement}
+                </p>
+
+                ${done ? `
+                  <div class="mt-4 pt-3.5 border-t border-slate-100 card-enter">
+                    <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                      <span class="text-sm font-extrabold ${fc.isTrue ? 'text-[#148F77]' : 'text-[#C0392B]'}">
+                        ${fc.isTrue ? 'این جمله درسته!' : 'این جمله غلطه!'}
+                      </span>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md ${
+                        ans === 'idk'
+                          ? 'bg-sky-100 text-sky-800'
+                          : (right ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')
+                      }">
+                        ${ans === 'idk' ? '؟ نمی‌دونستم' : (right ? '✓ درست گفتی' : '✕ اشتباه گفتی')}
+                      </span>
+                    </div>
+                    <p class="text-[13.5px] leading-7 text-slate-700 font-medium m-0">${fc.explanation}</p>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center justify-end gap-1.5 mt-5 pt-3 border-t border-slate-100">
+                ${fc.tags.map(t => `<span class="bg-slate-100 text-slate-500 text-[11px] font-bold px-2.5 py-1 rounded-md">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            ${!done ? `
+              <div class="grid grid-cols-3 gap-2.5 mt-3">
+                <button type="button" onclick="answerFlashcard('false')"
+                  class="min-h-[54px] bg-[#FDEDEC] hover:bg-rose-200/80 text-[#922B21] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#C0392B] text-white flex items-center justify-center text-xs">✕</span>
+                  <span>غلطه</span>
+                </button>
+                <button type="button" onclick="answerFlashcard('idk')"
+                  class="min-h-[54px] bg-[#E0F2FE] hover:bg-sky-200/80 text-[#075985] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#0284C7] text-white flex items-center justify-center text-xs">؟</span>
+                  <span>نمی‌دونم</span>
+                </button>
+                <button type="button" onclick="answerFlashcard('true')"
+                  class="min-h-[54px] bg-[#E8F8F5] hover:bg-emerald-200/80 text-[#0E6251] rounded-2xl py-3.5 px-2 flex flex-col items-center gap-1.5 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer">
+                  <span class="w-7 h-7 rounded-full bg-[#148F77] text-white flex items-center justify-center text-xs">✓</span>
+                  <span>درسته</span>
+                </button>
+              </div>
+            ` : `
+              <button type="button" onclick="nextFlashcard()"
+                class="min-h-[52px] w-full mt-3 py-3.5 rounded-2xl bg-[#F39C12] hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-98 cursor-pointer">
+                ${fIdx < step.cards.length - 1 ? 'فهمیدم ← کارت بعدی' : 'فهمیدم ← مرور مجدد کارت‌ها'}
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function dotsSeparator() {
+      return `
+        <div class="flex items-center justify-center gap-1.5 py-4" aria-hidden="true">
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+          <span class="w-1 h-1 rounded-full bg-slate-400/70"></span>
+        </div>
+      `;
+    }
+
+    // رندر فید عمودی پیش‌رونده یا نمای یکپارچه شب امتحان (همراه با ۲ جدول مقایسه جامع)
+    function renderAll(newIdx = -1) {
+      const root = document.getElementById('contentRoot');
+
+      if (state.unifiedView) {
+        const unifiedTables = `
+          <div class="helix-card p-5 mb-5 border-2 border-[#148F77]/30 space-y-5">
+            <!-- جدول ۱: مقایسه جامع نارسایی حاد کلیه (AKI) و نارسایی مزمن کلیه (CRF/CKD) -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                📊 جدول ۱: مقایسه جامع نارسایی حاد کلیه (<span class="en" dir="ltr">AKI</span>) و نارسایی مزمن کلیه (<span class="en" dir="ltr">CRF / CKD</span>)
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5">شاخص مقایسه</th>
+                      <th class="p-2.5 bg-[#C0392B]">صدمه کلیوی حاد (<span class="en" dir="ltr" style="color:#fff;background:transparent;padding:0;">AKI / ARF</span>)</th>
+                      <th class="p-2.5 bg-[#148F77]">نارسایی مزمن کلیه (<span class="en" dir="ltr" style="color:#fff;background:transparent;padding:0;">CRF / CKD</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">شروع و برگشت‌پذیری</td>
+                      <td class="p-2.5">شروع ناگهانی (چند ساعت تا چند روز)؛ <strong>معمولاً موقتی و قابل برگشت</strong></td>
+                      <td class="p-2.5">شروع آرام‌تر؛ <strong>پیشرونده و غیرقابل برگشت</strong> (مدت ≥ ۳ ماه)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">اندازه و نمای کلیه‌ها</td>
+                      <td class="p-2.5 font-bold text-rose-800">بزرگ، متورم و رنگ‌پریده (ادم پارانشیم)</td>
+                      <td class="p-2.5 font-bold text-teal-800">کوچک و چروکیده (<strong>یک‌پنجم اندازه طبیعی</strong>) + سطح ناهموار و فیبروز</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">شایع‌ترین اتیولوژی‌ها</td>
+                      <td class="p-2.5"><strong>Pre-renal: 55–60%</strong> • Intra-renal: 35–40% • Post-renal: 5%</td>
+                      <td class="p-2.5"><strong>دیابت شیرین: 44%</strong> • هیپرتانسیون: 28–29% • GN: 7% • PKD: 1.6–2%</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">مراحل سیر بالینی</td>
+                      <td class="p-2.5">۴ فاز: ۱) شروع (۱–۲ ساعت تا ۱–۲ روز)، ۲) اولیگوری (۲–۳۰ روز)، ۳) دیورز (چند هفته تا ۲ ماه)، ۴) بهبودی (۳–۱۲ ماه)</td>
+                      <td class="p-2.5">۵ مرحله GFR: ۱ (≥90)، ۲ (60–89)، ۳ (30–59)، ۴ (15–29)، ۵ (&lt;15 / ESRD)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">کست‌های ادراری شاخص</td>
+                      <td class="p-2.5"><span class="en" dir="ltr">Granular Casts</span> (قهوه‌ای گل‌آلود) و <span class="en" dir="ltr">Epithelial Cell Casts</span></td>
+                      <td class="p-2.5 font-bold text-teal-800"><span class="en" dir="ltr">Waxy Casts</span> (مومی پهن با ضریب شکست بالا، لبه‌های دندانه‌دار و انتهای شکسته)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">نیاز پروتئین روزانه</td>
+                      <td class="p-2.5">محدودیت در فاز اولیگوری؛ <strong>رژیم پرپروتئین و پرکالری در مرحله دیورز و بهبودی</strong></td>
+                      <td class="p-2.5 font-bold text-slate-900">قبل دیالیز: <strong>0.6 g/kg/d</strong> • همودیالیز: <strong>1.2 g/kg/d</strong> • صفاقی: <strong>1.3–1.5 g/kg/d</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- جدول ۲: راهنمای سریع داروهای پرکاربرد و محدودیت‌های تغذیه‌ای در نارسایی کلیه -->
+            <div>
+              <h2 class="text-base font-extrabold text-[#148F77] mb-3">
+                💊 جدول ۲: راهنمای سریع داروها و اعداد کلیدی تغذیه و الکترولیت در <span class="en" dir="ltr">AKI &amp; CKD</span>
+              </h2>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs border-collapse">
+                  <thead>
+                    <tr class="bg-[#183B37] text-white">
+                      <th class="p-2.5 bg-[#148F77]">حوزه درمانی / دارویی</th>
+                      <th class="p-2.5 bg-slate-800">دارو / فرمول دقیق و مکانیسم عمل</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">محاسبه مایعات شبانه‌روز</td>
+                      <td class="p-2.5 font-bold text-teal-800"><span class="en" dir="ltr">Input = Output + 500 mL (500 cc)</span> (محدودیت مایعات در صورت ادم)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">مدیریت اورژانسی هیپرکالمی</td>
+                      <td class="p-2.5"><strong>گلوکونات کلسیم</strong> (تثبیت میوکارد) + <strong>دکستروز ۵۰٪ و انسولین</strong> (شیفت پتاسیم به داخل سلول) + <strong>کی‌اگزالات (<span class="en" dir="ltr">Kayexalate</span>)</strong> و محدودیت پتاسیم (&lt; 60 mEq/day) + دیالیز اورژانسی</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">درمان آنمی در CRF</td>
+                      <td class="p-2.5">تزریق اریتروپوئتین (<span class="en" dir="ltr">CinnaPoietin / Eprex</span> — هموگلوبین &lt; 12) + آهن تزریقی (<span class="en" dir="ltr">Venofer</span>) یا خوراکی + <strong>اسید فولیک (۱ میلی‌گرم در روز)</strong> + ترانسفوزیون خون</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">مدیریت استخوان، فسفر و آرتریت</td>
+                      <td class="p-2.5">کلسیتریول (<span class="en" dir="ltr">Calcitriol</span>) + کلسیم کربنات (وسط غذا برای باند فسفر) + محدودیت فسفر + پاراتیروئیدکتومی؛ در آرتریت: محدودیت فسفر و پروتئین، مسکن و <strong>آلوپورینول</strong></td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-extrabold bg-slate-50">سایر علامت‌درمانی‌ها و رژیم CRF</td>
+                      <td class="p-2.5">خارش: محدودیت فسفر + آنتی‌هیستامین • تهوع: آنتی‌اسید، <strong>پلازیل</strong>، <strong>دمیترون</strong> • تشنج: <strong>دیازپام یا فنی‌توئین</strong> • کالری: <strong>35–40 kcal/kg/day</strong> • سدیم: <strong>&lt; 2–3 g/day</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const allStepsMarkup = STEPS.map((s, idx) => buildCardHtml(s, idx, false, true))
+          .join(dotsSeparator());
+        root.innerHTML = unifiedTables + allStepsMarkup;
+        updateTopAndBottom();
+        return;
+      }
+
+      const visibleSteps = STEPS.slice(0, state.unlocked);
+      root.innerHTML = visibleSteps
+        .map((s, idx) => buildCardHtml(s, idx, idx === newIdx, false))
+        .join(dotsSeparator());
+
+      updateTopAndBottom();
+    }
+
+    // هندلرهای تعاملی
+    function pickQuizOpt(optId) {
+      state.quiz3.picked = optId;
+      renderAll();
+    }
+
+    function pickQuizConf(conf) {
+      state.quiz3.conf = conf;
+      renderAll();
+    }
+
+    function pickTwoCase(cId) {
+      state.twoCases5.picked = cId;
+      renderAll();
+    }
+
+    function pickSpotErr(segId) {
+      state.spotError7.picked = segId;
+      renderAll();
+    }
+
+    function pickClassify(itemId, cat) {
+      state.classify9.picks[itemId] = cat;
+      state.classify9.checked = false;
+      renderAll();
+    }
+
+    function checkClassify() {
+      const step = STEPS[8];
+      if (Object.keys(state.classify9.picks).length < step.items.length) {
+        showToast('لطفاً دسته مناسب هر ۴ سناریو را انتخاب کنید.');
+        return;
+      }
+      state.classify9.checked = true;
+      renderAll();
+    }
+
+    function pickBlank(blankId, val) {
+      state.blanks10[blankId] = val;
+      renderAll();
+    }
+
+    function answerFlashcard(choice) {
+      state.flashcard11.answers[state.flashcard11.idx] = choice;
+      renderAll();
+    }
+
+    function nextFlashcard() {
+      const total = STEPS[10].cards.length;
+      if (state.flashcard11.idx < total - 1) {
+        state.flashcard11.idx += 1;
+      } else {
+        state.flashcard11.idx = 0;
+        state.flashcard11.answers = {};
+        showToast('دور مرور فلش‌کارت‌ها از ابتدا شروع شد!');
+      }
+      renderAll();
+    }
+
+    function toggleStudyMode(forceVal) {
+      state.unifiedView = typeof forceVal === 'boolean' ? forceVal : !state.unifiedView;
+      const toolbar = document.getElementById('unifiedToolbar');
+      const headerBox = document.getElementById('headerBox');
+      const mainBox = document.getElementById('mainBox');
+      const modeBtn = document.getElementById('btnToggleMode');
+      const switchLabel = document.getElementById('modeSwitchLabel');
+
+      if (state.unifiedView) {
+        toolbar.classList.remove('hidden');
+        headerBox.classList.remove('max-w-[700px]');
+        headerBox.classList.add('max-w-[820px]');
+        mainBox.classList.remove('max-w-[700px]');
+        mainBox.classList.add('max-w-[820px]');
+        modeBtn.classList.add('bg-[#148F77]', 'text-white');
+        modeBtn.classList.remove('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'آموزش تعاملی';
+      } else {
+        toolbar.classList.add('hidden');
+        headerBox.classList.remove('max-w-[820px]');
+        headerBox.classList.add('max-w-[700px]');
+        mainBox.classList.remove('max-w-[820px]');
+        mainBox.classList.add('max-w-[700px]');
+        modeBtn.classList.remove('bg-[#148F77]', 'text-white');
+        modeBtn.classList.add('bg-[#F1F5F9]', 'text-slate-700');
+        if (switchLabel) switchLabel.textContent = 'نمای یکپارچه جزوه';
+      }
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const m = document.getElementById('caseModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function downloadHtmlFile() {
+      try {
+        const htmlStr = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AKI-and-CKD-Complete-Handout-Harrison2025-Cecil2022.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('فایل جزوه با موفقیت آماده دانلود شد!');
+      } catch (err) {
+        showToast('خطا در ذخیره‌سازی فایل.');
+      }
+    }
+
+    document.getElementById('btnContinue').addEventListener('click', handleContinue);
+    document.getElementById('btnOpenCaseModal').addEventListener('click', openCaseModal);
+    document.getElementById('btnToggleMode').addEventListener('click', () => toggleStudyMode());
+    document.getElementById('btnReturnInteractive').addEventListener('click', () => toggleStudyMode(false));
+    document.getElementById('btnUnifiedDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('btnHeaderDownload').addEventListener('click', downloadHtmlFile);
+    document.getElementById('caseModal').addEventListener('click', (e) => {
+      if (e.target.id === 'caseModal') closeCaseModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll(0);
+    });
+  </script>
+</body>
+</html>

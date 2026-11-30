@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>جزوه تعاملی بیماری‌های گلومرولی | سندرم نفروتیک، نفریتیک و گلومرولونفریت‌ها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b6470;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Tinted soft containers for status chips & boxes */
+      --ok-container: #e6f4ec;
+      --warning-container: #fdf3e1;
+      --error-container: #fceceb;
+      --warning-text: #7a4900;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Adapted for Persian RTL + English LTR spans) */
+      --font-headline: 'Vazirmatn', 'Inter', sans-serif;
+      --font-body: 'Vazirmatn', 'Inter', sans-serif;
+      --font-label: 'Vazirmatn', 'Inter', sans-serif;
+      --font-ltr: 'Inter', 'Vazirmatn', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* LTR clinical terms & inequalities inside RTL text */
+    bdi, .en {
+      font-family: var(--font-ltr);
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+    .en-badge {
+      display: inline-block;
+      font-family: var(--font-ltr);
+      font-size: 0.88em;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: 0.06rem 0.42rem;
+      border-radius: var(--rounded);
+      vertical-align: baseline;
+    }
+
+    /* Page container with Vitals 6px top bar */
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Hero Header */
+    .hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--ok-container);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background-color: var(--warning-container);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background-color: var(--error-container);
+      color: var(--error);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Key figures row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] {
+      border-inline-start-color: var(--tertiary);
+    }
+    .status-card[data-status="warn"] {
+      border-inline-start-color: var(--warning);
+    }
+    .status-card[data-status="alert"] {
+      border-inline-start-color: var(--error);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+    .kpi-caption.is-ok { color: var(--secondary); }
+    .kpi-caption.is-alert { color: var(--error); }
+
+    /* Table of contents & utility toolbar */
+    .toc-bar {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-outline {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-pill {
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-pill[aria-pressed="true"],
+    .btn-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Sections */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+    .section-block:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Slide-based core content cards */
+    .slide-panel {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slide-panel[data-status="ok"] {
+      border-inline-start-color: var(--tertiary);
+    }
+    .slide-panel[data-status="warn"] {
+      border-inline-start-color: var(--warning);
+    }
+    .slide-panel[data-status="alert"] {
+      border-inline-start-color: var(--error);
+    }
+    .slide-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .slide-panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .clean-list {
+      margin: 0;
+      padding-inline-start: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      line-height: 1.7;
+    }
+
+    /* 2-column & adaptive card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Dedicated "توضیحات بیشتر" Box (Reference Expansion) */
+    details.deep-dive {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.deep-dive > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      min-height: 48px;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.deep-dive > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.deep-dive > summary:hover {
+      background-color: var(--surface-container);
+    }
+    .deep-dive-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-primary-container);
+    }
+    .deep-dive-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .chevron-icon {
+      width: 18px;
+      height: 18px;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      flex-shrink: 0;
+    }
+    details.deep-dive[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .deep-dive-body {
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ref-citation {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Glomerular Schematic */
+    .interactive-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .svg-stage {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .pathology-detail-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .microscopy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .micro-item {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+    }
+    .micro-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-bottom: 2px;
+    }
+    .micro-text {
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Clinical Workbench / Syndrome Comparator */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+    }
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+    .metric-name {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+    }
+    .metric-val {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: end;
+      font-size: 0.95rem;
+    }
+
+    /* Range meter bar (Vitals treatment 5) */
+    .range-meter-wrap {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .range-track {
+      position: relative;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      overflow: hidden;
+      border: var(--card-border);
+    }
+    .range-normal-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14%;
+      background-color: var(--ok-container);
+      border-inline-end: 2px dashed var(--tertiary);
+    }
+    .range-nephritic-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 14%;
+      width: 32%;
+      background-color: var(--warning-container);
+    }
+    .range-nephrotic-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 46%;
+      width: 54%;
+      background-color: var(--error-container);
+    }
+    .range-marker {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 6px;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: left var(--dur-short) var(--ease-out);
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-ltr);
+      direction: ltr;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.92rem;
+    }
+    .clinical-table thead th {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: start;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .clinical-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .clinical-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .clinical-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Clinical Quiz */
+    .quiz-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--ok-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-ok {
+      background-color: var(--ok-container);
+      color: var(--secondary);
+      border-inline-start: 4px solid var(--tertiary);
+    }
+    .quiz-feedback.is-err {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-inline-start: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .sources-footer {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sources-footer h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .sources-footer p, .sources-footer li {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .split-grid,
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .slide-panel,
+      .interactive-box,
+      .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HEADER & ORIENTATION -->
+      <header class="hero">
+        <div class="hero-meta-row">
+          <span class="chip" data-status="info">جزوه آموزشی نفرولوژی بالینی • منطبق بر فایل ۴ - بیماری‌های گلومرولی</span>
+          <span class="chip">مستند به <bdi dir="ltr">Harrison Renal 2025</bdi> و <bdi dir="ltr">Cecil Renal 2022 (Ch. 26)</bdi></span>
+        </div>
+
+        <h1 class="title">بیماری‌های گلومرولی (<bdi dir="ltr">Glomerular Diseases</bdi>)</h1>
+        <p class="lede">
+          مرور جامع، ساختاریافته و بالینی بیماری‌های گلومرولی از تعاریف پایه و افتراق سندرم نفروتیک از نفریتیک تا پاتوفیزیولوژی، یافته‌های میکروسکوپی، بیماری‌های اختصاصی (<bdi dir="ltr">MCD</bdi>، <bdi dir="ltr">FSGS</bdi>، نفروپاتی <bdi dir="ltr">IgA</bdi>، گلومرولونفریت‌های حاد و مزمن) و اصول درمان و مراقبت پرستاری و پزشکی.
+        </p>
+
+        <!-- Key Thresholds from Slides & Texts -->
+        <div class="kpi-grid" aria-label="شاخص‌های کلیدی تشخیصی و درمانی">
+          <div class="status-card" data-status="alert">
+            <div class="kpi-label">معیار پروتئینوری نفروتیک</div>
+            <div class="kpi-value"><bdi dir="ltr">&gt; 3.5 g / 24 h</bdi></div>
+            <div class="kpi-caption is-alert">همراه با آلبومین سرم <bdi dir="ltr">&lt; 3.5 g/dL</bdi> (در هریسون <bdi dir="ltr">&gt; 3.0 g/24 h</bdi>)</div>
+          </div>
+
+          <div class="status-card" data-status="warn">
+            <div class="kpi-label">آستانه پرخطر ترومبوز</div>
+            <div class="kpi-value"><bdi dir="ltr">&gt; 10 g / 24 h</bdi></div>
+            <div class="kpi-caption">همراه با آلبومین <bdi dir="ltr">&lt; 2 g/dL</bdi> (دفع آنتی‌ترومبین <bdi dir="ltr">III</bdi>)</div>
+          </div>
+
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">پروتئینوری سندرم نفریتیک</div>
+            <div class="kpi-value"><bdi dir="ltr">&lt; 3.5 g / 24 h</bdi></div>
+            <div class="kpi-caption">همراه با <bdi dir="ltr">RBC</bdi> دیسمورفیک، کاست <bdi dir="ltr">RBC</bdi> و الیگوری</div>
+          </div>
+
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">هدف فشار خون در پروتئینوری</div>
+            <div class="kpi-value"><bdi dir="ltr">&lt; 130 / 80 mmHg</bdi></div>
+            <div class="kpi-caption is-ok">در <bdi dir="ltr">CKD</bdi> با دیابت یا پروتئینوری <bdi dir="ltr">&gt; 1 g/24 h</bdi></div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation & Deep-dive Toggle -->
+        <nav class="toc-bar" aria-label="فهرست سرفصل‌های جزوه">
+          <div class="toc-links">
+            <a class="toc-link" href="#sec-overview">۱. طبقه‌بندی و آناتومی</a>
+            <a class="toc-link" href="#sec-nephrotic">۲. سندرم نفروتیک</a>
+            <a class="toc-link" href="#sec-podocytopathies">۳. <bdi dir="ltr">MCD</bdi> و <bdi dir="ltr">FSGS</bdi></a>
+            <a class="toc-link" href="#sec-nephritic">۴. سندرم نفریتیک و <bdi dir="ltr">GN</bdi></a>
+            <a class="toc-link" href="#sec-iga">۵. نفروپاتی <bdi dir="ltr">IgA</bdi></a>
+            <a class="toc-link" href="#sec-care">۶. مقایسه، مراقبت و خودآزمایی</a>
+          </div>
+          <button type="button" class="btn btn-outline" id="toggle-all-deep-btn" onclick="toggleAllDeepDives()">
+            بستن همه باکس‌های توضیحات بیشتر
+          </button>
+        </nav>
+      </header>
+
+      <!-- SECTION 1: OVERVIEW & INTERACTIVE GLOMERULAR SCHEMATIC -->
+      <section class="section-block" id="sec-overview">
+        <div class="section-header">
+          <span class="section-kicker">بخش نخست • چارچوب مفهومی و ریخت‌شناسی</span>
+          <h2 class="section-title">چشم‌انداز طبقه‌بندی بیماری‌های گلومرولی و سد فیلتراسیون</h2>
+          <p class="section-subtitle">
+            آسیب گلومرولی با ترکیبی از پنج نشانه اصلی تظاهر می‌یابد: هماتوری، پروتئینوری، افزایش فشار خون، احتباس مایعات و کاهش نرخ فیلتراسیون گلومرولی (<bdi dir="ltr">GFR</bdi>).
+          </p>
+        </div>
+
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">سه محور طبقه‌بندی بیماری‌های گلومرولی</h3>
+            <span class="chip" data-status="info">مبنای فصل ۲۶ سیسیل و هریسون</span>
+          </div>
+          <div class="card-grid">
+            <div class="status-card">
+              <div class="kpi-label">۱. طبقه‌بندی بر اساس تظاهر بالینی</div>
+              <p class="prose">
+                هماتوری میکروسکوپی بدون علامت، <strong>سندرم نفریتیک</strong>، <strong>سندرم نفروتیک</strong>، گلومرولونفریت پیشرونده سریع (<bdi dir="ltr">RPGN</bdi>) و گلومرولونفریت مزمن.
+              </p>
+            </div>
+            <div class="status-card">
+              <div class="kpi-label">۲. طبقه‌بندی بافت‌شناسی (بیوپسی کلیه)</div>
+              <p class="prose">
+                بر پایه الگوی میکروسکوپی: بیماری حداقل تغییر (<bdi dir="ltr">MCD</bdi>)، گلومرولواسکلروز فوکال و سگمنتال (<bdi dir="ltr">FSGS</bdi>)، نفروپاتی غشایی (<bdi dir="ltr">MN</bdi>) و گلومرولونفریت مامبرانوپرولیفراتیو (<bdi dir="ltr">MPGN</bdi>).
+              </p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">۳. رویکرد ترکیبی و اتیولوژیک نوین</div>
+              <p class="prose">
+                ترکیب علت مولکولی و تظاهر بالینی؛ مثلاً «نفروپاتی غشایی مرتبط با اتوآنتی‌بادی ضد گیرنده فسفولیپاز <bdi dir="ltr">A2</bdi> (<bdi dir="ltr">PLA2R</bdi>) همراه با سندرم نفروتیک».
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Glomerular Barrier Diagram -->
+        <div class="interactive-box" id="glomerulus-explorer">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">نمای تعاملی سد فیلتراسیون گلومرولی و جایگاه آسیب در بیماری‌ها</h3>
+            <span class="chip" data-status="info">روی هر بیماری کلیک کنید</span>
+          </div>
+
+          <div class="pill-row" role="group" aria-label="انتخاب الگوی آسیب گلومرولی">
+            <button type="button" class="btn-pill is-active" id="glom-btn-normal" onclick="selectGlomState('normal')">ساختار طبیعی</button>
+            <button type="button" class="btn-pill" id="glom-btn-mcd" onclick="selectGlomState('mcd')">بیماری حداقل تغییر (<bdi dir="ltr">MCD</bdi>)</button>
+            <button type="button" class="btn-pill" id="glom-btn-iga" onclick="selectGlomState('iga')">نفروپاتی <bdi dir="ltr">IgA</bdi></button>
+            <button type="button" class="btn-pill" id="glom-btn-rpgn" onclick="selectGlomState('rpgn')">هلال سلولی (<bdi dir="ltr">RPGN</bdi>)</button>
+            <button type="button" class="btn-pill" id="glom-btn-dm" onclick="selectGlomState('dm')">نفروپاتی دیابتی</button>
+          </div>
+
+          <div class="split-grid">
+            <div class="svg-stage">
+              <svg id="glom-svg" viewBox="0 0 500 330" role="img" aria-label="شماتیک ساختار مویرگ گلومرولی، پودوسیت‌ها، غشای پایه، مزانژیوم و فضای بومن">
+                <!-- Bowman's capsule & urinary space -->
+                <rect x="14" y="14" width="472" height="302" rx="22" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"></rect>
+                <text x="468" y="38" text-anchor="end" fill="var(--on-surface-variant)" font-size="13" font-weight="700" font-family="Vazirmatn, sans-serif">فضای ادراری کپسول بومن</text>
+
+                <!-- RPGN Crescent Layer (hidden by default) -->
+                <path id="svg-crescent" d="M 35 72 Q 125 22 285 42 Q 165 92 75 180 Q 32 130 35 72 Z" fill="var(--error-container)" stroke="var(--error)" stroke-width="2" opacity="0"></path>
+                <text id="svg-crescent-label" x="120" y="75" fill="var(--error)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif" opacity="0">تکثیر هلال سلولی (فشار بر مویرگ)</text>
+
+                <!-- Mesangial Matrix & Cells -->
+                <path id="svg-mesangium" d="M 210 170 Q 250 135 290 170 Q 268 235 250 250 Q 232 235 210 170 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"></path>
+                <circle id="svg-mesangial-cell-1" cx="248" cy="180" r="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <circle id="svg-mesangial-cell-2" cx="262" cy="202" r="9" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+                <text x="250" y="272" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600" font-family="Vazirmatn, sans-serif">ماتریکس و سلول‌های مزانژیال</text>
+
+                <!-- IgA Mesangial Deposits (hidden by default) -->
+                <g id="svg-iga-deposits" opacity="0">
+                  <circle cx="235" cy="172" r="6" fill="var(--error)"></circle>
+                  <circle cx="266" cy="176" r="6" fill="var(--error)"></circle>
+                  <circle cx="244" cy="204" r="6" fill="var(--error)"></circle>
+                  <circle cx="258" cy="222" r="5" fill="var(--error)"></circle>
+                  <text x="250" y="290" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">رسوب برجسته IgA و تکثیر مزانژیال</text>
+                </g>
+
+                <!-- Diabetic Kimmelstiel-Wilson Nodule (hidden by default) -->
+                <g id="svg-dm-nodule" opacity="0">
+                  <circle cx="250" cy="192" r="24" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2.5"></circle>
+                  <text x="250" y="196" text-anchor="middle" fill="var(--warning-text)" font-size="11" font-weight="700" font-family="Vazirmatn, sans-serif">ندول KW</text>
+                </g>
+
+                <!-- Left & Right Capillary Loops -->
+                <!-- Capillary Lumen -->
+                <ellipse cx="148" cy="165" rx="74" ry="52" fill="var(--error-container)" stroke="var(--outline-variant)" stroke-width="1"></ellipse>
+                <ellipse cx="352" cy="165" rx="74" ry="52" fill="var(--error-container)" stroke="var(--outline-variant)" stroke-width="1"></ellipse>
+                <text x="148" y="168" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">مجرای مویرگ گلومرول</text>
+                <text x="352" y="168" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">مجرای مویرگ گلومرول</text>
+
+                <!-- Fenestrated Endothelium -->
+                <ellipse cx="148" cy="165" rx="80" ry="58" fill="none" stroke="var(--data-4)" stroke-width="4" stroke-dasharray="9 4"></ellipse>
+                <ellipse cx="352" cy="165" rx="80" ry="58" fill="none" stroke="var(--data-4)" stroke-width="4" stroke-dasharray="9 4"></ellipse>
+
+                <!-- Glomerular Basement Membrane (GBM) -->
+                <ellipse id="svg-gbm-left" cx="148" cy="165" rx="87" ry="65" fill="none" stroke="var(--primary)" stroke-width="4.5"></ellipse>
+                <ellipse id="svg-gbm-right" cx="352" cy="165" rx="87" ry="65" fill="none" stroke="var(--primary)" stroke-width="4.5"></ellipse>
+
+                <!-- Podocyte Body & Foot Processes (Normal vs Effaced) -->
+                <g id="svg-podocyte-normal">
+                  <ellipse cx="148" cy="84" rx="34" ry="12" fill="var(--tertiary)"></ellipse>
+                  <ellipse cx="352" cy="84" rx="34" ry="12" fill="var(--tertiary)"></ellipse>
+                  <!-- Foot processes -->
+                  <line x1="120" y1="92" x2="120" y2="103" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="134" y1="92" x2="134" y2="101" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="148" y1="92" x2="148" y2="100" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="162" y1="92" x2="162" y2="101" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="176" y1="92" x2="176" y2="103" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+
+                  <line x1="324" y1="92" x2="324" y2="103" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="338" y1="92" x2="338" y2="101" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="352" y1="92" x2="352" y2="100" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="366" y1="92" x2="366" y2="101" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                  <line x1="380" y1="92" x2="380" y2="103" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"></line>
+                </g>
+
+                <!-- Effaced Podocytes for MCD (hidden by default) -->
+                <g id="svg-podocyte-effaced" opacity="0">
+                  <path d="M 96 104 Q 148 84 200 104" fill="none" stroke="var(--warning)" stroke-width="11" stroke-linecap="round"></path>
+                  <path d="M 300 104 Q 352 84 404 104" fill="none" stroke="var(--warning)" stroke-width="11" stroke-linecap="round"></path>
+                  <text x="148" y="76" text-anchor="middle" fill="var(--warning-text)" font-size="11.5" font-weight="700" font-family="Vazirmatn, sans-serif">محو شدن منتشر زوائد پایی</text>
+                  <text x="352" y="76" text-anchor="middle" fill="var(--warning-text)" font-size="11.5" font-weight="700" font-family="Vazirmatn, sans-serif">تخریب غشای شکاف‌دار</text>
+                </g>
+
+                <!-- Legend annotations -->
+                <text x="148" y="64" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif" id="svg-podo-label">پودوسیت و زوائد پایی</text>
+                <text x="352" y="250" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700" font-family="Vazirmatn, sans-serif">غشای پایه گلومرولی (GBM)</text>
+              </svg>
+            </div>
+
+            <div class="pathology-detail-card" id="glom-detail-card">
+              <div class="slide-panel-header">
+                <h4 class="slide-panel-title" id="glom-detail-title">سد فیلتراسیون طبیعی گلومرولی</h4>
+                <span class="chip" id="glom-detail-chip">فیزیولوژی پایه</span>
+              </div>
+              <p class="prose" id="glom-detail-desc">
+                فیلتر مویرگی گلومرول از سه لایه اصلی تشکیل شده است: اندوتلیوم منفذدار (تحت هدایت <bdi dir="ltr">VEGF-A</bdi>)، غشای پایه گلومرولی (<bdi dir="ltr">GBM</bdi>) و سلول‌های اپی‌تلیال پودوسیت که با زوائد پایی و غشای شکاف‌دار (<bdi dir="ltr">slit-pore membrane</bdi>) از نشت پروتئین جلوگیری می‌کنند.
+              </p>
+              <div class="microscopy-grid">
+                <div class="micro-item">
+                  <div class="micro-label">میکروسکوپ نوری (<bdi dir="ltr">LM</bdi>)</div>
+                  <div class="micro-text" id="glom-lm">کلافه‌های مویرگی باز، غشای پایه نازک و ماتریکس مزانژیال طبیعی</div>
+                </div>
+                <div class="micro-item">
+                  <div class="micro-label">ایمونوفلورسانس (<bdi dir="ltr">IF</bdi>)</div>
+                  <div class="micro-text" id="glom-if">فاقد رسوب ایمونوگلوبولین یا اجزای کمپلمان</div>
+                </div>
+                <div class="micro-item">
+                  <div class="micro-label">میکروسکوپ الکترونی (<bdi dir="ltr">EM</bdi>)</div>
+                  <div class="micro-text" id="glom-em">زوائد پایی منظم پودوسیت و غشای شکاف‌دار دست‌نخورده</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: زیست‌شناسی مولکولی پودوسیت و سد فیلتراسیون</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi> &amp; <bdi dir="ltr">Cecil 2022</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <p class="prose">
+              بر اساس <strong><bdi dir="ltr">Harrison Renal 2025</bdi></strong>، گلومرول‌ها به عنوان فیلترهای مویرگی پیچیده با اندوتلیوم منفذدار تحت هدایت <bdi dir="ltr">VEGF-A</bdi> و آنژیوپویتین-۱ ترشح‌شده از پودوسیت‌های مجاور تکامل می‌یابند. پودوسیت‌ها از طریق زوائد پایی اختصاصی به غشای پایه متصل شده و با همسایه خود «غشای شکاف‌دار» (<bdi dir="ltr">slit-pore membrane</bdi>) را می‌سازند. این غشا با برهم‌کنش پروتئین‌هایی نظیر <strong>نفرین (<bdi dir="ltr">nephrin</bdi>)، پودوسین (<bdi dir="ltr">podocin</bdi>)، <bdi dir="ltr">CD2AP</bdi>، <bdi dir="ltr">ZO-1</bdi>، <bdi dir="ltr">P-cadherin</bdi>، <bdi dir="ltr">TRPC6</bdi>، <bdi dir="ltr">PLCE1</bdi> و <bdi dir="ltr">Neph 1-3</bdi></strong> سد انتخابی آب و املاح پلاسما را شکل می‌دهد.
+            </p>
+            <p class="prose">
+              پودوسیت‌ها به طور دوره‌ای دچار ریزش می‌شوند و توسط سلول‌های اپی‌تلیال جداری مهاجر از کپسول بومن جایگزین می‌گردند؛ اختلال در این بازسازی یا جهش در پروتئین‌های شکاف فیلتراسیون به <strong>پروتئینوری شدید</strong> می‌انجامد. همچنین سلول‌های مزانژیال دارای رشته‌های انقباضی اکتین-میوزین هستند که با قوس‌های مویرگی در تماس‌اند و ساختار کلافه گلومرولی را تثبیت می‌کنند.
+            </p>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Harrison's Principles of Internal Medicine (Renal 2025)</bdi>؛ فصل ۲۶ <bdi dir="ltr">Cecil Renal 2022</bdi></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 2: NEPHROTIC SYNDROME -->
+      <section class="section-block" id="sec-nephrotic">
+        <div class="section-header">
+          <span class="section-kicker">بخش دوم • سرفصل اسلایدها</span>
+          <h2 class="section-title">سندرم نفروتیک (<bdi dir="ltr">Nephrotic Syndrome</bdi>)</h2>
+          <p class="section-subtitle">
+            تعریف تشخیصی، عوارض سیستمیک ناشی از دفع پروتئین‌های سرمی، اتیولوژی‌های شایع و ارکان مدیریت درمانی.
+          </p>
+        </div>
+
+        <!-- Definition Card -->
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">تعریف سندرم نفروتیک (مبنای اسلایدها و سیسیل فصل ۲۶)</h3>
+            <span class="chip" data-status="alert">معیارهای الزامی تشخیص</span>
+          </div>
+          <p class="prose">
+            سندرم نفروتیک به صورت <strong>دفع ادراری مداوم پروتئین کل بیش از <bdi dir="ltr">&gt; 3.5 g / 24 h</bdi></strong> همراه با <strong>غلظت آلبومین سرم کمتر از <bdi dir="ltr">&lt; 3.5 g/dL</bdi></strong> تعریف می‌شود.
+          </p>
+          <p class="prose">
+            <strong>ادم (<bdi dir="ltr">Edema</bdi>)، هیپرلیپیدمی (<bdi dir="ltr">Hyperlipidemia</bdi>) و لیپیدوری (<bdi dir="ltr">Lipiduria</bdi>؛ یعنی وجود اجسام چربی دوشکستی / <bdi dir="ltr">doubly refractile fat bodies</bdi>)</strong> بسیار شایع‌اند، اما وجود آن‌ها برای برقراری تشخیص الزامی نیست.
+          </p>
+        </div>
+
+        <!-- Complications Grid -->
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">عوارض سندرم نفروتیک (<bdi dir="ltr">Complications</bdi>)</h3>
+            <span class="chip" data-status="warn">مرتبط با دفع پروتئین‌های پلاسما</span>
+          </div>
+          <div class="card-grid">
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">۱. ایمنی</div>
+              <div class="kpi-value">هیپوگاماگلوبولینمی</div>
+              <div class="kpi-caption">کاهش ایمونوگلوبولین‌های سرم و افزایش استعداد ابتلا به عفونت‌ها</div>
+            </div>
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">۲. استخوان و متابولیسم</div>
+              <div class="kpi-value">کمبود ویتامین <bdi dir="ltr">D</bdi></div>
+              <div class="kpi-caption">ناشی از دفع ادراری پروتئین متصل‌شونده به ویتامین <bdi dir="ltr">D</bdi></div>
+            </div>
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">۳. هماتولوژی</div>
+              <div class="kpi-value">کم‌خونی فقر آهن</div>
+              <div class="kpi-caption">ناشی از هیپوترانسفرینمی (دفع ادراری ترانسفرین)</div>
+            </div>
+            <div class="status-card" data-status="alert">
+              <div class="kpi-label">۴. انعقاد (اورژانس بالقوه)</div>
+              <div class="kpi-value">ترومبوز ورید کلیوی</div>
+              <div class="kpi-caption is-alert">ناشی از دفع آنتی‌ترومبین <bdi dir="ltr">III</bdi>؛ خطر ویژه در دفع <bdi dir="ltr">&gt; 10 g/24 h</bdi> و آلبومین <bdi dir="ltr">&lt; 2 g/dL</bdi></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: ظرافت‌های تعریفی، آسیب حاد کلیه و اختلالات هورمونی-توبولی در نفروتیک</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi> &amp; <bdi dir="ltr">Cecil Ch. 26</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <ul class="clean-list">
+              <li><strong>تفاوت آستانه عددی و پروتئینوری در محدوده نفروتیک:</strong> در هریسون ۲۰۲۵، سندرم نفروتیک با پروتئینوری سنگین (<bdi dir="ltr">&gt; 3.0 g/24 h</bdi>)، هیپرتانسیون، هیپرکلسترولمی، هیپوآلبومینمی، ادم/آناسارکا و هماتوری میکروسکوپی تعریف می‌شود. اگر تنها دفع زیاد پروتئین بدون تظاهرات بالینی وجود داشته باشد، اصطلاح <em>«پروتئینوری در محدوده نفروتیک» (<bdi dir="ltr">nephrotic-range proteinuria</bdi>)</em> به کار می‌رود.</li>
+              <li><strong>آسیب حاد کلیه (<bdi dir="ltr">AKI</bdi>):</strong> بر اساس سیسیل ۲۰۲۲، بیماران مبتلا به سندرم نفروتیک شدید در صورت کاهش حجم داخل عروقی، سپسیس یا مصرف داروهای نفروتوکسیک مانند <bdi dir="ltr">NSAIDs</bdi> مستعد نارسایی حاد کلیه هستند.</li>
+              <li><strong>سایر پروتئین‌های متصل‌شونده و سندرم‌های همراه:</strong> هریسون خاطرنشان می‌کند دفع پروتئین‌هایی مانند گلوبولین متصل‌شونده به تیروئید (<bdi dir="ltr">thyroid-binding globulin</bdi>) نتایج آزمایش‌های عملکرد تیروئید را دستخوش تغییر می‌کند. همچنین در آمیلوئیدوز ممکن است همزمان دیابت بی‌مزه نفروژنیک و اسیدوز توبولی کلیوی (<bdi dir="ltr">RTA</bdi>) هیپرکالمیک رخ دهد و همراهی سندرم نفروتیک با <strong>سندرم فانکونی</strong> (گلیکوزوری، فسفاتوری، یوریکوزوری و آمینواسیدوری) در بزرگسالان باید شک به <strong>مولتیپل میلوما</strong> را برانگیزد.</li>
+            </ul>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Cecil Renal 2022 (Ch. 26)</bdi> و <bdi dir="ltr">Harrison Renal 2025</bdi></span>
+            </div>
+          </div>
+        </details>
+
+        <!-- Etiologies & Management side-by-side -->
+        <div class="split-grid">
+          <div class="slide-panel">
+            <div class="slide-panel-header">
+              <h3 class="slide-panel-title">علل شایع سندرم نفروتیک (محتوای اسلاید)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>بیماری حداقل تغییر (<bdi dir="ltr">MCD</bdi>)</strong> — شایع‌ترین علت در کودکان</li>
+              <li><strong>گلومرولواسکلروز فوکال و سگمنتال (<bdi dir="ltr">FSGS</bdi>)</strong> — علت اصلی <bdi dir="ltr">ESKD</bdi> در بیماری گلومرولی اولیه</li>
+              <li><strong>نفروپاتی غشایی (<bdi dir="ltr">Membranous Nephropathy</bdi>)</strong> — خطر بالای ترومبوز</li>
+              <li><strong>نفروپاتی مرتبط با <bdi dir="ltr">HIV</bdi> (<bdi dir="ltr">HIVAN</bdi>)</strong></li>
+              <li><strong>آمیلوئیدوز (<bdi dir="ltr">Amyloidosis</bdi>)</strong> — ندول‌های گلومرولی بدون سلول</li>
+              <li><strong>نفروپاتی دیابتی (<bdi dir="ltr">Diabetic Nephropathy</bdi>)</strong> — ندول‌های کیمل‌اشتیل-ویلسون</li>
+            </ul>
+          </div>
+
+          <div class="slide-panel" data-status="ok">
+            <div class="slide-panel-header">
+              <h3 class="slide-panel-title">اصول درمان سندرم نفروتیک (اسلاید و سیسیل)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>کنترل ادم:</strong> تجویز دیورتیک‌ها (با احتیاط جهت جلوگیری از کاهش حجم داخل عروقی)</li>
+              <li><strong>تنظیم فشار خون و پروتئینوری:</strong> مهارکننده‌های <bdi dir="ltr">ACE</bdi> (<bdi dir="ltr">ACEIs</bdi>) و مسدودکننده‌های گیرنده آنژیوتانسین (<bdi dir="ltr">ARBs</bdi>) ارجح‌اند.</li>
+              <li><strong>تغذیه:</strong> محدودیت پروتئین به <bdi dir="ltr">0.8–1 g/kg/day</bdi> و سدیم به <bdi dir="ltr">&lt; 4 g/day</bdi></li>
+              <li><strong>کنترل لیپیدها:</strong> داروهای کاهنده چربی برای کاهش خطر قلبی-عروقی</li>
+              <li><strong>ضدانعقاد (<bdi dir="ltr">Anticoagulation</bdi>):</strong> در بیماران پرخطر، <strong>به‌ویژه در نفروپاتی غشایی یا آمیلوئیدوز</strong> باید مدنظر قرار گیرد.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: نفروتوکسیسیتی پروتئینوری و نقش نوین مهارکننده‌های SGLT2</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <p class="prose">
+              بر اساس <strong><bdi dir="ltr">Harrison Renal 2025</bdi></strong>، مطالعات متعدد نشان داده‌اند هرچه دفع پروتئین ۲۴ ساعته بیشتر باشد، افت <bdi dir="ltr">GFR</bdi> سریع‌تر رخ می‌دهد. خودِ پروتئینوری یک عامل <strong>نفروتوکسیک</strong> محسوب می‌شود؛ از این‌رو درمان پروتئینوری با مهارکننده‌های سیستم رنین-آنژیوتانسین (<bdi dir="ltr">ACEi/ARB</bdi>) و <strong>مهارکننده‌های هم‌انتقال‌دهنده سدیم-گلوکز ۲ (<bdi dir="ltr">SGLT2i</bdi>)</strong> می‌تواند دفع ادراری پروتئین را کاهش داده و عملکرد کلیه را در طیف وسیعی از بیماری‌های مزمن کلیه حفظ کند.
+            </p>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Harrison's Principles of Internal Medicine (Renal 2025)</bdi></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 3: SPECIFIC NEPHROTIC DISEASES (MCD & FSGS) -->
+      <section class="section-block" id="sec-podocytopathies">
+        <div class="section-header">
+          <span class="section-kicker">بخش سوم • پودوسیتوپاتی‌های اولیه</span>
+          <h2 class="section-title">بیماری حداقل تغییر (<bdi dir="ltr">MCD</bdi>) و گلومرولواسکلروز فوکال و سگمنتال (<bdi dir="ltr">FSGS</bdi>)</h2>
+          <p class="section-subtitle">
+            بررسی دقیق مکانیسم ایمنی، ویژگی‌های میکروسکوپ نوری و الکترونی، نشانگرهای زیستی و پاسخ به کورتیکواستروئید.
+          </p>
+        </div>
+
+        <!-- MCD Core -->
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">بیماری حداقل تغییر (<bdi dir="ltr">Minimal Change Disease / Lipoid Nephrosis</bdi>)</h3>
+            <span class="chip">شایع‌ترین علت در کودکان</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>اپیدمیولوژی (اسلاید):</strong> شایع‌ترین علت سندرم نفروتیک در کودکان است و تا <strong>۲۰٪ از بزرگسالان</strong> مبتلا به سندرم نفروتیک اولیه را تشکیل می‌دهد.</li>
+            <li><strong>پاتولوژی مشخصه (اسلاید):</strong> در میکروسکوپ نوری گلومرول‌ها عملاً طبیعی به نظر می‌رسند و در ایمونوفلورسانس رسوب ایمنی وجود ندارد؛ اما در میکروسکوپ الکترونی <strong>محو شدن منتشر زوائد پایی سلول‌های اپی‌تلیال (<bdi dir="ltr">diffuse effacement of foot processes</bdi>)</strong> دیده می‌شود.</li>
+            <li><strong>پاتوژنز و علل ثانویه (اسلاید):</strong> ارتباط با لنفوم هوچکین نشان می‌دهد <bdi dir="ltr">MCD</bdi> ممکن است پیامد اختلالات لنفوسیت <bdi dir="ltr">T</bdi> باشد که لنفوکین سمی برای سلول‌های اپی‌تلیال گلومرول تولید می‌کنند. بیشتر موارد ایدیوپاتیک‌اند، ولی داروها (نظیر <bdi dir="ltr">NSAIDs</bdi>)، بدخیمی‌های هماتولوژیک (عمدتاً لنفوم هوچکین) و تیموما علل شناخته‌شده ثانویه هستند.</li>
+          </ul>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: تظاهرات، ایمونوپاتوژنز، و تفاوت پروتکل درمان MCD در کودکان و بزرگسالان</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison 2025</bdi> &amp; <bdi dir="ltr">Cecil Ch. 26</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <ul class="clean-list">
+              <li><strong>یافته‌های ایمونوپاتوژنز:</strong> سیتوکین‌های مشتق از سلول <bdi dir="ltr">T</bdi> مانند <bdi dir="ltr">IL-13</bdi> و <bdi dir="ltr">IL-4</bdi> و افزایش بیان <bdi dir="ltr">CD80</bdi> روی پودوسیت‌ها مطرح‌اند؛ همچنین شناسایی آنتی‌بادی ضد نفرین و پاسخ به ریتوکسیماب (<bdi dir="ltr">anti-CD20</bdi>) نشانگر نقش همزمان لنفوسیت‌های <bdi dir="ltr">B</bdi> است.</li>
+              <li><strong>تظاهر بالینی:</strong> شروع ناگهانی ادم و پروتئینوری شدید (میانگین ۱۰ گرم در ۲۴ ساعت) همراه با رسوب ادراری بدون سلول. در کودکان پروتئینوری عمدتاً از نوع <em>انتخابی</em> (آلبومین) است و هماتوری، فشار خون بالا یا اختلال عملکرد کلیه غیرمعمول بوده و تشخیص دیگری را مطرح می‌کند. در بزرگسالان، گاه <bdi dir="ltr">AKI</bdi> ناشی از ادم بینابینی کلیه (<bdi dir="ltr">nephrosarca</bdi>) رخ می‌دهد که به دیورتیک پاسخ می‌دهد.</li>
+              <li><strong>رویکرد درمانی و بیوپسی:</strong> در کودک مبتلا به سندرم نفروتیک با آزمایش ادرار طبیعی، تشخیص <bdi dir="ltr">MCD</bdi> فرض می‌شود و درمان با کورتیکواستروئید دوز بالا اغلب <strong>بدون نیاز به بیوپسی کلیه</strong> آغاز می‌گردد؛ بیش از <strong>۹۰٪ کودکان</strong> ظرف ۴ تا ۸ هفته بهبودی کامل می‌یابند و فقط غیرپاسخ‌دهندگان بیوپسی می‌شوند. در بزرگسالان و نوجوانان نیز بیش از <strong>۸۰٪</strong> پاسخ می‌دهند اما کندتر (گاه نیازمند ۱۶ هفته درمان، و تا ۴ ماه پیش از اطلاق مقاوم به استروئید). اگر بیمار به استروئید مقاوم باشد، بیوپسی تکرارشده باید حاوی گلومرول‌های عمقی ناحیه کورتیکومدولاری باشد تا <bdi dir="ltr">FSGS</bdi> از قلم نیفتد.</li>
+            </ul>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi> و <bdi dir="ltr">Cecil Renal 2022 (Ch. 26)</bdi></span>
+            </div>
+          </div>
+        </details>
+
+        <!-- FSGS Core -->
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">گلومرولواسکلروز فوکال و سگمنتال (<bdi dir="ltr">FSGS</bdi>)</h3>
+            <span class="chip" data-status="warn">نشانگر <bdi dir="ltr">suPAR</bdi></span>
+          </div>
+          <p class="prose">
+            پاتوژنز <bdi dir="ltr">FSGS</bdi> ایدیوپاتیک یا اولیه ناشناخته است. <strong>گیرنده محلول فعال‌کننده پلاسمینوژن نوع یوروکیناز (<bdi dir="ltr">suPAR</bdi>)</strong> به عنوان یک نشانگر بالقوه شناسایی شده است؛ زیرا سطح آن در <strong>دو سوم موارد <bdi dir="ltr">FSGS</bdi> اولیه</strong> بالا می‌رود و در گیرندگان پیوند کلیه با عود <bdi dir="ltr">FSGS</bdi> مقادیر بالاتری دارد.
+          </p>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: علل ثانویه FSGS، واریانت‌های بافت‌شناسی و سایر بیماری‌های نفروتیک (MGN و دیابت)</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison 2025</bdi> &amp; <bdi dir="ltr">Cecil Ch. 26</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <ul class="clean-list">
+              <li><strong>طبقه‌بندی علل <bdi dir="ltr">FSGS</bdi> (جدول ۲۶.۱ سیسیل و هریسون):</strong> شکل اولیه (عامل نفوذپذیری در گردش خون)، و شکل‌های ثانویه شامل جهش‌های ژنتیکی پودوسیت و آلل‌های پرخطر <bdi dir="ltr">APOL1</bdi>، ویروسی (<bdi dir="ltr">HIV</bdi>، پاروویروس <bdi dir="ltr">B19</bdi>، <bdi dir="ltr">CMV</bdi>)، دارویی (هروئین، اینترفرون، پامیدرونات، سیرولیموس، <bdi dir="ltr">CNIs</bdi>) و تطابقی (کاهش توده نفرونی، آژنزی یک‌طرفه کلیه، چاقی، کم‌خونی داسی‌شکل، نفراسکلروز فشار خون بالا).</li>
+              <li><strong>واریانت‌های پاتولوژیک <bdi dir="ltr">FSGS</bdi>:</strong> ضایعات در گلومرول‌های کورتیکومدولاری برجسته‌ترند. انواع شامل <bdi dir="ltr">NOS</bdi> (کلاسیک)، <em>سلولار</em>، <em>کلاپس‌کننده (<bdi dir="ltr">collapsing</bdi>)</em> با افت سریع عملکرد کلیه، <em>پری‌هیلار</em> و <em>ضایعه نوک گلومرول (<bdi dir="ltr">tip lesion</bdi>)</em> که معمولاً به استروئید پاسخ می‌دهد و پیش‌آگهی خوبی دارد.</li>
+              <li><strong>نفروپاتی غشایی (<bdi dir="ltr">MGN</bdi>):</strong> مرتبط با آنتی‌بادی ضد <bdi dir="ltr">PLA2R</bdi> و <bdi dir="ltr">THSD7A</bdi>؛ در کودکان با عفونت هپاتیت <bdi dir="ltr">B</bdi> نیز دیده می‌شود. در موارد پروتئینوری پایدار بر اساس ریسک (پروتئینوری، <bdi dir="ltr">GFR</bdi>، آلبومین)، درمان سرکوب ایمنی با استروئید + سیکلوفسفامید، <bdi dir="ltr">CNIs</bdi> یا ریتوکسیماب به کار می‌رود.</li>
+              <li><strong>نفروپاتی دیابتی:</strong> از میکروآلبومینوری (<bdi dir="ltr">30–300 mg/24 h</bdi>) به پروتئینوری آشکار (<bdi dir="ltr">&gt; 300 mg/24 h</bdi>) پیشرفت می‌کند؛ با ندول‌های کیمل‌اشتیل-ویلسون (<bdi dir="ltr">Kimmelstiel-Wilson</bdi>)، میکروآنوریسم مویرگی و ضخیم‌شدن <bdi dir="ltr">GBM</bdi> مشخص می‌شود و جزو معدود علل <bdi dir="ltr">CKD</bdi> است که کلیه‌ها در آغاز آن بزرگ‌تر یا با اندازه طبیعی باقی می‌مانند.</li>
+            </ul>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Cecil Renal 2022 (Table 26.1 &amp; Fig. 26.19)</bdi> و <bdi dir="ltr">Harrison Renal 2025</bdi></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 4: NEPHRITIC SYNDROME & GLOMERULONEPHRITIS -->
+      <section class="section-block" id="sec-nephritic">
+        <div class="section-header">
+          <span class="section-kicker">بخش چهارم • سرفصل اسلایدها</span>
+          <h2 class="section-title">سندرم نفریتیک و گلومرولونفریت (<bdi dir="ltr">Nephritic Syndrome &amp; GN</bdi>)</h2>
+          <p class="section-subtitle">
+            التهاب حاد، تحت حاد یا مزمن گلومرول‌ها همراه با هماتوری گلومرولی، احتباس نمک و آب، و افت نرخ فیلتراسیون.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="slide-panel" data-status="alert">
+            <div class="slide-panel-header">
+              <h3 class="slide-panel-title">تعریف و علل شایع سندرم نفریتیک (اسلاید)</h3>
+            </div>
+            <p class="prose">
+              سندرم نفریتیک با پنج مشخصه تعریف می‌شود: <strong>الیگوری، ادم، فشار خون بالا، پروتئینوری (معمولاً <bdi dir="ltr">&lt; 3.5 g/24 hr</bdi>)</strong> و <strong>آزمایش ادرار غیرطبیعی همراه با <bdi dir="ltr">RBC</bdi>های دیسمورفیک یا کاست‌های <bdi dir="ltr">RBC</bdi></strong>.
+            </p>
+            <p class="prose"><strong>بیماری‌های گلومرولی شایع ارائه‌دهنده سندرم نفریتیک:</strong></p>
+            <ul class="clean-list">
+              <li>گلومرولونفریت مرتبط با عفونت (<bdi dir="ltr">Infection-related glomerulonephritis</bdi>)</li>
+              <li>نفروپاتی <bdi dir="ltr">IgA</bdi> (<bdi dir="ltr">IgA nephropathy</bdi>)</li>
+              <li>گلومرولوپاتی <bdi dir="ltr">C3</bdi> (<bdi dir="ltr">C3 glomerulopathy</bdi>)</li>
+            </ul>
+          </div>
+
+          <div class="slide-panel">
+            <div class="slide-panel-header">
+              <h3 class="slide-panel-title">تظاهرات بالینی گلومرولونفریت (اسلاید فارسی)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>خون‌ادراری (کاست‌های <bdi dir="ltr">RBC</bdi>)</strong> و تغییر شکل گلبول‌های قرمز</li>
+              <li><strong>ادم و افزایش فشار خون</strong> ناشی از احتباس نمک و آب</li>
+              <li><strong>ازوتمی (<bdi dir="ltr">Azotemia</bdi>)</strong></li>
+              <li><strong>پروتئینوری</strong> (معمولاً در محدوده غیرنفروتیک)</li>
+              <li><strong>افزایش سطح اوره و کراتینین سرم</strong></li>
+              <li><strong>کم‌خونی</strong></li>
+              <li><strong>سردرد، بی‌حالی و درد پهلو</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Syndrome Comparator & Clinical Vignette Explorer -->
+        <div class="interactive-box" id="syndrome-workbench">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">مقایسه‌گر بالینی تعاملی: افتراق سندرم‌ها و سناریوهای گلومرولی</h3>
+            <span class="chip" data-status="info">سناریوی بالینی را انتخاب کنید</span>
+          </div>
+
+          <div class="pill-row" role="group" aria-label="انتخاب پروفایل بالینی">
+            <button type="button" class="btn-pill is-active" id="syn-btn-nephrotic" onclick="selectSyndromeCase('nephrotic')">سندرم نفروتیک کلاسیک (<bdi dir="ltr">MCD</bdi>)</button>
+            <button type="button" class="btn-pill" id="syn-btn-psgn" onclick="selectSyndromeCase('psgn')">نفریتیک حاد پس از عفونت (<bdi dir="ltr">PSGN</bdi>)</button>
+            <button type="button" class="btn-pill" id="syn-btn-iga" onclick="selectSyndromeCase('iga')">هماتوری سین‌فارنژیتیک (<bdi dir="ltr">IgA</bdi>)</button>
+            <button type="button" class="btn-pill" id="syn-btn-rpgn" onclick="selectSyndromeCase('rpgn')">گلومرولونفریت پیشرونده سریع (<bdi dir="ltr">RPGN</bdi>)</button>
+            <button type="button" class="btn-pill" id="syn-btn-thrombosis" onclick="selectSyndromeCase('thrombosis')">نفروتیک شدید + درد پهلو (ترومبوز)</button>
+          </div>
+
+          <!-- Proteinuria Range Meter -->
+          <div class="range-meter-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <strong id="syn-case-title">پروفایل: سندرم نفروتیک کلاسیک (مانند <bdi dir="ltr">MCD</bdi> در کودک)</strong>
+              <span class="chip" id="syn-case-badge" data-status="warn">پروتئینوری سنگین</span>
+            </div>
+            <div class="kpi-label" style="margin-top: var(--space-xs);">جایگاه دفع پروتئین ۲۴ ساعته در طیف بالینی (نوار سبز: طبیعی، زرد: محدوده نفریتیک، قرمز: محدوده نفروتیک <bdi dir="ltr">&gt; 3.5 g/24 h</bdi>):</div>
+            <div class="range-track" aria-hidden="true">
+              <div class="range-normal-band"></div>
+              <div class="range-nephritic-band"></div>
+              <div class="range-nephrotic-band"></div>
+              <div class="range-marker" id="syn-protein-marker" style="left: 80%;"></div>
+            </div>
+            <div class="range-labels">
+              <span>0 g</span>
+              <span>0.3 g</span>
+              <span>3.5 g/24h (Nephrotic)</span>
+              <span>&gt; 10 g/24h</span>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <div class="status-card" id="syn-lab-card">
+              <div class="kpi-label">یافته‌های آزمایشگاهی کلیدی</div>
+              <div class="metric-row">
+                <span class="metric-name">پروتئینوری ۲۴ ساعته</span>
+                <span class="metric-val" id="syn-prot"><bdi dir="ltr">&gt; 3.5 g/24 h</bdi> (میانگین <bdi dir="ltr">10 g</bdi>)</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">آلبومین و لیپید سرم</span>
+                <span class="metric-val" id="syn-alb">آلبومین <bdi dir="ltr">&lt; 3.5 g/dL</bdi> + هیپرلیپیدمی</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">رسوب ادراری (<bdi dir="ltr">UA</bdi>)</span>
+                <span class="metric-val" id="syn-ua">بدون سلول؛ اجسام چربی دوشکستی</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">سطح کمپلمان سرم (<bdi dir="ltr">C3 / C4</bdi>)</span>
+                <span class="metric-val" id="syn-comp">طبیعی</span>
+              </div>
+            </div>
+
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">استنتاج بالینی و اولویت اقدام</div>
+              <p class="prose" id="syn-clinical-note">
+                شروع ناگهانی ادم و پروتئینوری انتخابی با رسوب ادراری بدون سلول در کودک، قویاً مطرح‌کننده <bdi dir="ltr">MCD</bdi> است. بدون نیاز به بیوپسی اولیه، درمان با کورتیکواستروئید دوز بالا آغاز می‌شود (>۹۰٪ پاسخ کامل در ۴ تا ۸ هفته).
+              </p>
+              <div class="kpi-caption is-ok" id="syn-key-pearl" style="margin-top: var(--space-sm); font-weight: 600;">
+                نکته کلیدی: هماتوری یا هیپرتانسیون بارز در کودک، شک به تشخیص دیگری (مانند FSGS) را برمی‌انگیزد.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: مکانیسم هماتوری گلومرولی، PSGN، گلومرولوپاتی C3، RPGN و شکل مزمن</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison 2025</bdi> &amp; <bdi dir="ltr">Cecil Ch. 26</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <ul class="clean-list">
+              <li><strong>هماتوری گلومرولی در برابر خون‌ریزی تحتانی:</strong> در هریسون ۲۰۲۵ تأکید شده است عبور گلبول‌های قرمز از سد غشای پایه گلومرول موجب تغییر شکل (دیسمورفیک شدن) آن‌ها می‌شود و هموگلوبین در ادرار اسیدی به هماتین تبدیل شده و <strong>ادرار به رنگ نوشابه کولا یا چای</strong> ایجاد می‌کند. لخته خون و دیزوری در سندرم نفریتیک غیرمعمول بوده و بیشتر نشانه مجاری تحتانی است. بررسی رسوب ادراری سانتریفیوژ شده حیاتی است و وجود لکوسیت‌ها (پیوری) نباید به اشتباه فقط به عفونت باکتریایی نسبت داده شود. در سالمندان، بی‌قراری و اضطراب یا تنگی نفس شبانه می‌تواند نشانه آغاز ادم حاد ریه باشد و در کودکان آسیت دیده شود.</li>
+              <li><strong>گلومرولونفریت پس از استرپتوکوک (<bdi dir="ltr">PSGN</bdi>) و شکل مرتبط با عفونت:</strong> شکل کلاسیک <bdi dir="ltr">۱</bdi> تا <bdi dir="ltr">۴</bdi> هفته (۱۰ روز تا ۳ هفته در هریسون) پس از فارنژیت یا عفونت پوستی (زردزخم) با سویه‌های نفریتوژن استرپتوکوک بتا-همولیتیک گروه <bdi dir="ltr">A</bdi> رخ می‌دهد؛ کشت‌ها معمولاً منفی‌اند اما تیتر <bdi dir="ltr">ASO</bdi>، <bdi dir="ltr">anti-DNAse B</bdi> و آنتی‌هیالورونیداز بالاست و فعال‌سازی مسیر آلترناتیو کمپلمان باعث <strong>کاهش <bdi dir="ltr">C3</bdi> سرم</strong> (با <bdi dir="ltr">C4</bdi> طبیعی یا کاهش خفیف) می‌شود. شکل مرتبط با عفونت فعال (به‌ویژه استافیلوکوک در سالمندان و افراد دارای نقص ایمنی) پیش‌آگهی بدتری دارد و نیازمند ریشه‌کنی عفونت است.</li>
+              <li><strong>گلومرولوپاتی <bdi dir="ltr">C3</bdi> و الگوی <bdi dir="ltr">MPGN</bdi>:</strong> گلومرولوپاتی <bdi dir="ltr">C3</bdi> شامل بیماری رسوب متراکم (<bdi dir="ltr">DDD</bdi>) و <bdi dir="ltr">C3GN</bdi> است که با تجمع غالب <bdi dir="ltr">C3</bdi> (و ایمونوگلوبولین ناچیز)، جهش‌های ژن <bdi dir="ltr">CFHR</bdi> و حضور <bdi dir="ltr">C3 nephritic factor</bdi> (در بیشتر موارد <bdi dir="ltr">DDD</bdi>) همراه است؛ سطح <bdi dir="ltr">C3</bdi> پایین و <bdi dir="ltr">C4</bdi> طبیعی است و ۵۰٪ بیماران <bdi dir="ltr">DDD</bdi> به <bdi dir="ltr">ESKD</bdi> پیشرفت می‌کنند (شواهد به نفع درمان با <strong>اکولیزوماب</strong> ضد <bdi dir="ltr">C5</bdi>). الگوی <bdi dir="ltr">MPGN</bdi> نیز با نمای دوخطی یا ریل قطار (<bdi dir="ltr">tram-tracking</bdi>) در دیواره مویرگی مشخص می‌شود.</li>
+              <li><strong>گلومرولونفریت پیشرونده سریع (<bdi dir="ltr">RPGN</bdi>) و گلومرولونفریت مزمن:</strong> در <bdi dir="ltr">RPGN</bdi> کراتینین طی روزها افزایش می‌یابد و در بیوپسی <strong>هلال‌های سلولی (<bdi dir="ltr">cellular crescents</bdi>)</strong> دیده می‌شود (اگر >۵۰٪ گلومرول‌ها درگیر باشند خطر اسکلروز جهانی و از دست رفتن برگشت‌ناپذیر کلیه بالاست؛ همراهی با خونریزی ریوی «سندرم کلیوی-ریوی» در <bdi dir="ltr">Goodpasture</bdi> یا واسکولیت <bdi dir="ltr">ANCA</bdi> نامیده می‌شود). در مقابل، <strong>گلومرولونفریت مزمن</strong> طی ماه‌ها تا سال‌ها با هماتوری مداوم، پروتئینوری زیر آستانه نفروتیک، فشار خون بالا و <strong>کلیه‌های کوچک با افزایش اکوژنیسیته</strong> در سونوگرافی تظاهر می‌یابد (شایع در نفروپاتی <bdi dir="ltr">IgA</bdi>، گلومرولوپاتی <bdi dir="ltr">C3</bdi> و سندرم آلپورت).</li>
+            </ul>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi> و <bdi dir="ltr">Cecil Renal 2022 (Ch. 26 &amp; Table 26.2)</bdi></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 5: IgA NEPHROPATHY -->
+      <section class="section-block" id="sec-iga">
+        <div class="section-header">
+          <span class="section-kicker">بخش پنجم • سرفصل اسلایدها</span>
+          <h2 class="section-title">نفروپاتی <bdi dir="ltr">IgA</bdi> (بیماری برژه / <bdi dir="ltr">Berger Disease</bdi>)</h2>
+          <p class="section-subtitle">
+            احتمالاً شایع‌ترین گلومرولونفریت در سراسر جهان با محوریت رسوب ایمونوگلوبولین <bdi dir="ltr">A</bdi> در مزانژیوم گلومرول.
+          </p>
+        </div>
+
+        <div class="slide-panel">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">ویژگی‌های اصلی نفروپاتی <bdi dir="ltr">IgA</bdi> (محتوای اسلایدها)</h3>
+            <span class="chip" data-status="info">تشخیص با ایمونوفلورسانس</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>یافته پاتولوژیک کلیدی:</strong> وجود رسوبات برجسته <bdi dir="ltr">IgA</bdi> در نواحی مزانژیال گلومرول (تشخیص با میکروسکوپ ایمونوفلورسانس) همراه با افزایش سلول‌های مزانژیال.</li>
+            <li><strong>اپیدمیولوژی و تظاهر بالینی:</strong> علت شایع هماتوری ماکروسکوپی (آشکار) یا میکروسکوپی راجعه است و احتمالاً شایع‌ترین نوع گلومرولونفریت در جهان محسوب می‌شود.</li>
+            <li><strong>پروتئینوری:</strong> معمولاً خفیف است، ولی گاهی سندرم نفروتیک نیز ممکن است رخ دهد (در کمتر از ۱۰٪ موارد؛ مطرح‌کننده همزمانی پودوسیتوپاتی اولیه نظیر <bdi dir="ltr">MCD</bdi>).</li>
+            <li><strong>علل ثانویه:</strong> نفروپاتی <bdi dir="ltr">IgA</bdi> ثانویه در بیماران مبتلا به <strong>بیماری‌های کبدی و روده‌ای</strong> رخ می‌دهد (نظیر بیماری مزمن کبد، بیماری سلیاک، کرون، درماتیت هرپتی‌فرمیس و اسپوندیلیت آنکیلوزان).</li>
+          </ul>
+        </div>
+
+        <details class="deep-dive" open>
+          <summary>
+            <span class="deep-dive-title">توضیحات بیشتر: پاتوژنز GD-IgA1، هماتوری سین‌فارنژیتیک، امتیاز آکسفورد (MEST-C) و درمان‌های نوین</span>
+            <span class="deep-dive-meta">
+              <span><bdi dir="ltr">Harrison 2025</bdi> &amp; <bdi dir="ltr">Cecil Ch. 26</bdi></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </summary>
+          <div class="deep-dive-body">
+            <ul class="clean-list">
+              <li><strong>نشانه‌ی افتراقی طلایی (سین‌فارنژیتیک):</strong> بیماران (اغلب مردان در دهه دوم و سوم زندگی، با شیوع بالاتر در آسیا) معمولاً دچار هماتوری ماکروسکوپی راجعه <strong>هم‌زمان با یا بلافاصله پس از عفونت دستگاه تنفسی فوقانی (<bdi dir="ltr">synpharyngitic</bdi>)</strong> می‌شوند — برخلاف <bdi dir="ltr">PSGN</bdi> که ۱ تا ۴ هفته تأخیر دارد. واسکولیت <bdi dir="ltr">IgA</bdi> (پورپورای هنوخ-شوئن‌لاین) شکل سیستمیک آن است که در سنین کمتر (<bdi dir="ltr">&lt; 20</bdi> سال) و با علائم پوستی-گوارشی برجسته دیده می‌شود.</li>
+              <li><strong>پاتوژنز مولکولی:</strong> تولید مولکول‌های <bdi dir="ltr">IgA1</bdi> فاقد گالاکتوز (<bdi dir="ltr">GD-IgA1</bdi>) موجب ساخت اتوآنتی‌بادی‌های <bdi dir="ltr">IgG/IgA</bdi> علیه آن و رسوب کمپلکس ایمنی در مزانژیوم می‌شود که با اتصال <bdi dir="ltr">C3</bdi> و مسیر لکتین (لکتین متصل‌شونده به مانان) و مسیر آلترناتیو کمپلمان، آسیب غشای پایه را رقم می‌زند.</li>
+              <li><strong>سیر بالینی و طبقه‌بندی آکسفورد (<bdi dir="ltr">MEST-C</bdi>):</strong> در حدود ۶۰٪ بیماران سیر خوش‌خیم (<bdi dir="ltr">&lt; 500 mg/24 h</bdi> پروتئینوری) دارد؛ اما در ۲۵ تا ۴۰٪ بیماران طی ۱۰ تا ۲۵ سال به <bdi dir="ltr">ESKD</bdi> پیشرفت می‌کند. عوامل پیش‌بینی‌کننده افت کلیه عبارت‌اند از: پروتئینوری پایدار (<bdi dir="ltr">&gt; 1 g/24 h</bdi> یا تداوم بیش از ۶ ماه)، فشار خون بالا، کاهش <bdi dir="ltr">GFR</bdi> در زمان تشخیص، نبود حملات هماتوری ماکروسکوپی، جنس مذکر، سن بالاتر و یافته‌های بیوپسی <bdi dir="ltr">MEST-C</bdi> (هیپرسلولاریته مزانژیال <bdi dir="ltr">M</bdi>، اندوکاپیلاری <bdi dir="ltr">E</bdi>، گلومرولواسکلروز سگمنتال <bdi dir="ltr">S</bdi>، فیبروز توبولی-بینابینی <bdi dir="ltr">T</bdi> و هلال‌ها <bdi dir="ltr">C</bdi>).</li>
+              <li><strong>درمان‌های کلاسیک و هدفمند جدید:</strong> تمام بیماران با پروتئینوری یا افت <bdi dir="ltr">GFR</bdi> نیازمند کنترل فشار خون و مهار سیستم رنین-آنژیوتانسین (<bdi dir="ltr">ACEi/ARB</bdi>) هستند. در پروتئینوری پایدار بیش از <bdi dir="ltr">1 g/24 h</bdi> و خطر پیشرفت سریع، کورتیکواستروئید دوز بالا (و فرمولاسیون خوراکی هدفمند <strong>بودزوناید</strong>)، <strong>داپاگلیفلوزین (<bdi dir="ltr">SGLT2i</bdi>)</strong> و آنتاگونیست دوگانه اندوتلین-۱ و آنژیوتانسین II (<strong>اسپارسنتان / تأییدشده <bdi dir="ltr">FDA</bdi></strong> برای نسبت پروتئین به کراتینین <bdi dir="ltr">&gt; 1.5 g/g</bdi>) و مهارکننده‌های کمپلمان (مانند <strong>آواکوپان</strong> مهارکننده <bdi dir="ltr">C5aR</bdi>) جایگاه یافته‌اند. در تظاهر <bdi dir="ltr">RPGN</bdi>، استروئید، داروهای سیتوتوکسیک و پلاسمافرز به کار می‌رود.</li>
+            </ul>
+            <div class="ref-citation">
+              <span class="chip" data-status="info">استناد علمی</span>
+              <span><bdi dir="ltr">Harrison Renal 2025</bdi> و <bdi dir="ltr">Cecil Renal 2022 (Ch. 26)</bdi></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 6: COMPARISON MATRIX, CARE PRINCIPLES & SELF-TEST -->
+      <section class="section-block" id="sec-care">
+        <div class="section-header">
+          <span class="section-kicker">بخش ششم • جمع‌بندی بالینی و ارزیابی</span>
+          <h2 class="section-title">جدول مقایسه‌ای بیماری‌ها، اقدامات مراقبتی و خودآزمایی بالینی</h2>
+          <p class="section-subtitle">
+            مقایسه سریع یافته‌های تشخیصی، اصول مراقبت بالینی در <bdi dir="ltr">CKD</bdi> گلومرولی و پنج سناریوی خودآزمایی.
+          </p>
+        </div>
+
+        <!-- Filterable Matrix -->
+        <div class="interactive-box">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">ماتریس مقایسه بیماری‌های گلومرولی</h3>
+            <div class="pill-row" role="group" aria-label="فیلتر جدول بیماری‌ها">
+              <button type="button" class="btn-pill is-active" id="tbl-btn-all" onclick="filterDiseaseTable('all')">همه بیماری‌ها</button>
+              <button type="button" class="btn-pill" id="tbl-btn-nephrotic" onclick="filterDiseaseTable('nephrotic')">طیف نفروتیک</button>
+              <button type="button" class="btn-pill" id="tbl-btn-nephritic" onclick="filterDiseaseTable('nephritic')">طیف نفریتیک</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>بیماری گلومرولی</th>
+                  <th>سندرم غالب</th>
+                  <th>نکته کلیدی بالینی و اپیدمیولوژی</th>
+                  <th>میکروسکوپ نوری / ایمونوفلورسانس / الکترونی</th>
+                  <th>کمپلمان سرم (<bdi dir="ltr">C3/C4</bdi>)</th>
+                  <th>محور درمان</th>
+                </tr>
+              </thead>
+              <tbody id="disease-table-body">
+                <tr data-cat="nephrotic">
+                  <td><strong>بیماری حداقل تغییر (<bdi dir="ltr">MCD</bdi>)</strong></td>
+                  <td><span class="chip" data-status="warn">نفروتیک</span></td>
+                  <td>شایع‌ترین علت در کودکان (۷۰–۹۰٪)؛ ارتباط با لنفوم هوچکین و <bdi dir="ltr">NSAIDs</bdi></td>
+                  <td>نوری طبیعی؛ <bdi dir="ltr">IF</bdi> منفی؛ <strong>محو شدن منتشر زوائد پایی</strong> در <bdi dir="ltr">EM</bdi></td>
+                  <td>طبیعی</td>
+                  <td>کورتیکواستروئید (پاسخ عالی در کودکان؛ ریتوکسیماب در عود)</td>
+                </tr>
+                <tr data-cat="nephrotic">
+                  <td><strong><bdi dir="ltr">FSGS</bdi></strong></td>
+                  <td><span class="chip" data-status="warn">نفروتیک</span></td>
+                  <td>شایع‌ترین علت اولیه <bdi dir="ltr">ESKD</bdi> در آمریکا؛ نشانگر <bdi dir="ltr">suPAR</bdi> و ژن <bdi dir="ltr">APOL1</bdi></td>
+                  <td>اسکلروز فوکال/سگمنتال در گلومرول‌های کورتیکومدولاری؛ <bdi dir="ltr">IF</bdi> منفی</td>
+                  <td>طبیعی</td>
+                  <td><bdi dir="ltr">ACEi/ARB</bdi>، کنترل ثانویه، استروئید/سرکوب ایمنی در نوع اولیه</td>
+                </tr>
+                <tr data-cat="nephrotic">
+                  <td><strong>نفروپاتی غشایی (<bdi dir="ltr">MGN</bdi>)</strong></td>
+                  <td><span class="chip" data-status="warn">نفروتیک</span></td>
+                  <td>اتوآنتی‌بادی <bdi dir="ltr">PLA2R / THSD7A</bdi>؛ خطر بالای ترومبوز ورید کلیوی</td>
+                  <td>ضخیم‌شدن منتشر <bdi dir="ltr">GBM</bdi>؛ رسوب گرانولار <bdi dir="ltr">IgG/C3</bdi> ساب‌اپی‌تلیال</td>
+                  <td>طبیعی</td>
+                  <td><bdi dir="ltr">ACEi/ARB + SGLT2i</bdi>، ضدانعقاد پرخطر، ریتوکسیماب / <bdi dir="ltr">CNI</bdi> بر اساس ریسک</td>
+                </tr>
+                <tr data-cat="nephrotic">
+                  <td><strong>نفروپاتی دیابتی</strong></td>
+                  <td><span class="chip" data-status="warn">نفروتیک</span></td>
+                  <td>میکروآلبومینوری تا پروتئینوری؛ اندازه کلیه بزرگ یا طبیعی در شروع <bdi dir="ltr">CKD</bdi></td>
+                  <td>گسترش مزانژیال، <strong>ندول کیمل‌اشتیل-ویلسون</strong>، ضخیم‌شدن <bdi dir="ltr">GBM</bdi></td>
+                  <td>طبیعی</td>
+                  <td>کنترل قند و فشار خون (<bdi dir="ltr">&lt; 130/80</bdi>)، <bdi dir="ltr">ACEi/ARB</bdi>، <bdi dir="ltr">SGLT2i</bdi></td>
+                </tr>
+                <tr data-cat="nephritic">
+                  <td><strong>نفروپاتی <bdi dir="ltr">IgA</bdi> (برژه)</strong></td>
+                  <td><span class="chip" data-status="info">نفریتیک</span></td>
+                  <td>هماتوری <strong>سین‌فارنژیتیک</strong> همزمان با عفونت تنفسی؛ نوع ثانویه در بیماری کبدی/روده</td>
+                  <td>تکثیر مزانژیال و <strong>رسوب برجسته <bdi dir="ltr">IgA</bdi></strong> در <bdi dir="ltr">IF</bdi>؛ امتیاز <bdi dir="ltr">MEST-C</bdi></td>
+                  <td>طبیعی</td>
+                  <td><bdi dir="ltr">ACEi/ARB</bdi>، <bdi dir="ltr">SGLT2i</bdi>، بودزوناید/اسپارسنتان یا استروئید در پرخطرها</td>
+                </tr>
+                <tr data-cat="nephritic">
+                  <td><strong>گلومرولونفریت پس از عفونت (<bdi dir="ltr">PSGN</bdi>)</strong></td>
+                  <td><span class="chip" data-status="info">نفریتیک</span></td>
+                  <td><bdi dir="ltr">1–4</bdi> هفته پس از عفونت استرپتوکوک گروه <bdi dir="ltr">A</bdi>؛ تیتر <bdi dir="ltr">ASO</bdi> بالا</td>
+                  <td>تکثیر منتشر اندوکاپیلاری؛ <bdi dir="ltr">humps</bdi> ساب‌اپی‌تلیال در <bdi dir="ltr">EM</bdi></td>
+                  <td><bdi dir="ltr">C3</bdi> پایین، <bdi dir="ltr">C4</bdi> طبیعی</td>
+                  <td>درمان حمایتی (کنترل فشار، مایع و ادم)؛ ریشه‌کنی عفونت فعال</td>
+                </tr>
+                <tr data-cat="nephritic">
+                  <td><strong>گلومرولوپاتی <bdi dir="ltr">C3</bdi> (<bdi dir="ltr">DDD / C3GN</bdi>)</strong></td>
+                  <td><span class="chip" data-status="info">نفریتیک / مختلط</span></td>
+                  <td>جهش مسیر کمپلمان (<bdi dir="ltr">CFHR</bdi>) و <bdi dir="ltr">C3NeF</bdi>؛ ۵۰٪ <bdi dir="ltr">DDD</bdi> به <bdi dir="ltr">ESKD</bdi> می‌روند</td>
+                  <td>الگوی <bdi dir="ltr">MPGN</bdi> (<bdi dir="ltr">tram-tracking</bdi>)؛ رسوب غالب <bdi dir="ltr">C3</bdi> بدون <bdi dir="ltr">Ig</bdi></td>
+                  <td><bdi dir="ltr">C3</bdi> پایین، <bdi dir="ltr">C4</bdi> طبیعی</td>
+                  <td>مهار <bdi dir="ltr">RAS</bdi>، سرکوب ایمنی، اکولیزوماب (ضد <bdi dir="ltr">C5</bdi>)</td>
+                </tr>
+                <tr data-cat="nephritic">
+                  <td><strong>گلومرولونفریت پیشرونده سریع (<bdi dir="ltr">RPGN</bdi>)</strong></td>
+                  <td><span class="chip" data-status="alert">نفریتیک اورژانسی</span></td>
+                  <td>افزایش سریع کراتینین طی روزها؛ گاه همراه خونریزی ریوی (<bdi dir="ltr">ANCA / anti-GBM</bdi>)</td>
+                  <td><strong>هلال‌های سلولی (<bdi dir="ltr">cellular crescents</bdi>)</strong>؛ ایمونوفلورسانس بر حسب علت</td>
+                  <td>وابسته به علت</td>
+                  <td>تشخیص فوری با بیوپسی، پالس استروئید، سیتوتوکسیک، پلاسمافرز</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Care & Management Checklist -->
+        <div class="slide-panel" data-status="ok">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">چک‌لیست اقدامات تشخیصی، دارویی و مراقبت پرستاری</h3>
+            <span class="chip" data-status="ok">کاربرد بالینی</span>
+          </div>
+          <div class="card-grid">
+            <div class="status-card">
+              <div class="kpi-label">ارزیابی افتراق حاد از مزمن (هریسون و سیسیل)</div>
+              <p class="prose">
+                بررسی سوابق آزمایش ادرار و کراتینین قبلی و انجام <strong>سونوگرافی کلیه</strong>: کلیه‌های کوچک و اکوژن دلالت بر مزمن بودن دارند (جز در دیابت، آمیلوئیدوز، <bdi dir="ltr">HIV</bdi> و کلیه پلی‌کیستیک). در بیماران <bdi dir="ltr">CKD</bdi> به‌ویژه دیابتی، از تزریق ماده حاجب رادیوگرافیک خودداری شود.
+              </p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">کنترل فشار خون و پروتئینوری</div>
+              <p class="prose">
+                خط اول کاهش مصرف نمک است. هدف فشار خون در دیابت یا پروتئینوری <bdi dir="ltr">&gt; 1 g/24 h</bdi> کمتر از <bdi dir="ltr">&lt; 130/80 mmHg</bdi> است. <bdi dir="ltr">ACEi/ARB</bdi> با گشاد کردن آرتریول وابران فشار داخل گلومرولی را می‌کاهند (پایش کراتینین و پتاسیم در شروع درمان و احتیاط در تنگی عروق کلیوی).
+              </p>
+            </div>
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">پایش مراقبتی و پیشگیری از عوارض</div>
+              <p class="prose">
+                ثبت دقیق وزن روزانه و جذب و دفع (<bdi dir="ltr">I/O</bdi>)، رژیم محدودیت سدیم (<bdi dir="ltr">&lt; 4 g/day</bdi>) و پروتئین متعادل (<bdi dir="ltr">0.8–1 g/kg/day</bdi>)، پرهیز از <bdi dir="ltr">NSAIDs</bdi>، پایش علائم ترومبوز (درد پهلو، هماتوری ناگهانی) و علائم عفونت در بیماران هیپوگاماگلوبولینمیک یا تحت درمان با استروئید.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinical Quiz -->
+        <div class="quiz-card" id="clinical-quiz">
+          <div class="slide-panel-header">
+            <h3 class="slide-panel-title">خودآزمایی بالینی (۵ پرسش کلیدی)</h3>
+            <div style="display: flex; align-items: center; gap: var(--space-sm);">
+              <span class="chip" id="quiz-score-chip" data-status="info">امتیاز: ۰ از ۵</span>
+              <button type="button" class="btn btn-outline" id="quiz-reset-btn" onclick="resetQuiz(this)">شروع مجدد آزمون</button>
+            </div>
+          </div>
+
+          <div id="quiz-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+        </div>
+      </section>
+
+      <!-- SOURCES FOOTER -->
+      <footer class="sources-footer">
+        <h3>منابع و استنادات علمی جزوه</h3>
+        <ul class="clean-list">
+          <li><strong>چارچوب اصلی و سرفصل اسلایدها:</strong> فایل آموزشی <bdi dir="ltr">4 - بیماری های گلومرولی.pptx</bdi> (تعاریف نفروتیک و نفریتیک، عوارض، علل، تظاهرات بالینی گلومرولونفریت، <bdi dir="ltr">MCD</bdi>، <bdi dir="ltr">FSGS</bdi> و نفروپاتی <bdi dir="ltr">IgA</bdi>).</li>
+          <li><strong>مرجع تکمیلی ۱:</strong> <bdi dir="ltr">Harrison's Principles of Internal Medicine (Renal Chapters, 2025)</bdi> — پاتوفیزیولوژی پودوسیت، سندرم‌های گلومرولی، <bdi dir="ltr">RPGN</bdi>، درمان‌های نوین <bdi dir="ltr">IgAN</bdi> و مدیریت فشار خون <bdi dir="ltr">CKD</bdi>.</li>
+          <li><strong>مرجع تکمیلی ۲:</strong> <bdi dir="ltr">Goldman-Cecil Medicine (Chapter 26: Glomerular Diseases, 2022)</bdi> — طبقه‌بندی بالینی و بافت‌شناسی، جدول علل <bdi dir="ltr">FSGS</bdi>، گلومرولونفریت مرتبط با عفونت، گلومرولوپاتی <bdi dir="ltr">C3</bdi> و اصول مدیریت سندرم نفروتیک.</li>
+        </ul>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    /* 1. Toggle All Deep-Dive Boxes */
+    function toggleAllDeepDives() {
+      const boxes = document.querySelectorAll('details.deep-dive');
+      const btn = document.getElementById('toggle-all-deep-btn');
+      if (!boxes.length || !btn) return;
+
+      let anyOpen = false;
+      boxes.forEach(function (box) {
+        if (box.hasAttribute('open')) anyOpen = true;
+      });
+
+      if (anyOpen) {
+        boxes.forEach(function (box) { box.removeAttribute('open'); });
+        btn.textContent = `باز کردن همه باکس‌های توضیحات بیشتر`;
+      } else {
+        boxes.forEach(function (box) { box.setAttribute('open', ''); });
+        btn.textContent = `بستن همه باکس‌های توضیحات بیشتر`;
+      }
+    }
+
+    /* 2. Interactive Glomerular Barrier Data & Controller */
+    const GLOM_STATES = {
+      normal: {
+        title: `سد فیلتراسیون طبیعی گلومرولی`,
+        chip: `فیزیولوژی پایه`,
+        chipStatus: `ok`,
+        desc: `فیلتر مویرگی گلومرول از سه لایه اصلی تشکیل شده است: اندوتلیوم منفذدار (تحت هدایت VEGF-A)، غشای پایه گلومرولی (GBM) و سلول‌های اپی‌تلیال پودوسیت که با زوائد پایی و غشای شکاف‌دار (slit-pore membrane) از نشت پروتئین جلوگیری می‌کنند.`,
+        lm: `کلافه‌های مویرگی باز، غشای پایه نازک و ماتریکس مزانژیال طبیعی`,
+        ifText: `فاقد رسوب ایمونوگلوبولین یا اجزای کمپلمان`,
+        em: `زوائد پایی منظم پودوسیت و غشای شکاف‌دار دست‌نخورده`
+      },
+      mcd: {
+        title: `بیماری حداقل تغییر (Minimal Change Disease)`,
+        chip: `سندرم نفروتیک`,
+        chipStatus: `warn`,
+        desc: `سایتوکین‌های ناشی از اختلال لنفوسیت T (مانند IL-13 و IL-4) به سلول‌های اپی‌تلیال گلومرول آسیب می‌زنند و باعث از هم گسیختگی غشای شکاف‌دار و پروتئینوری انتخابی سنگین می‌شوند.`,
+        lm: `گلومرول‌ها عملاً طبیعی به نظر می‌رسند (Nil lesion)`,
+        ifText: `منفی برای رسوبات ایمنی (گاهی مقادیر ناچیز IgM در مزانژیوم)`,
+        em: `محو شدن منتشر زوائد پایی پودوسیت‌ها (Diffuse foot process effacement)`
+      },
+      iga: {
+        title: `نفروپاتی IgA (بیماری برژه)`,
+        chip: `سندرم نفریتیک`,
+        chipStatus: `info`,
+        desc: `رسوب کمپلکس‌های ایمنی حاوی IgA1 فاقد گالاکتوز (GD-IgA1) همراه با کمپلمان C3 در مزانژیوم، التهاب موضعی، تکثیر سلول‌های مزانژیال و آسیب به GBM با تظاهر هماتوری سین‌فارنژیتیک را ایجاد می‌کند.`,
+        lm: `افزایش سلول‌های مزانژیال و گسترش ماتریکس مزانژیال (امتیاز MEST-C)`,
+        ifText: `رسوبات برجسته و درخشان IgA (و C3) در نواحی مزانژیال`,
+        em: `رسوبات الکترون-دنس (Electron-dense) در نواحی مزانژیال و پارامزانژیال`
+      },
+      rpgn: {
+        title: `گلومرولونفریت پیشرونده سریع (RPGN / هلالی)`,
+        chip: `اورژانس نفریتیک`,
+        chipStatus: `alert`,
+        desc: `پارگی شدید دیواره مویرگی سبب نشت فیبرین و سلول‌های التهابی به فضای بومن و تکثیر سلول‌های اپی‌تلیال جداری شده و «هلال سلولی» می‌سازد که مویرگ‌ها را فشرده و GFR را به سرعت سقوط می‌دهد.`,
+        lm: `هلال‌های سلولی (Cellular crescents) در >50% گلومرول‌ها در حالت منتشر`,
+        ifText: `بر حسب اتیولوژی: خطی (Anti-GBM)، گرانولار (کمپلکس ایمنی) یا منفی (Pauci-immune / ANCA)`,
+        em: `گسستگی GBM، فیبرین در فضای بومن و فشردگی شدید کلافه مویرگی`
+      },
+      dm: {
+        title: `نفروپاتی دیابتی (گلومرولواسکلروز ندولار)`,
+        chip: `نفروتیک / CKD`,
+        chipStatus: `warn`,
+        desc: `گلیکوزیلاسیون پیشرفته پروتئین‌ها و هیپرفیلتراسیون مزمن موجب ضخیم‌شدن غشای پایه، میکروآنوریسم مویرگی و تشکیل ندول‌های اسکلروتیک کیمل‌اشتیل-ویلسون در مزانژیوم می‌گردد.`,
+        lm: `ندول‌های PAS و متنامین نقره مثبت کیمل‌اشتیل-ویلسون + ضخیم‌شدن GBM و کپسول بومن`,
+        ifText: `بدون رسوب کمپلکس ایمنی اختصاصی (رنگ‌پذیری خطی غیراختصاصی آلبومین/IgG)`,
+        em: `ضخیم‌شدن یکنواخت و قابل توجه GBM و گسترش ماتریکس مزانژیال`
+      }
+    };
+
+    function selectGlomState(key) {
+      const state = GLOM_STATES[key];
+      if (!state) return;
+
+      /* Update active button */
+      ['normal', 'mcd', 'iga', 'rpgn', 'dm'].forEach(function (id) {
+        const btn = document.getElementById('glom-btn-' + id);
+        if (btn) {
+          btn.classList.toggle('is-active', id === key);
+        }
+      });
+
+      /* Update SVG layers safely */
+      const podoNormal = document.getElementById('svg-podocyte-normal');
+      const podoEffaced = document.getElementById('svg-podocyte-effaced');
+      const podoLabel = document.getElementById('svg-podo-label');
+      const igaDeposits = document.getElementById('svg-iga-deposits');
+      const crescent = document.getElementById('svg-crescent');
+      const crescentLabel = document.getElementById('svg-crescent-label');
+      const dmNodule = document.getElementById('svg-dm-nodule');
+      const gbmL = document.getElementById('svg-gbm-left');
+      const gbmR = document.getElementById('svg-gbm-right');
+
+      if (podoNormal) podoNormal.setAttribute('opacity', key === 'mcd' ? '0' : '1');
+      if (podoEffaced) podoEffaced.setAttribute('opacity', key === 'mcd' ? '1' : '0');
+      if (podoLabel) podoLabel.setAttribute('opacity', key === 'mcd' ? '0' : '1');
+      if (igaDeposits) igaDeposits.setAttribute('opacity', key === 'iga' ? '1' : '0');
+      if (crescent) crescent.setAttribute('opacity', key === 'rpgn' ? '1' : '0');
+      if (crescentLabel) crescentLabel.setAttribute('opacity', key === 'rpgn' ? '1' : '0');
+      if (dmNodule) dmNodule.setAttribute('opacity', key === 'dm' ? '1' : '0');
+
+      const gbmStrokeWidth = key === 'dm' ? '8' : '4.5';
+      const gbmStrokeColor = key === 'dm' ? 'var(--warning)' : 'var(--primary)';
+      if (gbmL) {
+        gbmL.setAttribute('stroke-width', gbmStrokeWidth);
+        gbmL.setAttribute('stroke', gbmStrokeColor);
+      }
+      if (gbmR) {
+        gbmR.setAttribute('stroke-width', gbmStrokeWidth);
+        gbmR.setAttribute('stroke', gbmStrokeColor);
+      }
+
+      /* Update detail panel */
+      const titleEl = document.getElementById('glom-detail-title');
+      const chipEl = document.getElementById('glom-detail-chip');
+      const descEl = document.getElementById('glom-detail-desc');
+      const lmEl = document.getElementById('glom-lm');
+      const ifEl = document.getElementById('glom-if');
+      const emEl = document.getElementById('glom-em');
+
+      if (titleEl) titleEl.textContent = state.title;
+      if (chipEl) {
+        chipEl.textContent = state.chip;
+        chipEl.setAttribute('data-status', state.chipStatus);
+      }
+      if (descEl) descEl.textContent = state.desc;
+      if (lmEl) lmEl.textContent = state.lm;
+      if (ifEl) ifEl.textContent = state.ifText;
+      if (emEl) emEl.textContent = state.em;
+    }
+
+    /* 3. Interactive Syndrome & Clinical Case Workbench */
+    const SYNDROME_CASES = {
+      nephrotic: {
+        title: `پروفایل: سندرم نفروتیک کلاسیک (مانند MCD در کودک)`,
+        badge: `پروتئینوری سنگین`,
+        badgeStatus: `warn`,
+        markerPct: 76,
+        prot: `> 3.5 g/24 h (میانگین 10 g/24 h در MCD)`,
+        alb: `آلبومین < 3.5 g/dL + هیپرلیپیدمی`,
+        ua: `بدون سلول؛ اجسام چربی دوشکستی (لیپیدوری)`,
+        comp: `طبیعی (C3 و C4 طبیعی)`,
+        note: `شروع ناگهانی ادم و پروتئینوری انتخابی با رسوب ادراری بدون سلول در کودک قویاً مطرح‌کننده MCD است. بدون نیاز به بیوپسی اولیه، درمان با کورتیکواستروئید دوز بالا آغاز می‌شود (>۹۰٪ پاسخ کامل در ۴ تا ۸ هفته).`,
+        pearl: `نکته کلیدی: هماتوری، فشار خون بالا یا اختلال عملکرد کلیه در کودک غیرمعمول است و تشخیص دیگری را مطرح می‌کند.`
+      },
+      psgn: {
+        title: `پروفایل: گلومرولونفریت حاد پس از عفونت استرپتوکوکی (PSGN)`,
+        badge: `سندرم نفریتیک کلاسیک`,
+        badgeStatus: `info`,
+        markerPct: 30,
+        prot: `معمولاً < 3.5 g/24 h (اغلب 1–2 g/24 h)`,
+        alb: `طبیعی یا کاهش خفیف`,
+        ua: `RBC دیسمورفیک، کاست‌های RBC، پیوری (نوتروفیل)؛ ادرار چای‌رنگ`,
+        comp: `C3 پایین، C4 طبیعی یا کاهش خفیف`,
+        note: `۱ تا ۴ هفته پس از فارنژیت یا زردزخم استرپتوکوکی با الیگوری، ادم، فشار خون بالا و افزایش تیتر ASO و anti-DNAse B ظاهر می‌شود. در کودکان معمولاً سیر خوش‌خیم دارد و درمان حمایتی (کنترل مایع و فشار خون) کفایت می‌کند.`,
+        pearl: `نکته کلیدی: کاهش C3 سرم در PSGN موقت است؛ اگر C3 بیش از چند هفته پایین بماند، باید به گلومرولوپاتی C3 مشکوک شد.`
+      },
+      iga: {
+        title: `پروفایل: هماتوری ماکروسکوپی سین‌فارنژیتیک (نفروپاتی IgA)`,
+        badge: `نفروپاتی IgA (برژه)`,
+        badgeStatus: `info`,
+        markerPct: 24,
+        prot: `معمولاً خفیف (< 1 g/24 h)؛ <۱۰٪ سندرم نفروتیک`,
+        alb: `معمولاً طبیعی`,
+        ua: `اپیزودهای مکرر هماتوری آشکار هم‌زمان با عفونت تنفسی فوقانی`,
+        comp: `طبیعی (C3 و C4 طبیعی)`,
+        note: `شایع‌ترین گلومرولونفریت جهان؛ هماتوری بلافاصله یا هم‌زمان با گلودرد رخ می‌دهد (برخلاف تأخیر ۱ تا ۴ هفته‌ای PSGN). تشخیص قطعی با بیوپسی و مشاهده رسوب برجسته IgA در مزانژیوم در ایمونوفلورسانس است.`,
+        pearl: `نکته کلیدی: پروتئینوری پایدار > 1 g/24 h، فشار خون بالا و امتیاز MEST-C نشانگر خطر پیشرفت به ESKD و نیازمند درمان تهاجمی‌ترند.`
+      },
+      rpgn: {
+        title: `پروفایل: گلومرولونفریت پیشرونده سریع (RPGN / هلالی)`,
+        badge: `اورژانس نفرولوژی`,
+        badgeStatus: `alert`,
+        markerPct: 38,
+        prot: `معمولاً 1–3 g/24 h (زیر محدوده نفروتیک)`,
+        alb: `طبیعی تا کاهش خفیف`,
+        ua: `رسوب فعال نفریتیک: RBC دیسمورفیک فراوان، کاست RBC و لکوسیت`,
+        comp: `طبیعی (در ANCA و Anti-GBM) یا پایین (در لوپوس/MPGN)`,
+        note: `افزایش سریع کراتینین سرم طی چند روز همراه با تشکیل هلال‌های سلولی در بیوپسی. در صورت همراهی با هموپتزی (خونریزی آلوئولار)، سندرم کلیوی-ریوی مطرح شده و نیاز به پالس استروئید، سیتوتوکسیک و پلاسمافرز فوری دارد.`,
+        pearl: `نکته کلیدی: درگیر شدن >50% گلومرول‌ها با هلال سلولی در صورت تأخیر درمان، به گلومرولواسکلروز غیرقابل برگشت می‌انجامد.`
+      },
+      thrombosis: {
+        title: `پروفایل: سندرم نفروتیک بسیار شدید + درد حاد پهلو`,
+        badge: `خطر ترومبوز ورید کلیوی`,
+        badgeStatus: `alert`,
+        markerPct: 92,
+        prot: `> 10 g/24 h (پروتئینوری ماسیو)`,
+        alb: `آلبومین سرم < 2 g/dL (هیپوآلبومینمی شدید)`,
+        ua: `پروتئینوری شدید؛ ممکن است هماتوری جدید در اثر ترومبوز ورید کلیوی دیده شود`,
+        comp: `طبیعی`,
+        note: `دفع شدید آنتی‌ترومبین III در ادرار همراه با هیپوآلبومینمی (< 2 g/dL) وضعیت شدید افزایش انعقادپذیری ایجاد می‌کند (به‌ویژه در نفروپاتی غشایی و آمیلوئیدوز). درد حاد پهلو یا افت ناگهانی GFR نیازمند بررسی ترومبوز ورید کلیوی و شروع ضدانعقاد است.`,
+        pearl: `نکته کلیدی: در بیماران پرخطر مبتلا به نفروپاتی غشایی یا آمیلوئیدوز، درمان ضدانعقاد پروفیلاکتیک یا درمانی باید جدی گرفته شود.`
+      }
+    };
+
+    function selectSyndromeCase(key) {
+      const data = SYNDROME_CASES[key];
+      if (!data) return;
+
+      ['nephrotic', 'psgn', 'iga', 'rpgn', 'thrombosis'].forEach(function (id) {
+        const btn = document.getElementById('syn-btn-' + id);
+        if (btn) btn.classList.toggle('is-active', id === key);
+      });
+
+      const titleEl = document.getElementById('syn-case-title');
+      const badgeEl = document.getElementById('syn-case-badge');
+      const markerEl = document.getElementById('syn-protein-marker');
+      const protEl = document.getElementById('syn-prot');
+      const albEl = document.getElementById('syn-alb');
+      const uaEl = document.getElementById('syn-ua');
+      const compEl = document.getElementById('syn-comp');
+      const noteEl = document.getElementById('syn-clinical-note');
+      const pearlEl = document.getElementById('syn-key-pearl');
+      const labCard = document.getElementById('syn-lab-card');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) {
+        badgeEl.textContent = data.badge;
+        badgeEl.setAttribute('data-status', data.badgeStatus);
+      }
+      if (labCard) labCard.setAttribute('data-status', data.badgeStatus);
+      if (markerEl) markerEl.style.left = data.markerPct + '%';
+      if (protEl) protEl.textContent = data.prot;
+      if (albEl) albEl.textContent = data.alb;
+      if (uaEl) uaEl.textContent = data.ua;
+      if (compEl) compEl.textContent = data.comp;
+      if (noteEl) noteEl.textContent = data.note;
+      if (pearlEl) pearlEl.textContent = data.pearl;
+    }
+
+    /* 4. Filterable Disease Table */
+    function filterDiseaseTable(cat) {
+      ['all', 'nephrotic', 'nephritic'].forEach(function (id) {
+        const btn = document.getElementById('tbl-btn-' + id);
+        if (btn) btn.classList.toggle('is-active', id === cat);
+      });
+
+      const rows = document.querySelectorAll('#disease-table-body tr');
+      rows.forEach(function (row) {
+        const rowCat = row.getAttribute('data-cat');
+        if (cat === 'all' || rowCat === cat) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    /* 5. Clinical Self-Assessment Quiz */
+    const QUIZ_DATA = [
+      {
+        q: `۱. کدام ترکیب آزمایشگاهی نشان‌دهنده بالاترین خطر بروز عوارض ترومبوتیک (مانند ترومبوز ورید کلیوی) ناشی از دفع آنتی‌ترومبین III در سندرم نفروتیک است؟`,
+        options: [
+          `دفع پروتئین > 3.5 g/24 h و آلبومین سرم 3.2 g/dL`,
+          `دفع پروتئین > 10 g/24 h و آلبومین سرم < 2 g/dL (به‌ویژه در نفروپاتی غشایی و آمیلوئیدوز)`,
+          `پروتئینوری < 3.5 g/24 h همراه با کاست‌های RBC`,
+          `هیپرکلسترولمی خفیف همراه با سطح پایین C3 سرم`
+        ],
+        answer: 1,
+        rationale: `بر اساس اسلایدها و سیسیل فصل ۲۶، عوارض ترومبوتیک ناشی از دفع آنتی‌ترومبین III به‌ویژه در بیمارانی با دفع پروتئین بیش از 10 g/24 h و آلبومین سرم کمتر از 2 g/dL رخ می‌دهد و در نفروپاتی غشایی و آمیلوئیدوز نیاز به توجه ویژه به ضدانعقاد دارد.`
+      },
+      {
+        q: `۲. تفاوت بالینی کلیدی میان نفروپاتی IgA و گلومرولونفریت پس از استرپتوکوک (PSGN) در زمان‌بندی هماتوری چیست؟`,
+        options: [
+          `در نفروپاتی IgA هماتوری هم‌زمان با عفونت تنفسی (سین‌فارنژیتیک) و با C3 طبیعی است، ولی در PSGN با تأخیر ۱ تا ۴ هفته و با C3 پایین رخ می‌دهد.`,
+          `در PSGN هماتوری هم‌زمان با گلودرد بوده و سطح C3 همیشه طبیعی است.`,
+          `در نفروپاتی IgA سطح C3 و C4 هر دو به شدت کاهش می‌یابند.`,
+          `نفروپاتی IgA فقط به صورت سندرم نفروتیک خالص تظاهر می‌یابد.`
+        ],
+        answer: 0,
+        rationale: `بر اساس هریسون ۲۰۲۵ و سیسیل فصل ۲۶، نفروپاتی IgA با هماتوری آشکار هم‌زمان با عفونت تنفسی فوقانی (synpharyngitic) و کمپلمان طبیعی تظاهر می‌یابد؛ در حالی که PSGN کلاسیک ۱ تا ۴ هفته پس از فارنژیت یا عفونت پوستی و همراه با کاهش C3 سرم بروز می‌کند.`
+      },
+      {
+        q: `۳. در خصوص بیماری حداقل تغییر (MCD) کدام عبارت صحیح است؟`,
+        options: [
+          `در میکروسکوپ نوری اسکلروز سگمنتال شدید دیده می‌شود و ایمونوفلورسانس برای IgA مثبت است.`,
+          `در بزرگسالان بیش از ۹۰٪ علل سندرم نفروتیک را تشکیل می‌دهد و با آمیلوئیدوز ارتباط دارد.`,
+          `میکروسکوپ نوری طبیعی و ایمونوفلورسانس منفی است، اما میکروسکوپ الکترونی محو شدن منتشر زوائد پایی را نشان می‌دهد؛ ارتباط شناخته‌شده‌ای با لنفوم هوچکین و NSAIDs دارد.`,
+          `بلافاصله پس از تشخیص در کودکان بدون درمان استروئید باید بیوپسی انجام شود.`
+        ],
+        answer: 2,
+        rationale: `مطابق اسلایدها، MCD با گلومرول‌های ظاهراً طبیعی در میکروسکوپ نوری و محو شدن منتشر زوائد پایی در EM مشخص می‌شود و با لنفوم هوچکین (اختلال لنفوسیت T)، تیموما و NSAIDs مرتبط است. در کودکان با آزمایش ادرار طبیعی درمان استروئید بدون بیوپسی اولیه آغاز می‌گردد.`
+      },
+      {
+        q: `۴. اگر یک بیمار مبتلا به MCD پس از دوره استاندارد استروئید پاسخ مناسبی ندهد و بیوپسی تکرار شود، نمونه بیوپسی برای پیشگیری از جا افتادن تشخیص FSGS چه ویژگی باید داشته باشد؟`,
+        options: [
+          `تنها از قشر سطحی زیر کپسول کلیه نمونه گرفته شود.`,
+          `حاوی گلومرول‌های عمقی‌تر ناحیه کورتیکومدولاری باشد.`,
+          `فقط آزمایش ادرار ۲۴ ساعته برای لیپیدوری کافی است و نیازی به بافت عمقی نیست.`,
+          `بیوپسی باید از مثانه انجام شود.`
+        ],
+        answer: 1,
+        rationale: `بر اساس هریسون ۲۰۲۵، تغییرات پاتولوژیک FSGS در گلومرول‌های واقع در پیوستگاه کورتیکومدولاری برجسته‌ترند؛ بنابراین اگر اولین بیوپسی فقط از بافت سطحی باشد، ممکن است ضایعه FSGS نادیده گرفته شده و به اشتباه MCD تشخیص داده شود.`
+      },
+      {
+        q: `۵. بر اساس هریسون ۲۰۲۵ و سیسیل، کدام رویکرد در کنترل فشار خون و حفظ عملکرد کلیه در بیماران CKD با پروتئینوری > 1 g/24 h توصیه می‌شود؟`,
+        options: [
+          `هدف فشار خون < 150/90 mmHg با شروع مستقیم NSAIDs`,
+          `رژیم پرپروتئین (> 2 g/kg/day) و پرنمک برای جبران دفع ادراری`,
+          `محدودیت نمک، هدف فشار خون < 130/80 mmHg، تجویز ACEi/ARB و در نظر گرفتن SGLT2i`,
+          `انجام سی‌تی اسکن با ماده حاجب وریدی به صورت روتین هر ۳ ماه`
+        ],
+        answer: 2,
+        rationale: `در بیماران CKD دارای دیابت یا پروتئینوری > 1 g/24 h، کاهش فشار خون به کمتر از 130/80 mmHg توصیه می‌شود؛ محدودیت نمک خط اول است و ACEi/ARB (با کاهش فشار داخل گلومرولی) همراه با SGLT2i پروتئینوری نفروتوکسیک را کاهش داده و سیر افت GFR را کند می‌کنند.`
+      }
+    ];
+
+    let quizState = {
+      answered: {},
+      correctCount: 0
+    };
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUIZ_DATA.forEach(function (item, qIndex) {
+        const block = document.createElement('div');
+        block.className = 'status-card';
+        block.id = 'quiz-q-' + qIndex;
+
+        const qTitle = document.createElement('div');
+        qTitle.style.fontWeight = '700';
+        qTitle.style.marginBottom = 'var(--space-sm)';
+        qTitle.textContent = item.q;
+        block.appendChild(qTitle);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+
+        item.options.forEach(function (optText, optIndex) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.id = 'quiz-opt-' + qIndex + '-' + optIndex;
+          btn.textContent = optText;
+          btn.onclick = function () { answerQuiz(qIndex, optIndex); };
+          optsWrap.appendChild(btn);
+        });
+        block.appendChild(optsWrap);
+
+        const fb = document.createElement('div');
+        fb.className = 'quiz-feedback';
+        fb.id = 'quiz-fb-' + qIndex;
+        fb.style.marginTop = 'var(--space-sm)';
+        block.appendChild(fb);
+
+        container.appendChild(block);
+      });
+      updateQuizScore();
+    }
+
+    function answerQuiz(qIndex, optIndex) {
+      if (quizState.answered[qIndex] !== undefined) return;
+      const item = QUIZ_DATA[qIndex];
+      if (!item) return;
+
+      quizState.answered[qIndex] = optIndex;
+      const isCorrect = optIndex === item.answer;
+      if (isCorrect) quizState.correctCount += 1;
+
+      item.options.forEach(function (_, idx) {
+        const btn = document.getElementById('quiz-opt-' + qIndex + '-' + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('is-correct');
+        } else if (idx === optIndex && !isCorrect) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      const card = document.getElementById('quiz-q-' + qIndex);
+      if (card) card.setAttribute('data-status', isCorrect ? 'ok' : 'alert');
+
+      const fb = document.getElementById('quiz-fb-' + qIndex);
+      if (fb) {
+        fb.className = 'quiz-feedback is-visible ' + (isCorrect ? 'is-ok' : 'is-err');
+        fb.textContent = (isCorrect ? 'پاسخ صحیح! ' : 'نادرست. ') + item.rationale;
+      }
+
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const chip = document.getElementById('quiz-score-chip');
+      if (!chip) return;
+      const total = QUIZ_DATA.length;
+      const answeredCount = Object.keys(quizState.answered).length;
+      chip.textContent = `امتیاز: ${quizState.correctCount} از ${total} (پاسخ‌داده‌شده: ${answeredCount})`;
+      if (answeredCount === total) {
+        chip.setAttribute('data-status', quizState.correctCount >= 4 ? 'ok' : 'warn');
+      } else {
+        chip.setAttribute('data-status', 'info');
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تایید مجدداً کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `شروع مجدد آزمون`;
+      quizState = { answered: {}, correctCount: 0 };
+      renderQuiz();
+    }
+
+    /* Initialize on DOM load */
+    document.addEventListener('DOMContentLoaded', function () {
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>جزوه جامع و تعاملی نارسایی حاد و مزمن کلیه (AKI و CKD/CRF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0a5560;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #fbeae8;
+      --warning: #b86e00;
+      --warning-container: #fef4e2;
+      --on-warning-container: #6b3f00;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (Persian + Atkinson + Mono) */
+      --font-headline: 'Vazirmatn', 'Atkinson Hyperlegible', sans-serif;
+      --font-body: 'Vazirmatn', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Vazirmatn', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Vitals Brand Bar (Treatment 2) */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    /* Hero Header */
+    .hero-band {
+      background: var(--surface-container-low);
+      border-bottom: var(--card-border);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    .lede {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Study Progress Bar & Controls */
+    .study-bar {
+      margin-top: var(--space-lg);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-group {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Grid Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sticky Step-by-Step Side Navigation */
+    .toc-aside {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-inline-start: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link.is-active {
+      background: var(--background);
+      color: var(--primary);
+      font-weight: 700;
+      border-inline-start-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .toc-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    .toc-done-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .toc-link.is-done .toc-done-dot {
+      background: var(--tertiary);
+    }
+
+    /* Mobile Jump Nav */
+    .mobile-nav {
+      display: none;
+      background: var(--surface-container-low);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      overflow-x: auto;
+      gap: var(--space-xs);
+    }
+    .mobile-nav a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Narrative Flow Column */
+    .narrative-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .chapter-section {
+      scroll-margin-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .chapter-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .chapter-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .chapter-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Core Slide Content Card */
+    .slide-core {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .slide-core-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .slide-core-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .info-tile h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .info-tile p, .info-tile ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    /* Formula Box */
+    .formula-callout {
+      background: var(--primary-container);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .formula-expr {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+
+    /* "توضیحات بیشتر" Box (Strictly Separated Harrison 2025 & Cecil 2022) */
+    details.more-info {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+      overflow: hidden;
+    }
+    details.more-info > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      min-height: 48px;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    details.more-info > summary::-webkit-details-marker { display: none; }
+    details.more-info > summary:hover {
+      background: var(--surface-container);
+    }
+    .more-info-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .more-info-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .ref-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-primary-container);
+    }
+    .chevron-icon {
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    details.more-info[open] .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .more-info-body {
+      padding: var(--space-lg);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .more-info-body h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-primary-container);
+    }
+    .more-info-body p {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: start;
+    }
+    table.clinical-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    table.clinical-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    table.clinical-table tr:last-child td {
+      border-bottom: none;
+    }
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+    }
+
+    /* Interactive Panels */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .interactive-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .interactive-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .split-interactive {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .seg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .detail-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .field-select {
+      padding-inline-end: 2rem;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    input[type="range"].vitals-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    /* KDIGO Heatmap Grid */
+    .kdigo-grid {
+      display: grid;
+      grid-template-columns: 150px repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: var(--space-md);
+    }
+    .kdigo-head {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--on-surface);
+    }
+    .kdigo-row-label {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--on-surface);
+    }
+    .kdigo-cell {
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 54px;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .kdigo-low {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+    }
+    .kdigo-mod {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .kdigo-high {
+      background: color-mix(in srgb, var(--warning) 26%, var(--background));
+      color: var(--on-warning-container);
+    }
+    .kdigo-vhigh {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .kdigo-cell.is-current {
+      border-color: var(--on-surface);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      transform: scale(1.03);
+      font-weight: 800;
+    }
+
+    /* 9 Body Systems Grid */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .system-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: start;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .system-btn:hover {
+      background: var(--surface-container);
+    }
+    .system-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .system-btn-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+    .system-btn-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Quiz Cards */
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: start;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: color-mix(in srgb, var(--tertiary) 16%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    /* SVG Containers */
+    .svg-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 240px;
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+
+    /* Chapter Footer Step Action */
+    .chapter-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .next-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      min-height: 44px;
+    }
+    .next-link:hover {
+      text-decoration-thickness: 2px;
+      color: var(--primary-hover);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .sources-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: none;
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.will-animate {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-aside {
+        display: none;
+      }
+      .mobile-nav {
+        display: flex;
+      }
+      .split-interactive {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-band, .page-grid, .sources-footer {
+        padding-inline: var(--space-md);
+      }
+      .kdigo-grid {
+        grid-template-columns: 110px repeat(3, minmax(0, 1fr));
+      }
+      .slide-core, .interactive-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- Header (Static as required by base reset) -->
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <span class="chip" data-status="info">جزوه آموزشی نفرولوژی بالینی</span>
+        <span class="chip">اسلاید ها</span>
+        <span class="chip" data-status="warn">توضیحات تخصصی: Harrison 2025 و Cecil 2022</span>
+      </div>
+
+      <h1 class="title">نارسایی حاد و مزمن کلیه (<bdi dir="ltr">AKI &amp; CKD / CRF</bdi>)</h1>
+      <p class="lede">
+        راهنمای گام‌به‌گام و تعاملی شناخت اختلالات حاد و مزمن عملکرد کلیه؛ شامل مبانی کامل اسلایدهای آموزشی (اتیولوژی، مراحل بالینی، پیشگیری، تدابیر طبی و تغذیه‌ای، سیستم‌های درگیر اورمی) همراه با کادرهای مجزای <strong>«توضیحات بیشتر»</strong> جهت تعمیق پاتوفیزیولوژی، معیارهای تشخیصی <bdi dir="ltr">KDIGO / RIFLE</bdi> و ارزیابی آزمایشگاهی پیشرفته.
+      </p>
+
+      <!-- Key Clinical Takeaways Strip -->
+      <div class="kpi-grid">
+        <div class="status-card" data-status="info">
+          <div class="kpi-label">شایع‌ترین علت AKI</div>
+          <div class="kpi-value">پیش‌کلیوی (<bdi dir="ltr">55–60%</bdi>)</div>
+          <div class="kpi-caption">ناشی از کاهش پرفیوژن و خون‌رسانی کلیه</div>
+        </div>
+        <div class="status-card" data-status="alert">
+          <div class="kpi-label">معیار پایه تشخیص AKI</div>
+          <div class="kpi-value">افزایش <bdi dir="ltr">≥ 50%</bdi> کراتینین</div>
+          <div class="kpi-caption">یا <bdi dir="ltr">≥ 0.3 mg/dL</bdi> طی ۴۸ ساعت (<bdi dir="ltr">KDIGO</bdi>)</div>
+        </div>
+        <div class="status-card" data-status="warn">
+          <div class="kpi-label">اتیولوژی غالب در CKD</div>
+          <div class="kpi-value">دیابت (<bdi dir="ltr">44%</bdi>) + فشار خون (<bdi dir="ltr">28%</bdi>)</div>
+          <div class="kpi-caption">مجموعاً ۷۲٪ از علل نارسایی مزمن کلیه</div>
+        </div>
+        <div class="status-card" data-status="ok">
+          <div class="kpi-label">فرمول تعادل مایعات</div>
+          <div class="kpi-value"><bdi dir="ltr">Input = Output + 500 mL</bdi></div>
+          <div class="kpi-caption">مبنای تنظیم مایع دریافتی شبانه‌روز</div>
+        </div>
+      </div>
+
+      <!-- Study Progress & Global Controls -->
+      <div class="study-bar">
+        <div class="progress-group">
+          <div class="progress-meta">
+            <span>پیشرفت مطالعه گام‌به‌گام جزوه</span>
+            <span id="progress-label" class="mono-num">۰ از ۹ گام (۰٪)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar-el">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary" id="toggle-all-btn" onclick="toggleAllMoreInfo()">
+            <i data-lucide="book-open" aria-hidden="true"></i>
+            <span id="toggle-all-label">باز کردن همه توضیحات بیشتر</span>
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>بازنشانی پیشرفت</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Horizontal Step Navigation -->
+  <nav class="mobile-nav" aria-label="فهرست سریع گام‌های جزوه">
+    <a href="#step-1">۰۱. تعریف و تمایز</a>
+    <a href="#step-2">۰۲. اتیولوژی AKI</a>
+    <a href="#step-3">۰۳. مراحل ۴گانه AKI</a>
+    <a href="#step-4">۰۴. علائم بالینی AKI</a>
+    <a href="#step-5">۰۵. پیشگیری AKI</a>
+    <a href="#step-6">۰۶. درمان و تغذیه AKI</a>
+    <a href="#step-7">۰۷. اتیولوژی و مراحل CKD</a>
+    <a href="#step-8">۰۸. تظاهرات اورمی (۹ دستگاه)</a>
+    <a href="#step-9">۰۹. تدابیر و تغذیه CKD</a>
+    <a href="#step-10">۱۰. خودارزیابی بالینی</a>
+  </nav>
+
+  <!-- Main Two-Column Content Area -->
+  <main class="page-grid">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="toc-aside" aria-label="ناوبری گام‌به‌گام">
+      <h2 class="toc-title">مسیر گام‌به‌گام مطالعه</h2>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#step-1" class="toc-link is-active" data-step="1"><span class="toc-step-num">۰۱</span><span>تعریف نارسایی کلیه و تمایز حاد/مزمن</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-2" class="toc-link" data-step="2"><span class="toc-step-num">۰۲</span><span>نارسایی حاد (AKI) و ۳ اتیولوژی اصلی</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-3" class="toc-link" data-step="3"><span class="toc-step-num">۰۳</span><span>مراحل چهارگانه نارسایی حاد کلیه</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-4" class="toc-link" data-step="4"><span class="toc-step-num">۰۴</span><span>تظاهرات بالینی نارسایی حاد</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-5" class="toc-link" data-step="5"><span class="toc-step-num">۰۵</span><span>اصول پیشگیری از صدمه حاد</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-6" class="toc-link" data-step="6"><span class="toc-step-num">۰۶</span><span>تدابیر طبی و تغذیه‌ای در AKI</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-7" class="toc-link" data-step="7"><span class="toc-step-num">۰۷</span><span>نارسایی مزمن (CRF/CKD) و مراحل GFR</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-8" class="toc-link" data-step="8"><span class="toc-step-num">۰۸</span><span>تظاهرات سیستمیک اورمی در ۹ دستگاه</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-9" class="toc-link" data-step="9"><span class="toc-step-num">۰۹</span><span>کنترل آب، الکترولیت و درمان CKD</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+        <li><a href="#step-10" class="toc-link" data-step="10"><span class="toc-step-num">۱۰</span><span>خودارزیابی بالینی تعاملی</span><span class="toc-done-dot" aria-hidden="true"></span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Narrative Flow Column -->
+    <div class="narrative-flow">
+
+      <!-- ==================== STEP 1 ==================== -->
+      <section id="step-1" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۱ · مبانی و تعاریف پایه</div>
+            <h2 class="chapter-heading">کلیه چه زمانی دچار نارسایی می‌شود و وجه تمایز حاد و مزمن چیست؟</h2>
+            <p class="chapter-sub">بر پایه اسلایدهای ۱ تا ۵؛ نارسایی کلیه به معنای ناتوانی کلیه‌ها در دفع مواد زائد متابولیک و انجام کارکردهای تنظیمی بدن است.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="1" onclick="toggleStepDone(1)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۱</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">چهار پیامد اصلی اختلال عملکرد کلیه‌ها</h3>
+            <span class="chip" data-status="info">مطابق اسلاید ۲ و ۳</span>
+          </div>
+          <p>نارسایی کلیوی در دو شکل اصلی <strong>صدمه کلیوی حاد (<bdi dir="ltr">AKI</bdi>)</strong> و <strong>نارسایی کلیوی مزمن (<bdi dir="ltr">CRF / CKD</bdi>)</strong> بروز می‌کند و به ۴ محور اختلال عملکردی منجر می‌شود:</p>
+          <div class="card-grid" style="margin-top: var(--space-md);">
+            <div class="info-tile">
+              <h4>۱. تجمع مواد زاید و سمی متابولیسم</h4>
+              <p>اختلال در دفع ترکیبات نیتروژن‌دار نظیر اوره، کراتینین، اسید اوریک و سموم اورمیک در خون.</p>
+            </div>
+            <div class="info-tile">
+              <h4>۲. اختلال در آب و الکترولیت‌ها</h4>
+              <p>برهم خوردن تعادل سدیم، پتاسیم (به‌ویژه خطر هیپرکالمی)، کلسیم، فسفر و حجم مایعات بدن.</p>
+            </div>
+            <div class="info-tile">
+              <h4>۳. اختلال در تعادل اسید و باز</h4>
+              <p>کاهش دفع یون هیدروژن و بازجذب بی‌کربنات که به اسیدوز متابولیک می‌انجامد.</p>
+            </div>
+            <div class="info-tile">
+              <h4>۴. اختلال در عملکرد آندوکرین</h4>
+              <p>کاهش تولید اریتروپویتین (کم‌خونی)، نقص فعال‌سازی ویتامین <bdi dir="ltr">D</bdi> و اختلال محور رنین–آنژیوتانسین.</p>
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-1">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: معیارهای دقیق افتراق <bdi dir="ltr">AKI</bdi> از <bdi dir="ltr">CKD</bdi> و وضعیت میانی <bdi dir="ltr">AKD</bdi></span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>معیار تشخیصی استاندارد <bdi dir="ltr">KDIGO</bdi> برای <bdi dir="ltr">AKI</bdi></h4>
+              <p>
+                بر اساس تعریف <bdi dir="ltr">KDIGO</bdi> در هاریسون ۲۰۲۵، تشخیص <bdi dir="ltr">AKI</bdi> با هر یک از سه معیار زیر قطعی است: افزایش کراتینین سرم (<bdi dir="ltr">SCr</bdi>) به میزان <bdi dir="ltr">≥ 0.3 mg/dL</bdi> ظرف ۴۸ ساعت؛ یا افزایش <bdi dir="ltr">SCr</bdi> به میزان <bdi dir="ltr">≥ 1.5</bdi> برابر حد پایه طی ۷ روز گذشته؛ یا کاهش برون‌ده ادراری به کمتر از <bdi dir="ltr">0.5 mL/kg/h</bdi> برای بیش از ۶ ساعت. توجه داشته باشید که <bdi dir="ltr">AKI</bdi> یک تشخیص بالینی است نه لزوماً بافتی؛ بیمار ممکن است بدون آسیب پارانشیمی (مثلاً در آزوتمی پیش‌کلیوی) معیار <bdi dir="ltr">AKI</bdi> را داشته باشد.
+              </p>
+            </div>
+            <div>
+              <h4>تعریف <bdi dir="ltr">CKD</bdi> و بیماری حاد کلیوی (<bdi dir="ltr">AKD</bdi>)</h4>
+              <p>
+                مطابق سسیل ۲۰۲۲ و هاریسون ۲۰۲۵، <bdi dir="ltr">CKD</bdi> زمانی مطرح می‌شود که <bdi dir="ltr">eGFR &lt; 60 mL/min/1.73m²</bdi> یا نسبت آلبومین به کراتینین ادرار (<bdi dir="ltr">ACR &gt; 30 mg/g</bdi>) یا سایر نشانگرهای آسیب ساختاری به مدت <strong>حداقل ۳ ماه</strong> پایدار باشد. اگر اختلال عملکرد کلیه بیش از ۷ روز طول بکشد اما هنوز به ۳ ماه نرسیده باشد، از اصطلاح <strong>بیماری حاد کلیوی (<bdi dir="ltr">Acute Kidney Disease — AKD</bdi>)</strong> استفاده می‌شود.
+              </p>
+            </div>
+            <div>
+              <h4>سرنخ‌های افتراق زمانی که کراتینین پایه در دسترس نیست</h4>
+              <p>
+                بسیاری از بیماران بدون سابقه آزمایشگاهی قبلی با کراتینین بالا مراجعه می‌کنند. در این شرایط، دو سرنخ اصلی به نفع مزمن بودن (<bdi dir="ltr">CKD</bdi>) است: (۱) <strong>سونوگرافی کلیه</strong> که کلیه‌های دوطرفه کوچک، اکوژن و با نازک‌شدگی کورتکس نشان می‌دهد (با ۴ استثنای مهم که در آن‌ها اندازه کلیه علی‌رغم <bdi dir="ltr">CKD</bdi> می‌تواند نرمال یا بزرگ باشد: <em>نفروپاتی دیابتی، آمیلوئیدوز، نفروپاتی ناشی از HIV و کلیه پلی‌کیستیک</em>)؛ و (۲) یافته‌های آزمایشگاهی نظیر <strong>هیپرپاراتیروئیدی ثانویه همراه با هیپرفسفاتمی و هیپوکلسمی</strong>. توجه کنید کم‌خونی در هر دو وضعیت <bdi dir="ltr">AKI</bdi> و <bdi dir="ltr">CKD</bdi> دیده می‌شود و به‌تنهایی معیار افتراق قطعی نیست.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">پایان گام ۰۱ — آماده‌سازی برای ورود به نارسایی حاد کلیه</span>
+          <a href="#step-2" class="next-link">گام بعدی: اتیولوژی‌های سه‌گانه <bdi dir="ltr">AKI</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <section id="step-2" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۲ · نارسایی حاد کلیه (<bdi dir="ltr">AKI / ARF</bdi>)</div>
+            <h2 class="chapter-heading">افت ناگهانی عملکرد کلیه از سه مسیر پیش‌کلیوی، داخل‌کلیوی و پس‌کلیوی ناشی می‌شود</h2>
+            <p class="chapter-sub">بر پایه اسلایدهای ۶ تا ۱۱؛ کراتینین سرم ۵۰٪ یا بیشتر از حد پایه بالا می‌رود و شایع‌ترین علت آن کاهش پرفیوژن کلیه است.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="2" onclick="toggleStepDone(2)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۲</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">تعریف و سهم اتیولوژی‌های <bdi dir="ltr">ARF / AKI</bdi></h3>
+            <span class="chip" data-status="info">مطابق اسلاید ۶ تا ۱۱</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>تعریف:</strong> کاهش ناگهانی (طی چند ساعت تا چند روز) و تقریباً کامل عملکرد کلیه به علت آسیب یا اختلال خون‌رسانی، همراه با کاهش <bdi dir="ltr">GFR</bdi>، افزایش اوره و کراتینین (کراتینین سرم ۵۰٪ یا بیشتر بالاتر از حد پایه).</li>
+            <li><strong>۱. عوامل پیش‌کلیوی (<bdi dir="ltr">Pre-Renal</bdi> — با منشأ قبل از کلیه):</strong> <strong>۵۵ تا ۶۰٪</strong> موارد؛ ناشی از کاهش خون‌رسانی و پرفیوژن کلیه.</li>
+            <li><strong>۲. عوامل داخل‌کلیوی (<bdi dir="ltr">Intra-Renal / Intrinsic</bdi> — با منشأ داخل کلیه):</strong> <strong>۳۵ تا ۴۰٪</strong> موارد؛ ناشی از آسیب حاد بافت و پارانشیم کلیه.</li>
+            <li><strong>۳. عوامل پس‌کلیوی (<bdi dir="ltr">Post-Renal</bdi> — با منشأ بعد از کلیه):</strong> <strong>۵٪</strong> موارد؛ ناشی از انسداد جریان خروج ادرار.</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Anatomical & Proportion Explorer -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">کاوشگر آناتومیک و سهم اتیولوژی‌های <bdi dir="ltr">AKI</bdi></h3>
+            <span class="chip" data-status="info">روی هر گروه کلیک کنید</span>
+          </div>
+
+          <div class="seg-controls" role="group" aria-label="انتخاب گروه اتیولوژی AKI">
+            <button type="button" class="seg-btn is-selected" data-aki-cat="pre" onclick="selectAkiCategory('pre')">پیش‌کلیوی (<bdi dir="ltr">55–60%</bdi>)</button>
+            <button type="button" class="seg-btn" data-aki-cat="intra" onclick="selectAkiCategory('intra')">داخل‌کلیوی (<bdi dir="ltr">35–40%</bdi>)</button>
+            <button type="button" class="seg-btn" data-aki-cat="post" onclick="selectAkiCategory('post')">پس‌کلیوی (<bdi dir="ltr">5%</bdi>)</button>
+          </div>
+
+          <div class="split-interactive">
+            <!-- SVG Schematic + Distribution Bar -->
+            <div class="svg-box">
+              <svg viewBox="0 0 420 260" width="100%" height="auto" role="img" aria-label="شماتیک محل آناتومیک سه دسته اتیولوژی AKI">
+                <defs>
+                  <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                  </marker>
+                </defs>
+                <!-- Title inside SVG -->
+                <text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">مسیر خون‌رسانی تا تخلیه ادرار و سهم هر دسته</text>
+
+                <!-- Proportion Stacked Bar -->
+                <rect x="20" y="34" width="220" height="18" rx="4" fill="var(--data-1)" opacity="0.9"></rect>
+                <rect x="242" y="34" width="138" height="18" rx="4" fill="var(--data-3)" opacity="0.88"></rect>
+                <rect x="382" y="34" width="18" height="18" rx="4" fill="var(--data-4)" opacity="0.9"></rect>
+                <text x="130" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">پیش‌کلیوی ۵۵-۶۰٪</text>
+                <text x="311" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">داخل‌کلیوی ۳۵-۴۰٪</text>
+                <text x="391" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">۵٪</text>
+
+                <!-- 1. Pre-renal Zone (Vascular Inflow) -->
+                <g id="svg-zone-pre" style="cursor: pointer;" onclick="selectAkiCategory('pre')">
+                  <rect id="svg-box-pre" x="18" y="88" width="118" height="150" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"></rect>
+                  <path d="M35 160 C55 160, 62 140, 82 140 L118 140" fill="none" stroke="var(--data-1)" stroke-width="6" stroke-linecap="round"></path>
+                  <path d="M82 140 C95 140, 100 180, 118 180" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 3"></path>
+                  <text x="77" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">۱. پیش‌کلیوی</text>
+                  <text x="77" y="210" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">پرفیوژن و فشار</text>
+                  <text x="77" y="225" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">شریانچه آوران/وابران</text>
+                </g>
+
+                <!-- Arrow 1 -> 2 -->
+                <path d="M138 163 L152 163" stroke="var(--outline)" stroke-width="2" marker-end="url(#arrow-head)"></path>
+
+                <!-- 2. Intra-renal Zone (Glomerulus & Tubules) -->
+                <g id="svg-zone-intra" style="cursor: pointer;" onclick="selectAkiCategory('intra')">
+                  <rect id="svg-box-intra" x="154" y="88" width="122" height="150" rx="10" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <circle cx="195" cy="145" r="18" fill="var(--surface-container)" stroke="var(--data-3)" stroke-width="3"></circle>
+                  <path d="M213 145 C235 145, 225 182, 248 182 L264 182" fill="none" stroke="var(--data-3)" stroke-width="4.5" stroke-linecap="round"></path>
+                  <text x="215" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">۲. داخل‌کلیوی</text>
+                  <text x="215" y="210" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">گلومرول، توبول،</text>
+                  <text x="215" y="225" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">اینترستیشیوم و عروق</text>
+                </g>
+
+                <!-- Arrow 2 -> 3 -->
+                <path d="M278 163 L292 163" stroke="var(--outline)" stroke-width="2" marker-end="url(#arrow-head)"></path>
+
+                <!-- 3. Post-renal Zone (Ureter & Bladder) -->
+                <g id="svg-zone-post" style="cursor: pointer;" onclick="selectAkiCategory('post')">
+                  <rect id="svg-box-post" x="294" y="88" width="108" height="150" rx="10" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                  <path d="M348 126 L348 152" stroke="var(--data-4)" stroke-width="4" stroke-linecap="round"></path>
+                  <ellipse cx="348" cy="168" rx="22" ry="15" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="2.5"></ellipse>
+                  <path d="M348 183 L348 196" stroke="var(--error)" stroke-width="4" stroke-linecap="round"></path>
+                  <text x="348" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">۳. پس‌کلیوی</text>
+                  <text x="348" y="210" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">لگنچه، حالب،</text>
+                  <text x="348" y="225" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">مثانه و پیشابراه</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Dynamic Explanation Box -->
+            <div class="detail-box" id="aki-cat-detail">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-2">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: پاتوفیزیولوژی سه‌گانه و جدول افتراق آزمایشگاهی (<bdi dir="ltr">FENa</bdi> و رسوب ادرار)</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>۱. پاتوفیزیولوژی آزوتمی پیش‌کلیوی (<bdi dir="ltr">Prerenal Azotemia</bdi>)</h4>
+              <p>
+                در افت حجم مؤثر در گردش (خونریزی، سوختگی، اسهال و استفراغ، نارسایی قلبی یا کبدی)، کلیه برای حفظ فشار هیدروستاتیک گلومرولی از دو مکانیسم خودتنظیمی استفاده می‌کند: گشاد کردن شریانچه آوران با پروستاگلاندین‌ها و تنگ کردن شریانچه وابران با آنژیوتانسین II. داروهای <bdi dir="ltr">NSAIDs</bdi> با مهار پروستاگلاندین‌ها و <bdi dir="ltr">ACEi / ARB</bdi> با مهار تنگ‌شدن شریانچه وابران این سازوکار را مختل می‌کنند. حتی در افراد سالم، خودتنظیمی کلیوی وقتی فشار سیستولیک به زیر <bdi dir="ltr">80 mmHg</bdi> سقوط کند از کار می‌افتد. همچنین <strong>سندرم کاردیورنال نوع ۱</strong> (افزایش فشار ورید مرکزی و کلیوی همراه با افت برون‌ده قلبی) و <strong>سندرم هپاتورنال</strong> (نوع ۱ پیش‌رونده حاد و نوع ۲ با آسیت مقاوم) از اشکال بالینی مهم پیش‌کلیوی هستند.
+              </p>
+            </div>
+            <div>
+              <h4>۲. طبقه‌بندی تشریحی آسیب داخل‌کلیوی (<bdi dir="ltr">Intrinsic AKI</bdi>)</h4>
+              <p>
+                سه علت عمده آسیب ذاتی شامل <strong>سپسیس، ایسکمی و نفروتوکسین‌ها</strong> هستند. امروزه به جای نکروز حاد توبولی (<bdi dir="ltr">ATN</bdi>) بیشتر از اصطلاح دقیق‌تر <strong>آسیب حاد توبولی (<bdi dir="ltr">ATI</bdi>)</strong> استفاده می‌شود، زیرا در بیوپسی موارد سپسیس و ایسکمی اغلب التهاب، آپوپتوز و اختلال جریان موضعی بدون نکروز وسیع دیده می‌شود. نفروتوکسین‌ها شامل <strong>عوامل اگزوژن</strong> (ماده حاجب یددار، آمینوگلیکوزیدها، سیس‌پلاتین، آمفوتریسین B، مهارکننده‌های پمپ پروتون <bdi dir="ltr">PPI</bdi>، <bdi dir="ltr">NSAIDs</bdi> و مهارکننده‌های چک‌پوینت ایمنی مثل نیولوماب و پمبرولیزوماب) و <strong>عوامل اندوژن</strong> (میوگلوبین در رابدومیولیز، هموگلوبین در همولیز، زنجیره سبک در میلوم مولتیپل، و کریستال‌های اسید اوریک یا اگزالات کلسیم) هستند. در <strong>نفریت توبولواینترستیشیال آلرژیک حاد (<bdi dir="ltr">ATIN</bdi>)</strong> ناشی از آنتی‌بیوتیک‌ها (پنی‌سیلین‌ها، سفالوسپورین‌ها، کینولون‌ها) یا <bdi dir="ltr">CPI</bdi>ها، ممکن است تب، راش، ائوزینوفیلی، پیوری و کست <bdi dir="ltr">WBC</bdi> رخ دهد.
+              </p>
+            </div>
+            <div>
+              <h4>۳. نکات کلیدی انسداد پس‌کلیوی (<bdi dir="ltr">Postrenal AKI</bdi>)</h4>
+              <p>
+                برای بروز <bdi dir="ltr">AKI</bdi> در فرد دارای دو کلیه سالم، انسداد باید هر دو حالب یا خروجی مثانه را درگیر کند (مانند هیپرپلازی خوش‌خیم پروستات، سرطان پروستات، مثانه نوروژنیک، مصرف داروهای آنتی‌کولینرژیک یا انسداد سوند ادراری). <strong>تله تشخیصی مهم:</strong> برون‌ده ادراری نرمال یا حتی پلی‌اوری، انسداد نسبی را رد نمی‌کند؛ زیرا <bdi dir="ltr">GFR</bdi> حدود صد برابر جریان ادرار است و آسیب توبولی ناشی از فشار معکوس، قدرت تغلیظ ادرار را مختل می‌کند.
+              </p>
+            </div>
+            <div>
+              <h4>۴. جدول آزمایشگاهی افتراق سه دسته <bdi dir="ltr">AKI</bdi> (برگرفته از <bdi dir="ltr">Harrison Table 319-1 &amp; 321-2</bdi>)</h4>
+              <div class="table-wrap">
+                <table class="clinical-table">
+                  <thead>
+                    <tr>
+                      <th>شاخص تشخیصی</th>
+                      <th>پیش‌کلیوی (<bdi dir="ltr">Prerenal</bdi>)</th>
+                      <th>داخل‌کلیوی (<bdi dir="ltr">Intrinsic / ATN</bdi>)</th>
+                      <th>پس‌کلیوی (<bdi dir="ltr">Postrenal</bdi>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>حجم ادرار</td>
+                      <td>معمولاً اولیگوری (<bdi dir="ltr">&lt; 500 mL/d</bdi>)</td>
+                      <td>اولیگوری، نرمال یا پلی‌اوری</td>
+                      <td>آنوری، نوسانی یا پلی‌اوری در انسداد نسبی</td>
+                    </tr>
+                    <tr>
+                      <td>نسبت <bdi dir="ltr">BUN / Creatinine</bdi></td>
+                      <td class="mono-num"><bdi dir="ltr">&gt; 20 : 1</bdi> (بازجذب اوره با ADH)</td>
+                      <td class="mono-num"><bdi dir="ltr">10–15 : 1</bdi></td>
+                      <td>ابتدا بالا، در ادامه مشابه داخل‌کلیوی</td>
+                    </tr>
+                    <tr>
+                      <td>کسر دفعی سدیم (<bdi dir="ltr">FENa</bdi>)</td>
+                      <td class="mono-num"><bdi dir="ltr">≤ 1%</bdi></td>
+                      <td class="mono-num"><bdi dir="ltr">&gt; 1% (1–3%)</bdi> *استثنا: سپسیس اولیه، کنتراست، رابدومیولیز</td>
+                      <td>در مراحل اولیه پایین، در مراحل دیررس بالا</td>
+                    </tr>
+                    <tr>
+                      <td>سدیم ادرار (<bdi dir="ltr">UNa</bdi>)</td>
+                      <td class="mono-num"><bdi dir="ltr">≤ 10 mEq/L</bdi></td>
+                      <td class="mono-num"><bdi dir="ltr">&gt; 20–40 mEq/L</bdi></td>
+                      <td>متغیر</td>
+                    </tr>
+                    <tr>
+                      <td>اسمولالیته / وزن مخصوص</td>
+                      <td class="mono-num"><bdi dir="ltr">&gt; 500 mOsm/kg</bdi> · <bdi dir="ltr">SG &gt; 1.018</bdi></td>
+                      <td class="mono-num"><bdi dir="ltr">~300 mOsm/kg</bdi> (ایزواسموتیک)</td>
+                      <td>کاهش قدرت تغلیظ در انسداد مزمن</td>
+                    </tr>
+                    <tr>
+                      <td>رسوب میکروسکوپی ادرار</td>
+                      <td>کست‌های هیالن، ادرار اسیدی تغلیظ‌شده</td>
+                      <td>کست گرانولار قهوه‌ای گِلی (ATN)، کست RBC (GN)، کست WBC و ائوزینوفیل (AIN)</td>
+                      <td>اغلب نرمال یا هماچوری/کریستال/لخته</td>
+                    </tr>
+                    <tr>
+                      <td>تصویربرداری و سرنخ خاص</td>
+                      <td>پاسخ سریع به اصلاح همودینامیک</td>
+                      <td>افزایش CK در رابدومیولیز، هیپرفسفاتمی/هیپراوریسمی در لیز تومور</td>
+                      <td>هیدرونفروز در سونوگرافی، توده یا سنگ در CT</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Interactive Clinical Calculator: FENa & KDIGO Staging -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">محاسبه‌گر بالینی <bdi dir="ltr">FENa</bdi> و مرحله‌بندی <bdi dir="ltr">KDIGO AKI</bdi></h3>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-ghost" onclick="loadAkiPreset('prerenal')">سناریو ۱: کم‌آبی / NSAID</button>
+              <button type="button" class="btn btn-ghost" onclick="loadAkiPreset('atn')">سناریو ۲: سپسیس / ATN</button>
+              <button type="button" class="btn btn-ghost" onclick="loadAkiPreset('severe')">سناریو ۳: AKI شدید مرحله ۳</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="calc-base-cr" class="field-label">کراتینین پایه (<bdi dir="ltr">mg/dL</bdi>)</label>
+              <input type="number" id="calc-base-cr" class="field-input mono-num" value="1.0" step="0.1" min="0.3" max="10" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-curr-cr" class="field-label">کراتینین فعلی (<bdi dir="ltr">mg/dL</bdi>)</label>
+              <input type="number" id="calc-curr-cr" class="field-input mono-num" value="1.8" step="0.1" min="0.3" max="20" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-bun" class="field-label">اوره خون <bdi dir="ltr">BUN (mg/dL)</bdi></label>
+              <input type="number" id="calc-bun" class="field-input mono-num" value="44" step="1" min="5" max="200" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-una" class="field-label">سدیم ادرار <bdi dir="ltr">UNa (mEq/L)</bdi></label>
+              <input type="number" id="calc-una" class="field-input mono-num" value="12" step="1" min="1" max="200" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-pna" class="field-label">سدیم سرم <bdi dir="ltr">PNa (mEq/L)</bdi></label>
+              <input type="number" id="calc-pna" class="field-input mono-num" value="138" step="1" min="100" max="170" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-ucr" class="field-label">کراتینین ادرار <bdi dir="ltr">UCr (mg/dL)</bdi></label>
+              <input type="number" id="calc-ucr" class="field-input mono-num" value="140" step="5" min="5" max="400" oninput="updateAkiCalculator()">
+            </div>
+            <div class="field-group">
+              <label for="calc-uo" class="field-label">برون‌ده ادراری (<bdi dir="ltr">mL/kg/h</bdi>)</label>
+              <input type="number" id="calc-uo" class="field-input mono-num" value="0.4" step="0.1" min="0" max="5" oninput="updateAkiCalculator()">
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="margin-top: var(--space-md);" id="aki-calc-results">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">فرمول محاسبه‌شده: <bdi dir="ltr">FENa (%) = (UNa × PCr) / (PNa × UCr) × 100</bdi></span>
+          <a href="#step-3" class="next-link">گام بعدی: مراحل چهارگانه نارسایی حاد کلیه ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <section id="step-3" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۳ · سیر زمانی صدمه حاد</div>
+            <h2 class="chapter-heading">نارسایی حاد کلیه در چهار فاز پیاپی از آسیب تا بهبودی طی می‌شود</h2>
+            <p class="chapter-sub">بر پایه اسلاید ۱۲؛ شناخت هر فاز برای پیش‌بینی خطرات بالینی (از احتباس مایع و پتاسیم تا دهیدراتاسیون فاز دیورز) حیاتی است.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="3" onclick="toggleStepDone(3)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۳</span>
+          </button>
+        </div>
+
+        <!-- Interactive 4-Phase AKI Timeline -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">خط زمانی تعاملی چهار مرحله <bdi dir="ltr">AKI</bdi></h3>
+            <span class="chip" data-status="info">مطابق اسلاید ۱۲</span>
+          </div>
+
+          <div class="seg-controls" role="group" aria-label="انتخاب مرحله نارسایی حاد کلیه">
+            <button type="button" class="seg-btn is-selected" data-phase="1" onclick="selectAkiPhase(1)">۱. مرحله شروع (۱–۲ ساعت تا ۱–۲ روز)</button>
+            <button type="button" class="seg-btn" data-phase="2" onclick="selectAkiPhase(2)">۲. مرحله اولیگوری (۲ تا ۳۰ روز)</button>
+            <button type="button" class="seg-btn" data-phase="3" onclick="selectAkiPhase(3)">۳. مرحله دیورز (چند هفته تا ۲ ماه)</button>
+            <button type="button" class="seg-btn" data-phase="4" onclick="selectAkiPhase(4)">۴. مرحله بهبودی (۳ تا ۱۲ ماه)</button>
+          </div>
+
+          <div class="split-interactive">
+            <div class="svg-box">
+              <svg viewBox="0 0 420 220" width="100%" height="auto" role="img" aria-label="نمودار تغییرات برون‌ده ادراری و کراتینین در چهار مرحله نارسایی حاد کلیه">
+                <text x="210" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">روند برون‌ده ادراری (سبز/آبی) و کراتینین سرم (قرمز) در ۴ فاز</text>
+                <!-- Target Urine Output Range Band (Treatment 5) -->
+                <rect class="range-band" x="30" y="88" width="370" height="36"></rect>
+                <text x="394" y="102" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--secondary)">محدوده برون‌ده ادراری طبیعی</text>
+
+                <!-- Horizontal gridlines -->
+                <line x1="30" y1="55" x2="400" y2="55" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="30" y1="106" x2="400" y2="106" stroke="var(--outline-variant)" stroke-width="1"></line>
+                <line x1="30" y1="165" x2="400" y2="165" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+                <!-- Phase Columns Highlight -->
+                <rect id="phase-band-1" x="30" y="32" width="70" height="145" rx="4" fill="var(--primary)" opacity="0.12"></rect>
+                <rect id="phase-band-2" x="100" y="32" width="110" height="145" rx="4" fill="var(--primary)" opacity="0"></rect>
+                <rect id="phase-band-3" x="210" y="32" width="100" height="145" rx="4" fill="var(--primary)" opacity="0"></rect>
+                <rect id="phase-band-4" x="310" y="32" width="90" height="145" rx="4" fill="var(--primary)" opacity="0"></rect>
+
+                <!-- Urine Output Curve -->
+                <path d="M35 106 C65 108, 85 152, 115 158 C145 162, 185 158, 208 148 C235 120, 245 48, 275 56 C295 62, 315 98, 345 104 L395 106" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round"></path>
+
+                <!-- Creatinine Curve -->
+                <path d="M35 154 C68 150, 92 108, 125 68 C160 44, 195 44, 222 58 C252 75, 285 120, 325 144 L395 152" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round"></path>
+
+                <!-- Direct Labels -->
+                <text x="275" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-1)">اوج دیورز</text>
+                <text x="160" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--error)">اوج BUN و کراتینین</text>
+                <text x="155" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-1)">اولیگوری</text>
+
+                <!-- Phase X-Axis Labels -->
+                <text x="65" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">۱. شروع</text>
+                <text x="155" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">۲. اولیگوری</text>
+                <text x="260" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">۳. دیورز</text>
+                <text x="355" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--on-surface)">۴. بهبودی</text>
+              </svg>
+            </div>
+            <div class="detail-box" id="aki-phase-detail">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-3">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: مقایسه <bdi dir="ltr">RIFLE</bdi>، <bdi dir="ltr">AKIN</bdi> و <bdi dir="ltr">KDIGO</bdi>، دیورز پس از رفع انسداد و ترمیم ناسازگار</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>مقایسه سیستم‌های استاندارد مرحله‌بندی <bdi dir="ltr">AKI</bdi> (سسیل ۲۰۲۲)</h4>
+              <div class="table-wrap">
+                <table class="clinical-table">
+                  <thead>
+                    <tr>
+                      <th>طبقه / مرحله</th>
+                      <th>معیار کراتینین (<bdi dir="ltr">AKIN / KDIGO</bdi>)</th>
+                      <th>معیار برون‌ده ادراری</th>
+                      <th>معادل <bdi dir="ltr">RIFLE</bdi> (۲۰۰۴)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>مرحله ۱</strong></td>
+                      <td class="mono-num"><bdi dir="ltr">1.5–1.9×</bdi> پایه یا افزایش <bdi dir="ltr">≥ 0.3 mg/dL</bdi> طی ۴۸ ساعت</td>
+                      <td class="mono-num"><bdi dir="ltr">&lt; 0.5 mL/kg/h</bdi> به مدت ۶–۱۲ ساعت</td>
+                      <td><bdi dir="ltr">Risk</bdi> (افت GFR &gt; ۲۵٪ طی ۷ روز)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>مرحله ۲</strong></td>
+                      <td class="mono-num"><bdi dir="ltr">2.0–2.9×</bdi> پایه</td>
+                      <td class="mono-num"><bdi dir="ltr">&lt; 0.5 mL/kg/h</bdi> به مدت <bdi dir="ltr">≥ 12</bdi> ساعت</td>
+                      <td><bdi dir="ltr">Injury</bdi> (افت GFR &gt; ۵۰٪)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>مرحله ۳</strong></td>
+                      <td class="mono-num"><bdi dir="ltr">≥ 3.0×</bdi> پایه یا <bdi dir="ltr">SCr ≥ 4.0 mg/dL</bdi> (یا شروع RRT)</td>
+                      <td class="mono-num"><bdi dir="ltr">&lt; 0.3 mL/kg/h</bdi> برای <bdi dir="ltr">≥ 24h</bdi> یا آنوری <bdi dir="ltr">≥ 12h</bdi></td>
+                      <td><bdi dir="ltr">Failure</bdi> (Loss &gt; ۴ هفته؛ ESRD &gt; ۳ ماه)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h4>پدیده دیورز پس از رفع انسداد (<bdi dir="ltr">Postobstructive Diuresis</bdi>)</h4>
+              <p>
+                در بیماران مبتلا به انسداد کامل دوطرفه پس از برطرف شدن انسداد، افزایش شدید حجم ادرار رخ می‌دهد. بخشی از این دیورز فیزیولوژیک است (دفع آب و سدیم انباشته‌شده)، اما نقص عملکرد توبولی در تغلیظ ادرار می‌تواند باعث دهیدراتاسیون شدید و هیپوتانسیون شود؛ ازاین‌رو جایگزینی حساب‌شده مایعات برای پیشگیری از دیورز تداوم‌یافته یاتروژنیک یا کم‌آبی ضروری است.
+              </p>
+            </div>
+            <div>
+              <h4>ترمیم کلیوی در مقابل ترمیم ناسازگار (<bdi dir="ltr">Maladaptive Repair</bdi>)</h4>
+              <p>
+                اگر عملکرد پایه کلیه سالم بوده باشد، کلیه حتی پس از <bdi dir="ltr">AKI</bdi> شدید نیازمند دیالیز توانایی بالایی در بازسازی اپیتلیوم توبولی دارد. اما به‌ویژه وقتی <bdi dir="ltr">AKI</bdi> روی بستر <bdi dir="ltr">CKD</bdi> قبلی رخ دهد، فرآیندهای ترمیم ناسازگار باعث فیبروز بینابینی و پیشرفت شتاب‌یافته به سمت <bdi dir="ltr">CKD</bdi> یا وابستگی دائمی به دیالیز می‌شود.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">نکته کلیدی: در فاز اولیگوری خطر اضافه بار مایع و در فاز دیورز خطر کم‌آبی و افت پتاسیم/سدیم غالب است.</span>
+          <a href="#step-4" class="next-link">گام بعدی: تظاهرات بالینی <bdi dir="ltr">AKI</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4 ==================== -->
+      <section id="step-4" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۴ · علائم و نشانه‌های بالینی حاد</div>
+            <h2 class="chapter-heading">اختلال هم‌زمان آب، الکترولیت، اسید-باز و سمیت اورمیک در تمام دستگاه‌ها</h2>
+            <p class="chapter-sub">بر پایه اسلاید ۱۳؛ بیمار به‌شدت مریض و بی‌حال به نظر می‌رسد و علائم بالینی و آزمایشگاهی متعددی بروز می‌کند.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="4" onclick="toggleStepDone(4)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۴</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">تظاهرات بالینی و آزمایشگاهی نارسایی حاد کلیه</h3>
+            <span class="chip" data-status="alert">مطابق اسلاید ۱۳</span>
+          </div>
+          <div class="card-grid">
+            <div class="info-tile">
+              <h4>علائم عمومی و عصبی</h4>
+              <ul class="clean-list">
+                <li>اختلال در تمام دستگاه‌های بدن؛ بیمار به‌شدت مریض و بی‌حال</li>
+                <li>خشکی پوست و غشاهای مخاطی به علت دهیدراتاسیون</li>
+                <li>علائم عصبی ناشی از آنسفالوپاتی اورمیک: خواب‌آلودگی، سردرد، انقباضات عضلانی و تشنج</li>
+              </ul>
+            </div>
+            <div class="info-tile">
+              <h4>علائم گوارشی و قلبی-عروقی</h4>
+              <ul class="clean-list">
+                <li>علائم گوارشی (تهوع، استفراغ، بی‌اشتهایی)</li>
+                <li>ادم اندام‌ها</li>
+                <li>نارسایی احتقانی قلب (<bdi dir="ltr">CHF</bdi>) و افزایش فشار خون (به‌ویژه در فاز اولیگوری)</li>
+              </ul>
+            </div>
+            <div class="info-tile">
+              <h4>یافته‌های آزمایشگاهی کلیدی</h4>
+              <ul class="clean-list">
+                <li>افزایش <bdi dir="ltr">BUN</bdi> و کراتینین سرم</li>
+                <li><strong>هیپرکالمی</strong> (افزایش پتاسیم خون)</li>
+                <li><strong>اسیدوز متابولیک</strong></li>
+                <li><strong>کم‌خونی</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-4">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: مکانیسم هیپرکالمی، اسیدوز متابولیک و سموم اورمیک در <bdi dir="ltr">AKI</bdi></span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>چرا هیپرکالمی در <bdi dir="ltr">AKI</bdi> اولیگوریک شایع و در غیر اولیگوریک نادر است؟</h4>
+              <p>
+                دفع پتاسیم در مجرای جمع‌کننده قشری وابسته به تحویل کافی نمک (<bdi dir="ltr">NaCl</bdi>) و آب به نفرون دیستال است. در <bdi dir="ltr">AKI</bdi> اولیگوریک، تحویل دیستال سدیم و حجم به‌شدت افت می‌کند و ترشح پتاسیم متوقف می‌شود؛ درحالی‌که در شکل غیر اولیگوریک تحویل دیستال معمولاً برای دفع پتاسیم کافی باقی می‌ماند.
+              </p>
+            </div>
+            <div>
+              <h4>ارزیابی اسیدوز متابولیک (الگوریتم سسیل <bdi dir="ltr">Fig. 25.6</bdi>)</h4>
+              <p>
+                در مواجهه با کاهش بی‌کربنات سرم (<bdi dir="ltr">↓ HCO₃⁻</bdi>)، ابتدا با <bdi dir="ltr">ABG</bdi> آلکالوز تنفسی مزمن رد می‌شود و سپس <strong>آنیون گپ سرم</strong> محاسبه می‌گردد. اسیدوز ناشی از نارسایی کلیه (اسیدوز اورمیک) به علت تجمع آنیون‌های اسیدی غیرفرار (سولفات، فسفات و اسیدهای آلی) در دسته <strong>اسیدوز متابولیک با آنیون گپ بالا (<bdi dir="ltr">High Anion Gap</bdi>)</strong> قرار می‌گیرد (مشابه لاکتیک اسیدوز و کتواسیدوز).
+              </p>
+            </div>
+            <div>
+              <h4>پاتوژنز سندرم اورمی</h4>
+              <p>
+                همبستگی غلظت <bdi dir="ltr">BUN</bdi> با شدت علائم اورمیک میان بیماران بسیار متغیر است؛ بااین‌حال در سطوح پایین‌تر از <bdi dir="ltr">100 mg/dL</bdi> سمیت عصبی شدید نادرتر است. علاوه بر اثرات سمی مستقیم و غیرمستقیم اوره، تجمع هورمون پاراتیروئید (<bdi dir="ltr">PTH</bdi>)، محصولات نهایی گلیکاسیون پیشرفته و «مولکول‌های میانی» (<bdi dir="ltr">Middle Molecules</bdi>) در بروز آنسفالوپاتی اورمیک و اختلال خون‌ریزی‌دهنده نقش دارند.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">تجمع سریع پتاسیم و بار حجمی در فاز اولیگوری مهم‌ترین تهدیدهای حاد جان بیمار هستند.</span>
+          <a href="#step-5" class="next-link">گام بعدی: راهکارهای پیشگیری از <bdi dir="ltr">AKI</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 5 ==================== -->
+      <section id="step-5" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۵ · محافظت از کلیه در معرض خطر</div>
+            <h2 class="chapter-heading">پایش منظم عملکرد کلیه و هیدراتاسیون دقیق، سد اصلی برابر <bdi dir="ltr">AKI</bdi> بیمارستانی است</h2>
+            <p class="chapter-sub">بر پایه اسلاید ۱۴؛ بسیاری از موارد صدمه کلیوی حاد با پایش داروها، مایع‌درمانی پیش از جراحی/کنتراست و اصلاح سریع شوک قابل پیشگیری‌اند.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="5" onclick="toggleStepDone(5)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۵</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">هفت محور پیشگیری از نارسایی حاد کلیه</h3>
+            <span class="chip">مطابق اسلاید ۱۴</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>پایش داروهای نفروتوکسیک:</strong> کنترل <bdi dir="ltr">BUN</bdi> و کراتینین <strong>حداقل هفته‌ای دوبار</strong> در صورت مصرف داروهایی نظیر جنتامایسین، توبرامایسین، آمفوتریسین B، ونکومایسین، آمیکاسین، سیکلوسپورین و <bdi dir="ltr">NSAIDs</bdi>.</li>
+            <li><strong>کنترل هیدراتاسیون:</strong> ارزیابی و حفظ وضعیت هیدراتاسیون بیمار قبل، حین و بعد از اعمال جراحی و تزریق ماده حاجب.</li>
+            <li><strong>مدیریت شوک و افت فشار:</strong> پیشگیری و درمان سریع هیپوتانسیون و شوک.</li>
+            <li><strong>پایش پس از عمل:</strong> اندازه‌گیری دقیق فشار خون و برون‌ده ادراری بعد از اعمال جراحی.</li>
+            <li><strong>کنترل عفونت و فشار خون بالا:</strong> درمان سریع هیپرتانسیون و عفونت‌های آسیب‌رسان به کلیه.</li>
+            <li><strong>مراقبت از سوند ادراری:</strong> مراقبت دقیق و رعایت اصول استریل در بیماران دارای کاتتر ادراری (پیشگیری از عفونت و انسداد).</li>
+            <li><strong>ترانسفوزیون ایمن:</strong> انجام ترانسفوزیون خون مناسب برای جلوگیری از واکنش همولیتیک و آسیب توبولی.</li>
+          </ul>
+        </div>
+
+        <details class="more-info" data-info-id="info-5">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: همودینامیک هدف، پیشگیری از نفروپاتی کنتراست و پرهیز از دوپامین دوز پایین</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>حفظ فشار شریانی متوسط و پرهیز از دوپامین دوز کلیوی</h4>
+              <p>
+                در بیماران پرخطر و سپتیک، هدف‌گذاری برای حفظ فشار شریانی متوسط (<bdi dir="ltr">MAP &gt; 65 mmHg</bdi>) با احیای حجم و استفاده سنجیده از وازوپرسورها ضروری است. بر خلاف باور قدیمی، کارآزمایی‌های بالینی نشان داده‌اند که <strong>دوپامین با دوز پایین</strong> در <bdi dir="ltr">AKI</bdi> داخل‌کلیوی هیچ سودی برای پیشگیری یا درمان ندارد و به علت خطر آریتمی و ایسکمی روده، مضرات آن بر فوایدش می‌چربد.
+              </p>
+            </div>
+            <div>
+              <h4>پروتکل تزریق ماده حاجب و داروهای محافظ</h4>
+              <p>
+                در بیماران مستعد (به‌ویژه <bdi dir="ltr">CKD</bdi> و نفروپاتی دیابتی)، باید تا حد امکان از کنتراست داخل‌وریدی یا شریانی پرهیز کرد. در موارد ناگزیر: جلوگیری از هیپوولمی هنگام تزریق، به حداقل رساندن دوز کنتراست، و انتخاب مواد حاجب با کمترین نفروتوکسیسیتی الزامی است (سودمندی محلول‌های بی‌کربنات سدیم یا <bdi dir="ltr">N</bdi>-استیل‌سیستئین نسبت به گذشته محدودتر ارزیابی می‌شود). همچنین مطالعات جدید نشان داده‌اند که مهارکننده‌های <bdi dir="ltr">SGLT-2</bdi> در بیماران دیابتی نه‌تنها خطر <bdi dir="ltr">AKI</bdi> را افزایش نمی‌دهند بلکه اثر محافظتی دارند.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">حذف داروهای نفروتوکسیک و تنظیم دوز داروها اولین گام در مواجهه با آسیب حاد است.</span>
+          <a href="#step-6" class="next-link">گام بعدی: تدابیر طبی و تغذیه‌ای در <bdi dir="ltr">AKI</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 6 ==================== -->
+      <section id="step-6" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۶ · درمان دارویی، دیالیز و تغذیه در <bdi dir="ltr">AKI</bdi></div>
+            <h2 class="chapter-heading">مدیریت اورژانسی هیپرکالمی، اسیدوز و تنظیم دقیق دریافت مایع و پروتئین</h2>
+            <p class="chapter-sub">بر پایه اسلایدهای ۱۵ و ۱۶؛ ترکیب درمان علت زمینه‌ای، کنترل پتاسیم خون، تنظیم مایع ورودی و حمایت تغذیه‌ای متناسب با هر فاز.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="6" onclick="toggleStepDone(6)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۶</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">تدابیر طبی و درمان تغذیه‌ای در <bdi dir="ltr">AKI</bdi></h3>
+            <span class="chip" data-status="ok">مطابق اسلاید ۱۵ و ۱۶</span>
+          </div>
+          <div class="card-grid">
+            <div class="info-tile">
+              <h4>تدابیر طبی (اسلاید ۱۵)</h4>
+              <ul class="clean-list">
+                <li>رفع کردن علت زمینه‌ای</li>
+                <li>حفظ تعادل مایع و اجتناب از مصرف زیاد مایع در صورت ادم</li>
+                <li>تجویز رزین‌های دفع‌کننده پتاسیم (<strong>کی‌اگزالات</strong>) در هیپرکالمی</li>
+                <li><strong>دکستروز ۵۰٪ داخل وریدی، انسولین و کلسیم</strong> جهت کشیدن پتاسیم به داخل سلول و حفاظت قلب</li>
+                <li>دیالیز اورژانسی (در موارد مقاوم یا تهدیدکننده حیات)</li>
+                <li>دیورتیک‌درمانی</li>
+                <li>تزریق بی‌کربنات سدیم در صورت اسیدوز</li>
+              </ul>
+            </div>
+            <div class="info-tile">
+              <h4>درمان تغذیه‌ای (اسلاید ۱۶)</h4>
+              <ul class="clean-list">
+                <li>محدودیت مصرف مایعات در صورت ادم</li>
+                <li>رژیم <strong>پر کربوهیدرات</strong> (جلوگیری از کاتابولیسم پروتئین)</li>
+                <li>محدودیت <strong>پتاسیم و فسفر</strong></li>
+                <li>رژیم <strong>پر پروتئین و پر کالری</strong> در مرحله دیورز و بهبودی</li>
+              </ul>
+            </div>
+          </div>
+          <div class="formula-callout">
+            <div>
+              <strong>فرمول میزان دریافت مایعات در شبانه‌روز (اسلاید ۱۶):</strong>
+              <div style="font-size: 0.9rem;">مجموع برون‌ده ادراری و سایر دفع‌های اندازه‌گیری‌شده به علاوه ۵۰۰ میلی‌لیتر جهت جایگزینی دفع نامحسوس.</div>
+            </div>
+            <span class="formula-expr" dir="ltr">Input = Output + 500 mL</span>
+          </div>
+        </div>
+
+        <!-- Interactive Fluid Balance & Hyperkalemia Protocol -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">محاسبه‌گر تعادل مایعات روزانه و نردبان اورژانس هیپرکالمی</h3>
+            <span class="chip" data-status="alert">ابزار بالینی</span>
+          </div>
+          <div class="split-interactive">
+            <div class="detail-box">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="fluid-urine-slider" class="field-label">برون‌ده ادرار ۲۴ ساعته (<bdi dir="ltr">mL</bdi>)</label>
+                  <input type="range" id="fluid-urine-slider" class="vitals-range" min="0" max="4000" step="50" value="350" oninput="syncFluidFromSlider(this.value)">
+                </div>
+                <div class="field-group">
+                  <label for="fluid-urine-num" class="field-label">مقدار دقیق ادرار (<bdi dir="ltr">mL</bdi>)</label>
+                  <input type="number" id="fluid-urine-num" class="field-input mono-num" min="0" max="8000" step="50" value="350" oninput="syncFluidFromNumber(this.value)">
+                </div>
+                <div class="field-group">
+                  <label for="fluid-other" class="field-label">سایر دفع‌های محسوس (درناژ/اسهال، <bdi dir="ltr">mL</bdi>)</label>
+                  <input type="number" id="fluid-other" class="field-input mono-num" min="0" max="4000" step="50" value="0" oninput="updateFluidOutput()">
+                </div>
+              </div>
+              <div class="status-card" id="fluid-result-card" data-status="info" style="margin-top: var(--space-md);">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="detail-box">
+              <h4 style="margin: 0 0 var(--space-sm) 0;">سه گام فوری در هیپرکالمی حاد (<bdi dir="ltr">Harrison Table 321-3</bdi>)</h4>
+              <ol class="clean-list" style="padding-inline-start: 1.2rem;">
+                <li><strong>تثبیت غشای میوکارد (فوری، ۱–۳ دقیقه):</strong> تزریق وریدی گلوکونات کلسیم یا کلرید کلسیم (<bdi dir="ltr">1 g</bdi>) در تغییرات <bdi dir="ltr">ECG</bdi>.</li>
+                <li><strong>شیفت پتاسیم به داخل سلول (۱۵–۳۰ دقیقه):</strong> انسولین رگولار + دکستروز ۵۰٪ داخل وریدی؛ به همراه بتا-آگونیست استنشاقی یا بی‌کربنات سدیم در اسیدوز.</li>
+                <li><strong>دفع قطعی پتاسیم از بدن:</strong> لوپ دیورتیک‌ها (در صورت پاسخ ادراری)، رزین‌ها و بایندرها (کی‌اگزالات، پاتیرومر، زیرکونیوم) و <strong>دیالیز اورژانسی</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-6">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: دوزاژ مداخلات <bdi dir="ltr">AKI</bdi>، رابدومیولیز/لیز تومور و اهداف پروتئین <bdi dir="ltr">KDIGO</bdi></span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>تنظیم جزئیات دارویی در <bdi dir="ltr">Harrison Table 321-3</bdi></h4>
+              <ul class="clean-list">
+                <li><strong>اسیدوز متابولیک:</strong> تجویز بی‌کربنات سدیم زمانی که <bdi dir="ltr">pH &lt; 7.2</bdi> باشد با هدف حفظ بی‌کربنات سرم بالای <bdi dir="ltr">15 mmol/L</bdi>؛ در موارد مقاوم، درمان جایگزین کلیوی (<bdi dir="ltr">RRT</bdi>).</li>
+                <li><strong>اضافه‌بار شدید حجم و ادم ریه:</strong> محدودیت آب و نمک؛ در ادم مقاوم می‌توان فوروزماید را به‌صورت بولوس <bdi dir="ltr">200 mg</bdi> و سپس انفوزیون وریدی <bdi dir="ltr">10–40 mg/h</bdi> (با یا بدون تیازید) تجویز کرد. توجه کنید افزایش برون‌ده ادراری با دیورتیک گرچه مدیریت مایع را آسان‌تر می‌کند اما سیر طبیعی ترمیم توبولی را تغییر نمی‌دهد.</li>
+                <li><strong>هیپرفسفاتمی و هیپوکلسمی:</strong> محدودیت فسفر رژیم و تجویز بایندرهای فسفر همراه غذا (کلسیم استات، سولامر هیدروکلراید)؛ کلسیم گلوکونات فقط در هیپوکلسمی علامت‌دار (پایش کلسیم یونیزه در هیپوآلبومینمی).</li>
+                <li><strong>رابدومیولیز و سندرم لیز تومور:</strong> در رابدومیولیز، احیای تهاجمی مایعات (گاه تا ۱۰ لیتر در روز) برای رسیدن به جریان ادرار <bdi dir="ltr">200–300 mL/h</bdi> و در نظر گرفتن دیورز قلیایی (۷۵ میلی‌مول بی‌کربنات سدیم در نرمال سالین نیم) با پایش دقیق هیپوکلسمی ضروری است. در لیز تومور، مایع‌درمانی تهاجمی + آلوپورینول یا راسبوریکاز تجویز می‌شود.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>توصیه تغذیه‌ای دقیق بر اساس <bdi dir="ltr">KDIGO</bdi></h4>
+              <p>
+                انرژی روزانه باید بین <bdi dir="ltr">20–30 kcal/kg/day</bdi> تأمین شود تا از کتواسیدوز گرسنگی و تشدید کاتابولیسم جلوگیری گردد. میزان پروتئین بر اساس شدت و نیاز به دیالیز متغیر است: <bdi dir="ltr">0.8–1.0 g/kg/day</bdi> در <bdi dir="ltr">AKI</bdi> غیرکاتابولیک بدون نیاز به دیالیز؛ <bdi dir="ltr">1.0–1.5 g/kg/day</bdi> در بیماران تحت همودیالیز؛ و تا سقف <bdi dir="ltr">1.7 g/kg/day</bdi> در بیماران هیپرکاتابولیک تحت <bdi dir="ltr">CRRT</bdi> (همراه با مکمل ریزمغذی‌ها و ویتامین‌های محلول در آب).
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">تنظیم دقیق دوز تمام داروها بر اساس کاهش فیلتراسیون و عدم تعادل پایدار کراتینین در AKI الزامی است.</span>
+          <a href="#step-7" class="next-link">گام بعدی: نارسایی مزمن کلیه و مراحل ۵ گانه <bdi dir="ltr">GFR</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 7 ==================== -->
+      <section id="step-7" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۷ · نارسایی مزمن کلیه (<bdi dir="ltr">CRF / CKD</bdi>)</div>
+            <h2 class="chapter-heading">تخریب پیشرونده و برگشت‌ناپذیر نفرون‌ها از دیابت و پرفشاری خون تا <bdi dir="ltr">ESRD</bdi></h2>
+            <p class="chapter-sub">بر پایه اسلایدهای ۱۷، ۱۸ و ۱۹؛ شناخت سهم علل زمینه‌ای و طبقه‌بندی پنج‌گانه پیشرفت بیماری بر مبنای <bdi dir="ltr">GFR</bdi>.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="7" onclick="toggleStepDone(7)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۷</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">تعریف، اتیولوژی و مسیر <bdi dir="ltr">ESRD</bdi></h3>
+            <span class="chip" data-status="warn">مطابق اسلاید ۱۷ و ۱۹</span>
+          </div>
+          <div class="split-interactive">
+            <div>
+              <p>
+                <strong>نارسایی مزمن کلیه (<bdi dir="ltr">CRF</bdi>)</strong> عبارت است از نارسایی پیشرفته و غیرقابل برگشت کلیه که با تخریب تدریجی به <strong>بیماری کلیوی مرحله آخر (<bdi dir="ltr">ESRD</bdi>)</strong> می‌انجامد.
+              </p>
+              <ul class="clean-list">
+                <li><strong>پاتوفیزیولوژی <bdi dir="ltr">ESRD</bdi> (اسلاید ۱۹):</strong> کاهش عملکرد کلیه ← تجمع فرآورده‌های نهایی متابولیسم پروتئین در خون ← بروز اورمی و تأثیر بر تمام دستگاه‌های بدن.</li>
+                <li><strong>عوامل تعیین‌کننده سرعت پیشرفت:</strong> میزان پیشرفت <bdi dir="ltr">ESRD</bdi> به <strong>دفع ادراری پروتئین</strong> و <strong>بالا بودن فشار خون</strong> بستگی دارد.</li>
+              </ul>
+            </div>
+            <!-- Etiology SVG Chart -->
+            <div class="svg-box">
+              <svg viewBox="0 0 380 215" width="100%" height="auto" role="img" aria-label="نمودار سهم علل اتیولوژی نارسایی مزمن کلیه">
+                <text x="190" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">سهم علل اصلی نارسایی مزمن کلیه (اسلاید ۱۷)</text>
+
+                <!-- Row 1: Diabetes 44% -->
+                <text x="368" y="54" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface)">دیابت شیرین</text>
+                <rect x="65" y="40" width="190" height="18" rx="3" fill="var(--surface-container)"></rect>
+                <rect x="65" y="40" width="176" height="18" rx="3" fill="var(--data-1)"></rect>
+                <text x="55" y="54" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--on-surface)">۴۴٪</text>
+
+                <!-- Row 2: HTN 28% -->
+                <text x="368" y="90" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface)">هیپرتانسیون و نفرواسکلروز</text>
+                <rect x="65" y="76" width="190" height="18" rx="3" fill="var(--surface-container)"></rect>
+                <rect x="65" y="76" width="112" height="18" rx="3" fill="var(--data-2)"></rect>
+                <text x="55" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--on-surface)">۲۸٪</text>
+
+                <!-- Row 3: GN 7% -->
+                <text x="368" y="126" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface)">گلومرولونفریت</text>
+                <rect x="65" y="112" width="190" height="18" rx="3" fill="var(--surface-container)"></rect>
+                <rect x="65" y="112" width="28" height="18" rx="3" fill="var(--data-3)"></rect>
+                <text x="55" y="126" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--on-surface)">۷٪</text>
+
+                <!-- Row 4: PKD 2% -->
+                <text x="368" y="162" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface)">کلیه پلی‌کیستیک</text>
+                <rect x="65" y="148" width="190" height="18" rx="3" fill="var(--surface-container)"></rect>
+                <rect x="65" y="148" width="10" height="18" rx="3" fill="var(--data-4)"></rect>
+                <text x="55" y="162" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--on-surface)">۲٪</text>
+
+                <!-- Row 5: Other 19% -->
+                <text x="368" y="198" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--on-surface)">انسداد مجاری، پیلونفریت و…</text>
+                <rect x="65" y="184" width="190" height="18" rx="3" fill="var(--surface-container)"></rect>
+                <rect x="65" y="184" width="76" height="18" rx="3" fill="var(--data-context)"></rect>
+                <text x="55" y="198" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--on-surface)">۱۹٪</text>
+              </svg>
+            </div>
+          </div>
+
+          <h4 style="margin: var(--space-lg) 0 var(--space-sm) 0;">مراحل ۵ گانه سیر و پیشرفت <bdi dir="ltr">CRF</bdi> (اسلاید ۱۸)</h4>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>مرحله</th>
+                  <th>توصیف بالینی</th>
+                  <th>محدوده <bdi dir="ltr">GFR (mL/min)</bdi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>مرحله ۱</strong></td>
+                  <td>تخریب کلیوی ناچیز همراه با <bdi dir="ltr">GFR</bdi> طبیعی</td>
+                  <td class="mono-num"><span class="chip" data-status="ok"><bdi dir="ltr">GFR ≥ 90</bdi></span></td>
+                </tr>
+                <tr>
+                  <td><strong>مرحله ۲</strong></td>
+                  <td>تخریب کلیوی با کاهش خفیف <bdi dir="ltr">GFR</bdi></td>
+                  <td class="mono-num"><span class="chip" data-status="info"><bdi dir="ltr">60 – 89</bdi></span></td>
+                </tr>
+                <tr>
+                  <td><strong>مرحله ۳</strong></td>
+                  <td>تخریب کلیوی با کاهش متوسط <bdi dir="ltr">GFR</bdi></td>
+                  <td class="mono-num"><span class="chip" data-status="warn"><bdi dir="ltr">30 – 59</bdi></span></td>
+                </tr>
+                <tr>
+                  <td><strong>مرحله ۴</strong></td>
+                  <td>تخریب کلیوی با کاهش شدید <bdi dir="ltr">GFR</bdi></td>
+                  <td class="mono-num"><span class="chip" data-status="warn"><bdi dir="ltr">15 – 29</bdi></span></td>
+                </tr>
+                <tr>
+                  <td><strong>مرحله ۵</strong></td>
+                  <td>نارسایی کلیه تثبیت‌شده (<bdi dir="ltr">ESRD</bdi>)</td>
+                  <td class="mono-num"><span class="chip" data-status="alert"><bdi dir="ltr">GFR &lt; 15</bdi></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive KDIGO CKD Risk Matrix & Stage Simulator -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">شبیه‌ساز مرحله‌بندی <bdi dir="ltr">CKD</bdi> و ماتریس پیش‌آگهی <bdi dir="ltr">KDIGO (GFR × Albuminuria)</bdi></h3>
+            <span class="chip" data-status="info">متن رفرنس سسیل و هاریسون</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="ckd-gfr-slider" class="field-label">تنظیم مقدار <bdi dir="ltr">eGFR (mL/min/1.73m²)</bdi></label>
+              <input type="range" id="ckd-gfr-slider" class="vitals-range" min="5" max="115" step="1" value="48" oninput="syncCkdGfrFromSlider(this.value)">
+            </div>
+            <div class="field-group">
+              <label for="ckd-gfr-num" class="field-label">مقدار عددی <bdi dir="ltr">eGFR</bdi></label>
+              <input type="number" id="ckd-gfr-num" class="field-input mono-num" min="5" max="130" step="1" value="48" oninput="syncCkdGfrFromNumber(this.value)">
+            </div>
+            <div class="field-group">
+              <label for="ckd-alb-select" class="field-label">دسته آلبومینوری (<bdi dir="ltr">ACR mg/g</bdi>)</label>
+              <select id="ckd-alb-select" class="field-select" onchange="updateCkdMatrix()">
+                <option value="A1">A1: طبیعی تا افزایش خفیف (&lt; 30 mg/g)</option>
+                <option value="A2" selected>A2: افزایش متوسط (30–300 mg/g)</option>
+                <option value="A3">A3: افزایش شدید (&gt; 300 mg/g)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-card" id="ckd-stage-summary" style="margin-top: var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Heatmap Matrix -->
+          <div class="kdigo-grid" id="kdigo-matrix" aria-label="ماتریس خطر KDIGO">
+            <div class="kdigo-head">دسته <bdi dir="ltr">GFR</bdi></div>
+            <div class="kdigo-head"><bdi dir="ltr">A1 (&lt; 30 mg/g)</bdi></div>
+            <div class="kdigo-head"><bdi dir="ltr">A2 (30–300 mg/g)</bdi></div>
+            <div class="kdigo-head"><bdi dir="ltr">A3 (&gt; 300 mg/g)</bdi></div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G1 (≥ 90)</bdi></span></div>
+            <div class="kdigo-cell kdigo-low" data-cell="G1-A1">کم (بدون شواهد آسیب: نرمال)</div>
+            <div class="kdigo-cell kdigo-mod" data-cell="G1-A2">خطر متوسط</div>
+            <div class="kdigo-cell kdigo-high" data-cell="G1-A3">خطر بالا</div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G2 (60–89)</bdi></span></div>
+            <div class="kdigo-cell kdigo-low" data-cell="G2-A1">کم (بدون شواهد آسیب: نرمال)</div>
+            <div class="kdigo-cell kdigo-mod" data-cell="G2-A2">خطر متوسط</div>
+            <div class="kdigo-cell kdigo-high" data-cell="G2-A3">خطر بالا</div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G3a (45–59)</bdi></span></div>
+            <div class="kdigo-cell kdigo-mod" data-cell="G3a-A1">خطر متوسط</div>
+            <div class="kdigo-cell kdigo-high" data-cell="G3a-A2">خطر بالا</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G3a-A3">خطر بسیار بالا</div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G3b (30–44)</bdi></span></div>
+            <div class="kdigo-cell kdigo-high" data-cell="G3b-A1">خطر بالا</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G3b-A2">خطر بسیار بالا</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G3b-A3">خطر بسیار بالا</div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G4 (15–29)</bdi></span></div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G4-A1">خطر بسیار بالا</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G4-A2">خطر بسیار بالا</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G4-A3">خطر بسیار بالا</div>
+
+            <div class="kdigo-row-label"><span><bdi dir="ltr">G5 (&lt; 15)</bdi></span></div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G5-A1">نارسایی کلیه (ESRD)</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G5-A2">نارسایی کلیه (ESRD)</div>
+            <div class="kdigo-cell kdigo-vhigh" data-cell="G5-A3">نارسایی کلیه (ESRD)</div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-7">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: مکانیسم پیشرفت <bdi dir="ltr">CKD</bdi>، ژنتیک <bdi dir="ltr">ADPKD</bdi>، هدف فشار خون و ارجاع</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>چرخه معیوب هیپرفیلتراسیون و پیشرفت <bdi dir="ltr">CKD</bdi> (<bdi dir="ltr">Cecil Fig. 30.2</bdi>)</h4>
+              <p>
+                پس از کاهش تعداد نفرون‌ها (ناشی از دیابت، پرفشاری خون، اپیزودهای مکرر <bdi dir="ltr">AKI</bdi> یا بیماری اولیه)، نفرون‌های باقی‌مانده دچار هیپرفیلتراسیون و پرفشاری داخل گلومرولی می‌شوند. افزایش آنژیوتانسین II و فشار داخل مویرگی به سلول‌های گلومرولی آسیب می‌زند و با بروز پروتئینوری، التهاب، اسکلروز کانونی-سگمنتال (<bdi dir="ltr">FSGS</bdi>) و فیبروز توبولواینترستیشیال، افت پیشرونده عملکرد کلیه را تسریع می‌کند.
+              </p>
+            </div>
+            <div>
+              <h4>کنترل فشار خون و نقش محافظتی <bdi dir="ltr">ACEi / ARB</bdi></h4>
+              <p>
+                در بیماران <bdi dir="ltr">CKD</bdi> مبتلا به دیابت یا پروتئینوری بالای <bdi dir="ltr">1 g/24h</bdi>، توصیه می‌شود فشار خون به <strong>کمتر از <bdi dir="ltr">130/80 mmHg</bdi></strong> کاهش یابد. مهارکننده‌های <bdi dir="ltr">ACE</bdi> و مسدودکننده‌های گیرنده آنژیوتانسین (<bdi dir="ltr">ARB</bdi>) فراتر از اثر کاهش فشار خون سیستمیک، با گشاد کردن متناسب‌تر شریانچه وابران گلومرولی، فشار داخل گلومرول و پروتئینوری را کاهش داده و سرعت افت <bdi dir="ltr">GFR</bdi> را کند می‌کنند (با احتیاط در تنگی دوطرفه شریان کلیوی به دلیل خطر بروز <bdi dir="ltr">AKI</bdi>).
+              </p>
+            </div>
+            <div>
+              <h4>نکات تکمیلی <bdi dir="ltr">KDIGO</bdi>، <bdi dir="ltr">ADPKD</bdi> و زمان ارجاع به نفرولوژیست</h4>
+              <p>
+                در استیجینگ <bdi dir="ltr">KDIGO</bdi>، مرحله ۳ به دو زیرگروه <bdi dir="ltr">G3a (45–59)</bdi> و <bdi dir="ltr">G3b (30–44)</bdi> تقسیم می‌شود و مراحل <bdi dir="ltr">G1</bdi> و <bdi dir="ltr">G2</bdi> بدون شواهد آسیب کلیوی (مثل آلبومینوری یا هماتوری) معیار <bdi dir="ltr">CKD</bdi> را برآورده نمی‌کنند. در سالمندان با <bdi dir="ltr">eGFR</bdi> مرحله ۲ یا ۳ پایدار و بدون آلبومینوری، پیگیری دوره‌ای کفایت می‌کند؛ اما در صورت افت پیشرونده <bdi dir="ltr">GFR</bdi>، آلبومینوری یا فشار خون کنترل‌نشده، ارجاع به نفرولوژیست الزامی است. همچنین در <bdi dir="ltr">GFR &lt; 20 mL/min</bdi> میانگین کلیرانس کراتینین و اوره تقریب دقیقی از <bdi dir="ltr">GFR</bdi> واقعی به دست می‌دهد. در خصوص <strong>کلیه پلی‌کیستیک اتوزومال غالب (<bdi dir="ltr">ADPKD</bdi>)</strong>، جهش ژن‌های <bdi dir="ltr">PKD1</bdi> (۸۵٪ موارد) و <bdi dir="ltr">PKD2</bdi> (۱۵٪) در مژک‌های اولیه سلول‌های توبولی ایجاد کیست‌های متعدد کلیوی و تظاهرات خارج کلیوی می‌کند.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">شدت آلبومینوری و افت GFR هر دو به صورت مستقل خطر مرگ‌ومیر قلبی‌عروقی را چندین برابر می‌کنند.</span>
+          <a href="#step-8" class="next-link">گام بعدی: تظاهرات سیستمیک اورمی در ۹ دستگاه بدن ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 8 ==================== -->
+      <section id="step-8" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۸ · تظاهرات بالینی اورمی</div>
+            <h2 class="chapter-heading">سندرم اورمی در نارسایی مزمن کلیه بر ۹ دستگاه بدن اثر می‌گذارد</h2>
+            <p class="chapter-sub">بر پایه اسلاید ۲۰ و اسلایدهای تظاهرات بالینی؛ بیماری کلیه اغلب تا مراحل پیشرفته بی‌سر و صداست و سپس علائم چندسیستمی ظاهر می‌شود.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="8" onclick="toggleStepDone(8)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۸</span>
+          </button>
+        </div>
+
+        <!-- Interactive 9-System Uremia Explorer -->
+        <div class="interactive-panel">
+          <div class="interactive-panel-head">
+            <h3 class="interactive-panel-title">مرورگر تعاملی ۹ دستگاه بدن در سندرم اورمی (اسلاید ۲۰)</h3>
+            <span class="chip" data-status="info">هر دستگاه را انتخاب کنید</span>
+          </div>
+
+          <div class="split-interactive">
+            <div class="systems-grid" role="group" aria-label="انتخاب دستگاه بدن در اورمی">
+              <button type="button" class="system-btn is-selected" data-sys="1" onclick="selectUremicSystem(1)"><span class="system-btn-num">۰۱</span><span class="system-btn-name">سیستم عصبی</span></button>
+              <button type="button" class="system-btn" data-sys="2" onclick="selectUremicSystem(2)"><span class="system-btn-num">۰۲</span><span class="system-btn-name">سیستم گوارشی</span></button>
+              <button type="button" class="system-btn" data-sys="3" onclick="selectUremicSystem(3)"><span class="system-btn-num">۰۳</span><span class="system-btn-name">سیستم قلبی-عروقی</span></button>
+              <button type="button" class="system-btn" data-sys="4" onclick="selectUremicSystem(4)"><span class="system-btn-num">۰۴</span><span class="system-btn-name">سیستم خون‌ساز</span></button>
+              <button type="button" class="system-btn" data-sys="5" onclick="selectUremicSystem(5)"><span class="system-btn-num">۰۵</span><span class="system-btn-name">سیستم عضلانی-اسکلتی</span></button>
+              <button type="button" class="system-btn" data-sys="6" onclick="selectUremicSystem(6)"><span class="system-btn-num">۰۶</span><span class="system-btn-name">سیستم ادراری</span></button>
+              <button type="button" class="system-btn" data-sys="7" onclick="selectUremicSystem(7)"><span class="system-btn-num">۰۷</span><span class="system-btn-name">سیستم ریوی</span></button>
+              <button type="button" class="system-btn" data-sys="8" onclick="selectUremicSystem(8)"><span class="system-btn-num">۰۸</span><span class="system-btn-name">سیستم تناسلی</span></button>
+              <button type="button" class="system-btn" data-sys="9" onclick="selectUremicSystem(9)"><span class="system-btn-num">۰۹</span><span class="system-btn-name">پوست</span></button>
+            </div>
+
+            <div class="detail-box" id="uremic-system-detail">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-8">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: کم‌خونی و حد ایمن <bdi dir="ltr">EPO</bdi>، اختلال استخوانی-معدنی و سرنخ‌های شرح حال اورمی</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>اختلال هماتولوژیک: کمبود اریتروپویتین (<bdi dir="ltr">EPO</bdi>) و نقص پلاکتی</h4>
+              <p>
+                با پیشرفت <bdi dir="ltr">CKD</bdi>، تولید هورمون <bdi dir="ltr">EPO</bdi> در کلیه به‌تدریج کاهش می‌یابد و همراه با فقر آهن، موجب کم‌خونی نورموسیتیک و خستگی زودرس می‌شود. تجویز <bdi dir="ltr">EPO</bdi> مصنوعی کم‌خونی و کیفیت زندگی را بهبود می‌بخشد و نیاز به تزریق خون را کم می‌کند؛ اما <strong>هشدار مهم بالینی:</strong> رساندن هموگلوبین به بیش از <bdi dir="ltr">13 g/dL</bdi> با دوزهای بالای <bdi dir="ltr">EPO</bdi> خطر حوادث قلبی‌عروقی را افزایش می‌دهد. همچنین اختلال خون‌ریزی‌دهنده در اورمی عمدتاً ناشی از نقص عملکرد پلاکتی است.
+              </p>
+            </div>
+            <div>
+              <h4>اختلال معدنی-استخوانی (<bdi dir="ltr">CKD-MBD</bdi>) و هورمونی</h4>
+              <p>
+                کاهش فعال‌سازی ویتامین <bdi dir="ltr">D</bdi> (<bdi dir="ltr">1,25(OH)₂D₃</bdi> یا کلسی‌تریول)، احتباس فسفات و افزایش جبرانی <bdi dir="ltr">PTH</bdi> و فاکتور رشد فیبروبلاستی ۲۳ (<bdi dir="ltr">FGF-23</bdi>) از نشانه‌های کلیدی مراحل پیشرفته <bdi dir="ltr">CKD</bdi> است که به استئودیستروفی کلیوی می‌انجامد.
+              </p>
+            </div>
+            <div>
+              <h4>علائم کلیدی در ارزیابی بالینی سندرم اورمیک (هاریسون ۲۰۲۵)</h4>
+              <p>
+                از آنجا که علائم بیماری کلیوی تا مراحل انتهایی نامحسوس هستند و معمولاً درد پهلو یا کاهش حجم ادرار در ابتدای <bdi dir="ltr">CKD</bdi> وجود ندارد، پرسش هدفمند درباره <strong>بی‌اشتهایی، کاهش وزن، تهوع، سکسکه مداوم، ادم محیطی، کرامپ عضلانی، خارش و سندرم پای بی‌قرار</strong> در کشف به موقع اورمی بسیار راه‌گشاست.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">بروز نوروپاتی محیطی، گیجی یا پریکاردیت اورمیک نشانه پیشرفت بیماری به مراحل نیازمند دیالیز است.</span>
+          <a href="#step-9" class="next-link">گام بعدی: کنترل آب، الکترولیت، رژیم غذایی و دیالیز در <bdi dir="ltr">CKD</bdi> ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 9 ==================== -->
+      <section id="step-9" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۰۹ · تدابیر طبی، تغذیه‌ای و جایگزینی کلیه در <bdi dir="ltr">CKD</bdi></div>
+            <h2 class="chapter-heading">مهار فشار خون، کنترل پتاسیم و مایعات، رژیم پروتئینی هدفمند و زمان‌بندی دیالیز</h2>
+            <p class="chapter-sub">بر پایه اسلایدهای انتهایی فایل بیصدا؛ هدف پیشگیری از عوارض عصبی و قلبی (پریکاردیت، نوروپاتی) و حفظ تعادل هموستاز است.</p>
+          </div>
+          <button type="button" class="btn btn-ghost step-complete-btn" data-step-btn="9" onclick="toggleStepDone(9)">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>تکمیل گام ۰۹</span>
+          </button>
+        </div>
+
+        <div class="slide-core">
+          <div class="slide-core-header">
+            <h3 class="slide-core-title">اقدامات درمانی، تغذیه‌ای و عوارض اصلی در <bdi dir="ltr">CKD</bdi></h3>
+            <span class="chip" data-status="ok">مطابق اسلاید ۲۱ تا ۳۸</span>
+          </div>
+          <div class="card-grid">
+            <div class="info-tile">
+              <h4>کنترل آب، الکترولیت و هیپرکالمی</h4>
+              <ul class="clean-list">
+                <li>تعادل مایعات روزانه: <bdi dir="ltr">Input = Output + 500 cc</bdi></li>
+                <li>درمان هیپرکالمی: <strong>محدودیت رژیم پتاسیم‌دار + داروی کی‌اگزالات</strong></li>
+                <li>دیورتیک جهت درمان احتباس مایع</li>
+              </ul>
+            </div>
+            <div class="info-tile">
+              <h4>مدیریت فشار خون و تغذیه</h4>
+              <ul class="clean-list">
+                <li>درمان فشار خون: محدود کردن آب و سدیم + دارودرمانی ضدفشارخون</li>
+                <li>مصرف <strong>پروتئین با ارزش بیولوژیک بالا</strong></li>
+                <li>مصرف <strong>کالری کافی</strong> جهت پیشگیری از تحلیل عضلات</li>
+              </ul>
+            </div>
+            <div class="info-tile">
+              <h4>پیشگیری از عوارض و شروع دیالیز</h4>
+              <ul class="clean-list">
+                <li>پایش عوارض اورمیک: نوروپاتی محیطی، گیجی و عدم تمرکز، پریکاردیت</li>
+                <li><strong>شروع دیالیز در ابتدای سیر بیماری</strong> (یا با بروز علائم اولیه) جهت کاهش عوارض و علائم</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <details class="more-info" data-info-id="info-9">
+          <summary>
+            <span class="more-info-title-wrap">
+              <i data-lucide="microscope" aria-hidden="true"></i>
+              <span>توضیحات بیشتر: برآورد پروتئین مصرفی از نیتروژن ادرار و اصول دسترسی عروقی دیالیز (<bdi dir="ltr">Fistula First</bdi>)</span>
+            </span>
+            <span class="more-info-badges">
+              <span class="ref-badge">Cecil Renal 2022</span>
+              <span class="ref-badge">Harrison Renal 2025</span>
+              <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+            </span>
+          </summary>
+          <div class="more-info-body">
+            <div>
+              <h4>محاسبه میزان دریافت پروتئین رژیم غذایی در حالت پایدار (سسیل ۲۰۲۲)</h4>
+              <p>
+                در بیماران <bdi dir="ltr">CKD</bdi> که وزن ثابتی دارند، می‌توان دریافت واقعی پروتئین روزانه را از روی نیتروژن اوره ادرار ۲۴ ساعته (<bdi dir="ltr">UUN</bdi>) محاسبه کرد (با احتساب <bdi dir="ltr">31 mg/kg/day</bdi> دفع غیر اوره‌ای نیتروژن و ضریب <bdi dir="ltr">6.25</bdi>):
+              </p>
+              <div class="formula-callout" style="margin-top: var(--space-sm);">
+                <span>فرمول برآورد پروتئین مصرفی روزانه (گرم/روز):</span>
+                <span class="formula-expr" dir="ltr">(UUN + 0.031 × Weight_kg) × 6.25</span>
+              </div>
+            </div>
+            <div>
+              <h4>آماده‌سازی دسترسی عروقی همودیالیز و ابتکار <bdi dir="ltr">Fistula First</bdi> (هاریسون ۲۰۲۵)</h4>
+              <p>
+                دسترسی عروقی همودیالیز شامل سه گزینه است: <strong>فیستول شریانی-وریدی (<bdi dir="ltr">AVF</bdi>)</strong>، <strong>گرافت مصنوعی (<bdi dir="ltr">AVG</bdi>)</strong> و <strong>کاتتر تونل‌شده همودیالیز</strong>. در فیستول طبیعی (نظیر فیستول برشیا-سیمینو بین ورید سفالیک و شریان رادیال در مچ دست)، شریانی‌شدن ورید امکان وارد کردن سوزن‌های قطور (گیج ۱۵ یا ۱۶) را فراهم می‌کند. فیستول شریانی-وریدی <strong>بالاترین نرخ ماندگاری و باز بودن طولانی‌مدت</strong> را میان تمام روش‌های دسترسی عروقی دارد و به همین دلیل اولویت نخست («Fistula First») محسوب می‌شود؛ در صورت عدم بلوغ فیستول یا نامناسب بودن عروق، از گرافت <bdi dir="ltr">PTFE</bdi> یا کاتتر تونل‌شده استفاده می‌شود.
+              </p>
+            </div>
+            <div>
+              <h4>چشم‌انداز کلی پیگیری بیمار <bdi dir="ltr">CKD</bdi></h4>
+              <p>
+                اهداف مراقبت بلندمدت شامل حفظ عملکرد باقیمانده کلیه و سلامت قلبی‌عروقی، کنترل دقیق قند و فشار خون، پرهیز از داروهای نفروتوکسیک (<bdi dir="ltr">NSAIDs</bdi>، مهارکننده‌های <bdi dir="ltr">COX-2</bdi>، کنتراست، مسهل‌های حاوی فسفات) و تصمیم‌گیری به‌موقع درباره درمان جایگزین کلیوی (همودیالیز، دیالیز صفاقی یا پیوند کلیه) است.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <div class="chapter-footer">
+          <span class="kpi-caption">تبریک! مرور ساختار درسی به پایان رسید. اکنون دانش خود را در بخش خودارزیابی بسنجید.</span>
+          <a href="#step-10" class="next-link">گام بعدی: آزمون خودارزیابی بالینی ←</a>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 10: INTERACTIVE QUIZ ==================== -->
+      <section id="step-10" class="chapter-section reveal-section">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">گام ۱۰ · تثبیت یادگیری و خودارزیابی</div>
+            <h2 class="chapter-heading">پنج سناریوی بالینی برای آزمون تسلط بر <bdi dir="ltr">AKI</bdi> و <bdi dir="ltr">CKD</bdi></h2>
+            <p class="chapter-sub">پاسخ شما به‌صورت خودکار ذخیره می‌شود و بازخورد تشریحی بلافاصله نمایش داده خواهد شد.</p>
+          </div>
+          <span class="chip" data-status="ok" id="quiz-score-chip">امتیاز: ۰ از ۵</span>
+        </div>
+
+        <div id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Plain-text Sources Footer (No branding, no external links) -->
+  <footer class="sources-footer">
+    <div class="sources-inner">
+      <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.05rem;">منابع و مآخذ محتوا</h3>
+      <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+        <strong>ساختار و متن اصلی جزوه:</strong> اسلاید ها
+      </p>
+      <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+        <strong>محتوای کادرهای «توضیحات بیشتر»:</strong> فصل‌های بیماری‌های کلیوی در منابع تخصصی <em>Harrison’s Principles of Internal Medicine (Renal 2025)</em> و <em>Goldman-Cecil Medicine (Renal 2022)</em>.
+      </p>
+    </div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+  /* ==================== STATE SCHEMA ==================== */
+  var appState = {
+    completedSteps: [],
+    openInfos: [],
+    selectedAkiCat: 'pre',
+    selectedAkiPhase: 1,
+    selectedUremicSys: 1,
+    quizAnswers: {},
+    allInfoExpanded: false,
+    calcInputs: {
+      baseCr: 1.0,
+      currCr: 1.8,
+      bun: 44,
+      una: 12,
+      pna: 138,
+      ucr: 140,
+      uo: 0.4
+    },
+    fluidUrine: 350,
+    fluidOther: 0,
+    ckdGfr: 48,
+    ckdAlb: 'A2'
+  };
+
+  /* ==================== STATIC DOMAIN DATA (Backtick Literals) ==================== */
+  var akiCategories = {
+    pre: {
+      title: `۱. پیش‌کلیوی (Pre-Renal) — ۵۵ تا ۶۰٪ موارد`,
+      badge: `شایع‌ترین گروه اتیولوژی`,
+      status: `info`,
+      mechanism: `کاهش پرفیوژن و فشار خون‌رسانی به کلیه بدون آسیب ساختاری اولیه به بافت کلیه.`,
+      causes: [
+        `کم‌آبی و کاهش حجم داخل عروقی (اسهال، استفراغ، خونریزی، سوختگی)`,
+        `کاهش برون‌ده قلبی (نارسایی قلبی، شوک کاردیوژنیک)`,
+        `گشادشدگی عروق محیطی (شوک سپتیک، آنافیلاکسی)`,
+        `داروهای مختل‌کننده خودتنظیمی کلیه (NSAIDs، ACEi، ARB، سیکلوسپورین)`
+      ],
+      pearl: `در صورت اصلاح به‌موقع همودینامیک، سریعاً برگشت‌پذیر است؛ در صورت تداوم افت خون‌رسانی به ایسکمی و آسیب داخل‌کلیوی (ATN) تبدیل می‌شود.`
+    },
+    intra: {
+      title: `۲. داخل‌کلیوی (Intra-Renal / Intrinsic) — ۳۵ تا ۴۰٪ موارد`,
+      badge: `آسیب حاد پارانشیم کلیه`,
+      status: `warn`,
+      mechanism: `صدمه مستقیم به ساختارهای بافتی کلیه شامل توبول‌ها، گلومرول‌ها، بافت بینابینی یا عروق ریز کلیوی.`,
+      causes: [
+        `سپسیس و ایسکمی طول‌کشیده (علت اصلی ATI / ATN)`,
+        `نفروتوکسین‌های دارویی و شیمیایی (آمینوگلیکوزیدها، آمفوتریسین B، ونکومایسین، سیس‌پلاتین، ماده حاجب، NSAIDs)`,
+        `مواد سمی اندوژن (میوگلوبین در رابدومیولیز، هموگلوبین در همولیز، زنجیره‌های سبک میلوم)`,
+        `گلومرولونفریت حاد، واسکولیت‌ها و نفریت بینابینی حاد آلرژیک (ATIN)`
+      ],
+      pearl: `کست‌های گرانولار قهوه‌ای گِلی نشانه کلاسیک ATN، کست‌های گلبول قرمز نشانه گلومرولونفریت و کست‌های گلبول سفید نشانه AIN است.`
+    },
+    post: {
+      title: `۳. پس‌کلیوی (Post-Renal) — ۵٪ موارد`,
+      badge: `انسداد جریان ادرار`,
+      status: `alert`,
+      mechanism: `افزایش فشار هیدروستاتیک معکوس در سیستم جمع‌کننده و توبول‌ها در پی انسداد نسبی یا کامل مسیر خروجی ادرار.`,
+      causes: [
+        `انسداد خروجی مثانه: هیپرپلازی خوش‌خیم پروستات (BPH)، سرطان پروستات، مثانه نوروژنیک`,
+        `انسداد سوند ادراری یا لخته خون و تنگی مجرا`,
+        `انسداد حالب دوطرفه (یا تک‌کلیه): سنگ، تومورهای لگنی/رتروپریتونئال یا فیبروز خلف صفاق`,
+        `داروهای آنتی‌کولینرژیک ایجادکننده احتباس ادرار`
+      ],
+      pearl: `نخستین اقدام اورژانسی در شک به انسداد خروجی مثانه، تعبیه سوند ادراری و سونوگرافی کلیه/مثانه برای بررسی هیدرونفروز است.`
+    }
+  };
+
+  var akiPhases = {
+    1: {
+      title: `مرحله ۱: شروع (Onset / Initiation)`,
+      duration: `از ۱–۲ ساعت پس از حادثه تا ۱–۲ روز بعد`,
+      status: `info`,
+      summary: `بازه زمانی میان وقوع عامل آسیب‌زننده (مثل افت فشار خون، خونریزی یا تماس با داروی نفروتوکسیک) تا ظاهر شدن اولین علائم بالینی و آزمایشگاهی کلیوی.`,
+      focus: `بهترین پنجره طلایی برای مداخله و پیشگیری از استقرار آسیب توبولی؛ اصلاح سریع حجم، قطع نفروتوکسین‌ها و رفع انسداد.`
+    },
+    2: {
+      title: `مرحله ۲: اولیگوری (Oliguric Phase)`,
+      duration: `۲ تا ۳۰ روز طول می‌کشد`,
+      status: `alert`,
+      summary: `افت شدید برون‌ده ادراری، افزایش سریع BUN و کراتینین، احتباس آب و نمک، ادم، CHF و افزایش فشار خون، اسیدوز متابولیک و هیپرکالمی.`,
+      focus: `خطرناک‌ترین فاز از نظر مرگ‌ومیر؛ نیازمند محدودیت مایعات (Output + 500 mL)، کنترل فوری هیپرکالمی، محدودیت پتاسیم/فسفر و در صورت نیاز دیالیز اورژانسی.`
+    },
+    3: {
+      title: `مرحله ۳: دیورز (Diuretic Phase)`,
+      duration: `چند هفته تا ۲ ماه طول می‌کشد`,
+      status: `warn`,
+      summary: `حجم ادرار به‌تدریج یا ناگهانی افزایش می‌یابد (پلی‌اوری) زیرا نفرون‌ها شروع به بازسازی می‌کنند، اما هنوز قدرت تغلیظ ادرار کامل نیست و BUN/Cr در ابتدا همچنان بالا می‌ماند.`,
+      focus: `خطر دهیدراتاسیون، افت فشار خون و از دست رفتن پتاسیم و سدیم وجود دارد؛ در تغذیه باید رژیم پرپروتئین و پرکالری آغاز شود (اسلاید ۱۶).`
+    },
+    4: {
+      title: `مرحله ۴: بهبودی (Recovery Phase)`,
+      duration: `۳ تا ۱۲ ماه طول می‌کشد`,
+      status: `ok`,
+      summary: `ترمیم عملکرد توبولی و بازگشت تدریجی GFR، BUN و کراتینین به مقادیر پایه یا نزدیک پایه (اگر آسیب برگشت‌پذیر باشد).`,
+      focus: `ادامه رژیم پرپروتئین و پرکالری متناسب، پایش دوره‌ای عملکرد کلیه جهت اطمینان از عدم گذار به بیماری مزمن کلیه (CKD).`
+    }
+  };
+
+  var uremicSystems = {
+    1: {
+      title: `۱. سیستم عصبی`,
+      badge: `آنسفالوپاتی و نوروپاتی اورمیک`,
+      items: [
+        `گیجی، عدم تمرکز، خواب‌آلودگی و اختلال حافظه`,
+        `سردرد، لرزش دست (آستریکسیس)، انقباضات عضلانی و تشنج در مراحل پیشرفته`,
+        `نوروپاتی محیطی (گزگز و بی‌حسی دست‌وپاها) و سندرم پای بی‌قرار`
+      ],
+      note: `بروز گیجی یا نوروپاتی پیشرونده از نشانه‌های کلیدی نیاز به شروع درمان جایگزین کلیه (دیالیز) است.`
+    },
+    2: {
+      title: `۲. سیستم گوارشی`,
+      badge: `تظاهرات اولیه شایع`,
+      items: [
+        `بی‌اشتهایی، تهوع و استفراغ (به‌ویژه صبحگاهی)`,
+        `بوی آمونیاکی/اورمیک تنفس و طعم فلزی در دهان`,
+        `التهاب مخاط معده و روده، سکسکه مداوم و خطر خونریزی گوارشی`
+      ],
+      note: `بی‌اشتهایی و تهوع از عوامل اصلی سوءتغذیه و تحلیل پروتئین-انرژی در بیماران CKD هستند.`
+    },
+    3: {
+      title: `۳. سیستم قلبی-عروقی`,
+      badge: `علت اصلی مرگ‌ومیر در CKD`,
+      items: [
+        `پرفشاری خون (هیپرتانسیون) و هیپرتروفی بطن چپ`,
+        `نارسایی احتقانی قلب (CHF) و ادم محیطی`,
+        `پریکاردیت اورمیک (التهاب پریکارد؛ اندیکاسیون فوری دیالیز) و تسریع آترواسکلروز`
+      ],
+      note: `کنترل آب و نمک و مهار فشار خون (ترجیحاً با ACEi/ARB در مراحل مناسب) سنگ بنای حفاظت قلبی است.`
+    },
+    4: {
+      title: `۴. سیستم خون‌ساز`,
+      badge: `کم‌خونی و اختلال هموستاز`,
+      items: [
+        `کم‌خونی نورموسیتیک-نورموکروم ناشی از کاهش تولید اریتروپویتین (EPO) و کمبود آهن`,
+        `خستگی، ضعف و رنگ‌پریدگی`,
+        `کبودی و خون‌ریزی آسان به دلیل نقص عملکرد پلاکت‌ها در محیط اورمیک`
+      ],
+      note: `مطابق سسیل ۲۰۲۲، در درمان با EPO مصنوعی نباید هموگلوبین را از 13 g/dL بالاتر برد.`
+    },
+    5: {
+      title: `۵. سیستم عضلانی-اسکلتی`,
+      badge: `اختلال کلسیم، فسفر و استخوان`,
+      items: [
+        `استئودیستروفی کلیوی (ضعف و شکنندگی استخوان‌ها، درد استخوانی)`,
+        `هیپرفسفاتمی، هیپوکلسمی و هیپرپاراتیروئیدی ثانویه`,
+        `کرامپ‌های عضلانی و ضعف عضلات پروگزیمال`
+      ],
+      note: `کاهش تولید ویتامین D فعال (کلسی‌تریول) و افزایش PTH و FGF-23 محرک اصلی تحلیل استخوانی است.`
+    },
+    6: {
+      title: `۶. سیستم ادراری`,
+      badge: `تغییر حجم و ترکیب ادرار`,
+      items: [
+        `پلی‌اوری و شب‌ادراری (نوکتوریا) در مراحل اولیه به علت ناتوانی در تغلیظ ادرار (ایزواستنوری)`,
+        `کاهش تدریجی برون‌ده ادرار به سمت اولیگوری و آنوری در مرحله ESRD`,
+        `پروتئینوری و اختلال دفع سدیم و آب`
+      ],
+      note: `تا مراحل پیشرفته، حجم ادرار ممکن است نرمال یا حتی زیاد باشد و بیمار متوجه آسیب کلیه نشود.`
+    },
+    7: {
+      title: `۷. سیستم ریوی`,
+      badge: `جبران اسیدوز و احتباس مایع`,
+      items: [
+        `تنفس کوسمال (عمیق و سریع) برای جبران اسیدوز متابولیک`,
+        `ادم ریه و تنگی نفس ناشی از اضافه‌بار مایعات و نارسایی قلبی`,
+        `پلوریت اورمیک و افیوژن پلور؛ خلط چسبناک`
+      ],
+      note: `ادم حاد ریه در بیمار اولیگوریک یک اورژانس تهدیدکننده حیات است که نیاز به دیورتیک دوز بالا یا اولترافیلتراسیون فوری دارد.`
+    },
+    8: {
+      title: `۸. سیستم تناسلی`,
+      badge: `اختلال محور هورمونی`,
+      items: [
+        `کاهش میل جنسی و اختلال نعوظ در مردان`,
+        `آمنوره، اختلالات قاعدگی و ناباروری در زنان`,
+        `اختلال در سطوح تستوسترون، استروژن و پرولاکتین`
+      ],
+      note: `درمان کم‌خونی و کفایت دیالیز یا پیوند کلیه می‌تواند عملکرد هورمونی را تا حد زیادی بهبود بخشد.`
+    },
+    9: {
+      title: `۹. پوست`,
+      badge: `علائم جلدی اورمی`,
+      items: [
+        `خارش شدید اورمیک (Pruritus) ناشی از تجمع فسفر، PTH و سموم`,
+        `خشکی پوست، پوسته پوسته شدن و تغییر رنگ زرد-قهوه‌ای یا خاکستری پوست`,
+        `شکنندگی مو و ناخن‌ها و در موارد شدید و درمان‌نشده، برفک اورمیک (Uremic frost)`
+      ],
+      note: `کنترل سطح فسفر سرم، مرطوب‌کننده‌ها و دیالیز منظم به کاهش خارش اورمیک کمک می‌کنند.`
+    }
+  };
+
+  var quizData = [
+    {
+      id: `q1`,
+      q: `۱. بیمار ۷۲ ساله پس از سه روز اسهال شدید و مصرف ایبوپروفن با کراتینین ۱.۹ mg/dL (پایه ۱.۰) و BUN برابر ۴۸ mg/dL مراجعه کرده است. FENa محاسبه‌شده ۰.۵٪ و رسوب ادراری دارای کست هیالن است. محتمل‌ترین اتیولوژی چیست؟`,
+      options: [
+        `نارسایی داخل‌کلیوی حاد (ATN) ناشی از ایسکمی مستقر`,
+        `آزوتمی پیش‌کلیوی (Pre-Renal) ناشی از کاهش پرفیوژن و مهار پروستاگلاندین‌ها`,
+        `انسداد پس‌کلیوی کامل در سطح حالب‌ها`,
+        `نارسایی مزمن کلیه مرحله ۵ (ESRD)`
+      ],
+      correct: 1,
+      feedback: `صحیح! نسبت BUN/Cr بالای ۲۰ (۴۸/۱.۹ ≈ ۲۵)، FENa کمتر از ۱٪ و کست‌های هیالن همراه با سابقه کم‌آبی و مصرف NSAID کاملاً منطبق بر آزوتمی پیش‌کلیوی (شایع‌ترین دسته AKI با سهم ۵۵–۶۰٪) است.`
+    },
+    {
+      id: `q2`,
+      q: `۲. طبق اسلایدهای آموزشی، در مرحله دیورز و بهبودی نارسایی حاد کلیه (AKI) چه تغییر مهمی در رژیم تغذیه‌ای بیمار توصیه می‌شود؟`,
+      options: [
+        `محدودیت شدید پروتئین و مایعات تا انتهای فاز بهبودی`,
+        `حذف کامل کربوهیدرات‌ها و تجویز مکمل پتاسیم بدون محدودیت`,
+        `تجویز رژیم پر پروتئین و پر کالری در مرحله دیورز و بهبودی`,
+        `تجویز کی‌اگزالات به عنوان رژیم ثابت تمام بیماران دیورتیک`
+      ],
+      correct: 2,
+      feedback: `دقیقاً درست است! طبق اسلاید ۱۶، در مرحله دیورز و بهبودی که دفع ادرار افزایش یافته و بافت کلیه در حال بازسازی است، بیمار به رژیم پر پروتئین و پر کالری نیاز دارد.`
+    },
+    {
+      id: `q3`,
+      q: `۳. برون‌ده ادراری بیمار مبتلا به AKI در فاز اولیگوری طی ۲۴ ساعت گذشته ۴۵۰ میلی‌لیتر بوده و دفع دیگری نداشته است. بر اساس فرمول اسلاید ۱۶ و ۲۱، سقف مجاز مایع دریافتی او در ۲۴ ساعت آینده چقدر است؟`,
+      options: [
+        `۴۵۰ میلی‌لیتر`,
+        `۹۵۰ میلی‌لیتر`,
+        `۱۴۵۰ میلی‌لیتر`,
+        `۲۰۰۰ میلی‌لیتر`
+      ],
+      correct: 1,
+      feedback: `کاملاً درست! فرمول دریافت مایعات روزانه برابر است با Output + 500 mL. بنابراین: ۴۵۰ + ۵۰۰ = ۹۵۰ میلی‌لیتر.`
+    },
+    {
+      id: `q4`,
+      q: `۴. در بیمار مبتلا به CRF با کراتینین بالا و نبود سابقه آزمایشگاهی قبلی، کدام یافته سونوگرافی می‌تواند «علی‌رغم مزمن بودن بیماری» اندازه کلیه‌ها را نرمال یا بزرگ نشان دهد؟`,
+      options: [
+        `نفرواسکلروز هیپرتانسیو طولانی‌مدت`,
+        `نفروپاتی دیابتی یا کلیه پلی‌کیستیک (PKD)`,
+        `پیلونفریت مزمن دوطرفه`,
+        `آتروفی ایسکمیک کلیه`
+      ],
+      correct: 1,
+      feedback: `عالی! طبق هاریسون ۲۰۲۵، گرچه کلیه‌های کوچک و کورتکس نازک به نفع CKD است، اما در نفروپاتی دیابتی، آمیلوئیدوز، HIVAN و کلیه پلی‌کیستیک، اندازه کلیه در CKD ممکن است نرمال یا حتی بزرگ باشد.`
+    },
+    {
+      id: `q5`,
+      q: `۵. بیماری دارای eGFR برابر ۴۰ mL/min/1.73m² و نسبت آلبومین به کراتینین ادرار (ACR) برابر ۳۵۰ mg/g به مدت ۶ ماه است. بر اساس طبقه‌بندی KDIGO و اسلاید ۱۸ در کدام دسته قرار می‌گیرد؟`,
+      options: [
+        `مرحله ۲ (G2) و آلبومینوری A1 — خطر کم`,
+        `مرحله ۳ (G3b) و آلبومینوری A3 — خطر بسیار بالا`,
+        `مرحله ۴ (G4) و آلبومینوری A2 — خطر متوسط`,
+        `مرحله ۵ (G5) و آلبومینوری A3 — ESRD`
+      ],
+      correct: 1,
+      feedback: `صحیح! GFR بین ۳۰ تا ۵۹ در اسلاید ۱۸ معادل مرحله ۳ (و در جزئیات KDIGO زیرگروه G3b یعنی ۳۰–۴۴) و ACR بالای ۳۰۰ معادل دسته A3 است که در ماتریس KDIGO در منطقه خطر بسیار بالا قرار می‌گیرد.`
+    }
+  ];
+
+  /* ==================== PERSISTENCE HELPERS ==================== */
+  async function saveAppState() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        await window.notebookAppApi.setAppState(appState);
+      }
+    } catch (e) {
+      /* Ignore persistence failures safely */
+    }
+  }
+
+  /* ==================== INTERACTIVE HANDLERS (Hoisted Functions) ==================== */
+  function toggleStepDone(stepNum) {
+    var idx = appState.completedSteps.indexOf(stepNum);
+    if (idx === -1) {
+      appState.completedSteps.push(stepNum);
+    } else {
+      appState.completedSteps.splice(idx, 1);
+    }
+    renderProgressUI();
+    saveAppState();
+  }
+
+  function renderProgressUI() {
+    var totalSteps = 9;
+    var count = appState.completedSteps.length;
+    var pct = Math.round((count / totalSteps) * 100);
+
+    var labelEl = document.getElementById('progress-label');
+    if (labelEl) {
+      labelEl.textContent = count + ` از ` + totalSteps + ` گام (` + pct + `٪)`;
+    }
+    var fillEl = document.getElementById('progress-fill');
+    if (fillEl) {
+      fillEl.style.width = pct + `%`;
+    }
+    var barEl = document.getElementById('progress-bar-el');
+    if (barEl) {
+      barEl.setAttribute('aria-valuenow', String(count));
+    }
+
+    for (var s = 1; s <= 9; s++) {
+      var isDone = appState.completedSteps.indexOf(s) !== -1;
+      var btn = document.querySelector('[data-step-btn="' + s + '"]');
+      if (btn) {
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        var spanEl = btn.querySelector('span');
+        if (spanEl) {
+          spanEl.textContent = isDone ? `تکمیل‌شده ✓` : `تکمیل گام ۰` + s;
+        }
+      }
+      var tocLink = document.querySelector('.toc-link[data-step="' + s + '"]');
+      if (tocLink) {
+        if (isDone) tocLink.classList.add('is-done');
+        else tocLink.classList.remove('is-done');
+      }
+    }
+  }
+
+  function toggleAllMoreInfo() {
+    appState.allInfoExpanded = !appState.allInfoExpanded;
+    var detailsList = document.querySelectorAll('details.more-info');
+    appState.openInfos = [];
+    for (var i = 0; i < detailsList.length; i++) {
+      detailsList[i].open = appState.allInfoExpanded;
+      if (appState.allInfoExpanded && detailsList[i].dataset.infoId) {
+        appState.openInfos.push(detailsList[i].dataset.infoId);
+      }
+    }
+    var labelEl = document.getElementById('toggle-all-label');
+    if (labelEl) {
+      labelEl.textContent = appState.allInfoExpanded ? `بستن همه توضیحات بیشتر` : `باز کردن همه توضیحات بیشتر`;
+    }
+    saveAppState();
+  }
+
+  function handleResetProgress(btn) {
+    if (!btn) return;
+    if (btn.dataset.armed !== 'true') {
+      btn.dataset.armed = 'true';
+      var sp = btn.querySelector('span');
+      if (sp) sp.textContent = `برای تأیید بازنشانی دوباره کلیک کنید`;
+      setTimeout(function() {
+        if (btn.dataset.armed === 'true') {
+          btn.dataset.armed = 'false';
+          var sp2 = btn.querySelector('span');
+          if (sp2) sp2.textContent = `بازنشانی پیشرفت`;
+        }
+      }, 4500);
+      return;
+    }
+    btn.dataset.armed = 'false';
+    var spReset = btn.querySelector('span');
+    if (spReset) spReset.textContent = `بازنشانی پیشرفت`;
+
+    appState.completedSteps = [];
+    appState.quizAnswers = {};
+    appState.openInfos = [];
+    appState.allInfoExpanded = false;
+    var detailsList = document.querySelectorAll('details.more-info');
+    for (var i = 0; i < detailsList.length; i++) {
+      detailsList[i].open = false;
+    }
+    var labelEl = document.getElementById('toggle-all-label');
+    if (labelEl) labelEl.textContent = `باز کردن همه توضیحات بیشتر`;
+
+    renderProgressUI();
+    renderQuiz();
+    saveAppState();
+  }
+
+  function selectAkiCategory(cat) {
+    if (!akiCategories[cat]) return;
+    appState.selectedAkiCat = cat;
+
+    var btns = document.querySelectorAll('[data-aki-cat]');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-aki-cat') === cat) {
+        btns[i].classList.add('is-selected');
+      } else {
+        btns[i].classList.remove('is-selected');
+      }
+    }
+
+    var zones = ['pre', 'intra', 'post'];
+    for (var z = 0; z < zones.length; z++) {
+      var box = document.getElementById('svg-box-' + zones[z]);
+      if (box) {
+        if (zones[z] === cat) {
+          box.setAttribute('fill', 'var(--primary-container)');
+          box.setAttribute('stroke', 'var(--primary)');
+          box.setAttribute('stroke-width', '2.5');
+        } else {
+          box.setAttribute('fill', 'var(--background)');
+          box.setAttribute('stroke', 'var(--outline-variant)');
+          box.setAttribute('stroke-width', '1.5');
+        }
+      }
+    }
+
+    var data = akiCategories[cat];
+    var container = document.getElementById('aki-cat-detail');
+    if (container) {
+      var causesHtml = '';
+      for (var c = 0; c < data.causes.length; c++) {
+        causesHtml += `<li>` + data.causes[c] + `</li>`;
+      }
+      container.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">` +
+          `<h4 style="margin:0; font-family:var(--font-headline); font-weight:700;">` + data.title + `</h4>` +
+          `<span class="chip" data-status="` + data.status + `">` + data.badge + `</span>` +
+        `</div>` +
+        `<p style="margin:0 0 var(--space-sm) 0;"><strong>مکانیسم اصلی:</strong> ` + data.mechanism + `</p>` +
+        `<ul class="clean-list" style="margin-bottom:var(--space-sm);">` + causesHtml + `</ul>` +
+        `<p style="margin:0; font-size:0.9rem; color:var(--on-primary-container); background:var(--primary-container); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded);"><strong>نکته بالینی:</strong> ` + data.pearl + `</p>`;
+    }
+    saveAppState();
+  }
+
+  function loadAkiPreset(type) {
+    var baseEl = document.getElementById('calc-base-cr');
+    var currEl = document.getElementById('calc-curr-cr');
+    var bunEl = document.getElementById('calc-bun');
+    var unaEl = document.getElementById('calc-una');
+    var pnaEl = document.getElementById('calc-pna');
+    var ucrEl = document.getElementById('calc-ucr');
+    var uoEl = document.getElementById('calc-uo');
+    if (!baseEl || !currEl || !bunEl || !unaEl || !pnaEl || !ucrEl || !uoEl) return;
+
+    if (type === 'prerenal') {
+      baseEl.value = 1.0; currEl.value = 1.8; bunEl.value = 46;
+      unaEl.value = 10; pnaEl.value = 138; ucrEl.value = 150; uoEl.value = 0.4;
+    } else if (type === 'atn') {
+      baseEl.value = 1.1; currEl.value = 2.6; bunEl.value = 34;
+      unaEl.value = 48; pnaEl.value = 136; ucrEl.value = 52; uoEl.value = 0.35;
+    } else {
+      baseEl.value = 1.0; currEl.value = 4.2; bunEl.value = 82;
+      unaEl.value = 55; pnaEl.value = 134; ucrEl.value = 40; uoEl.value = 0.2;
+    }
+    updateAkiCalculator();
+  }
+
+  function updateAkiCalculator() {
+    var baseCr = parseFloat((document.getElementById('calc-base-cr') || {}).value) || 1.0;
+    var currCr = parseFloat((document.getElementById('calc-curr-cr') || {}).value) || 1.0;
+    var bun = parseFloat((document.getElementById('calc-bun') || {}).value) || 20;
+    var una = parseFloat((document.getElementById('calc-una') || {}).value) || 10;
+    var pna = parseFloat((document.getElementById('calc-pna') || {}).value) || 138;
+    var ucr = parseFloat((document.getElementById('calc-ucr') || {}).value) || 100;
+    var uo = parseFloat((document.getElementById('calc-uo') || {}).value);
+    if (isNaN(uo)) uo = 0.5;
+
+    appState.calcInputs = { baseCr: baseCr, currCr: currCr, bun: bun, una: una, pna: pna, ucr: ucr, uo: uo };
+
+    var ratioCr = currCr / Math.max(baseCr, 0.1);
+    var deltaCr = currCr - baseCr;
+    var bunCrRatio = bun / Math.max(currCr, 0.1);
+    var fena = ((una * currCr) / Math.max(pna * ucr, 1)) * 100;
+
+    // KDIGO Staging
+    var stage = 0;
+    var stageStatus = 'ok';
+    var stageLabel = `بدون معیار AKI`;
+    if (ratioCr >= 3.0 || currCr >= 4.0 || uo < 0.3) {
+      stage = 3; stageStatus = 'alert'; stageLabel = `KDIGO مرحله ۳ (شدید)`;
+    } else if (ratioCr >= 2.0 || uo < 0.5) {
+      stage = 2; stageStatus = 'warn'; stageLabel = `KDIGO مرحله ۲ (متوسط)`;
+    } else if (ratioCr >= 1.5 || deltaCr >= 0.3) {
+      stage = 1; stageStatus = 'info'; stageLabel = `KDIGO مرحله ۱ (خفیف)`;
+    }
+
+    var fenaStatus = fena <= 1.0 ? 'info' : 'warn';
+    var fenaText = fena <= 1.0
+      ? `به نفع پیش‌کلیوی (بازجذب حفظ‌شده سدیم؛ با استثناهای سپسیس اولیه یا کنتراست)`
+      : `به نفع آسیب داخل‌کلیوی (مانند ATN) یا فاز دیررس انسداد`;
+
+    var bunText = bunCrRatio > 20
+      ? `نسبت بالای ۲۰ (تغلیظ ادرار و بازجذب اوره در پیش‌کلیوی یا کاتابولیسم)`
+      : `نسبت ≤ ۲۰ (همخوان با آسیب پارانشیمی/توبولی)`;
+
+    var outEl = document.getElementById('aki-calc-results');
+    if (outEl) {
+      outEl.innerHTML =
+        `<div class="status-card" data-status="` + stageStatus + `">` +
+          `<div class="kpi-label">مرحله‌بندی KDIGO</div>` +
+          `<div class="kpi-value">` + stageLabel + `</div>` +
+          `<div class="kpi-caption">افزایش کراتینین: <bdi dir="ltr">` + ratioCr.toFixed(2) + `×</bdi> پایه</div>` +
+        `</div>` +
+        `<div class="status-card" data-status="` + fenaStatus + `">` +
+          `<div class="kpi-label">کسر دفعی سدیم (FENa)</div>` +
+          `<div class="kpi-value mono-num"><bdi dir="ltr">` + fena.toFixed(2) + `%</bdi></div>` +
+          `<div class="kpi-caption">` + fenaText + `</div>` +
+        `</div>` +
+        `<div class="status-card" data-status="info">` +
+          `<div class="kpi-label">نسبت BUN به کراتینین</div>` +
+          `<div class="kpi-value mono-num"><bdi dir="ltr">` + bunCrRatio.toFixed(1) + ` : 1</bdi></div>` +
+          `<div class="kpi-caption">` + bunText + `</div>` +
+        `</div>`;
+    }
+    saveAppState();
+  }
+
+  function selectAkiPhase(phaseNum) {
+    if (!akiPhases[phaseNum]) return;
+    appState.selectedAkiPhase = phaseNum;
+
+    var btns = document.querySelectorAll('[data-phase]');
+    for (var i = 0; i < btns.length; i++) {
+      if (parseInt(btns[i].getAttribute('data-phase'), 10) === phaseNum) {
+        btns[i].classList.add('is-selected');
+      } else {
+        btns[i].classList.remove('is-selected');
+      }
+    }
+
+    for (var p = 1; p <= 4; p++) {
+      var band = document.getElementById('phase-band-' + p);
+      if (band) {
+        band.setAttribute('opacity', p === phaseNum ? '0.14' : '0');
+      }
+    }
+
+    var info = akiPhases[phaseNum];
+    var detailEl = document.getElementById('aki-phase-detail');
+    if (detailEl) {
+      detailEl.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">` +
+          `<h4 style="margin:0; font-family:var(--font-headline); font-weight:700;">` + info.title + `</h4>` +
+          `<span class="chip" data-status="` + info.status + `">` + info.duration + `</span>` +
+        `</div>` +
+        `<p style="margin:0 0 var(--space-sm) 0;">` + info.summary + `</p>` +
+        `<p style="margin:0; font-size:0.9rem; color:var(--on-primary-container); background:var(--primary-container); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded);"><strong>تمرکز پرستاری و درمانی:</strong> ` + info.focus + `</p>`;
+    }
+    saveAppState();
+  }
+
+  /* Dual-input dedicated handlers for Fluid Balance Calculator */
+  function syncFluidFromSlider(val) {
+    var numEl = document.getElementById('fluid-urine-num');
+    if (numEl) numEl.value = val;
+    appState.fluidUrine = parseFloat(val) || 0;
+    updateFluidOutput();
+  }
+  function syncFluidFromNumber(val) {
+    var sliderEl = document.getElementById('fluid-urine-slider');
+    if (sliderEl) sliderEl.value = Math.min(4000, Math.max(0, parseFloat(val) || 0));
+    appState.fluidUrine = parseFloat(val) || 0;
+    updateFluidOutput();
+  }
+  function updateFluidOutput() {
+    var urine = parseFloat((document.getElementById('fluid-urine-num') || {}).value);
+    if (isNaN(urine)) urine = 0;
+    var other = parseFloat((document.getElementById('fluid-other') || {}).value);
+    if (isNaN(other)) other = 0;
+
+    appState.fluidUrine = urine;
+    appState.fluidOther = other;
+
+    var totalOutput = urine + other;
+    var targetInput = totalOutput + 500;
+    var status = urine < 400 ? 'alert' : (urine > 2500 ? 'warn' : 'ok');
+    var note = urine < 400
+      ? `اولیگوری (<bdi dir="ltr">&lt; 400 mL/24h</bdi>): خطر بالای اضافه‌بار مایع و ادم ریه؛ محدودیت دقیق رعایت شود.`
+      : (urine > 2500
+          ? `فاز دیورز: خطر کم‌آبی و افت الکترولیت‌ها؛ مایعات و الکترولیت‌ها دقیق جایگزین شود.`
+          : `برون‌ده در محدوده قابل قبول؛ طبق فرمول استاندارد تنظیم شود.`);
+
+    var cardEl = document.getElementById('fluid-result-card');
+    if (cardEl) {
+      cardEl.setAttribute('data-status', status);
+      cardEl.innerHTML =
+        `<div class="kpi-label">سقف مجاز مایع دریافتی در ۲۴ ساعت آینده</div>` +
+        `<div class="kpi-value mono-num"><bdi dir="ltr">` + targetInput + ` mL</bdi></div>` +
+        `<div class="kpi-caption">محاسبه: (<bdi dir="ltr">` + urine + ` + ` + other + `) + 500 mL</bdi> — ` + note + `</div>`;
+    }
+    saveAppState();
+  }
+
+  /* Dual-input dedicated handlers for CKD KDIGO GFR Simulator */
+  function syncCkdGfrFromSlider(val) {
+    var numEl = document.getElementById('ckd-gfr-num');
+    if (numEl) numEl.value = val;
+    appState.ckdGfr = parseFloat(val) || 48;
+    updateCkdMatrix();
+  }
+  function syncCkdGfrFromNumber(val) {
+    var sliderEl = document.getElementById('ckd-gfr-slider');
+    if (sliderEl) sliderEl.value = Math.min(115, Math.max(5, parseFloat(val) || 5));
+    appState.ckdGfr = parseFloat(val) || 48;
+    updateCkdMatrix();
+  }
+  function updateCkdMatrix() {
+    var gfr = parseFloat((document.getElementById('ckd-gfr-num') || {}).value);
+    if (isNaN(gfr)) gfr = 48;
+    var albEl = document.getElementById('ckd-alb-select');
+    var alb = albEl ? albEl.value : 'A2';
+
+    appState.ckdGfr = gfr;
+    appState.ckdAlb = alb;
+
+    var gCat = 'G1';
+    var slideStage = 'مرحله ۱ (اسلاید ۱۸)';
+    if (gfr < 15) { gCat = 'G5'; slideStage = 'مرحله ۵ — نارسایی تثبیت‌شده / ESRD'; }
+    else if (gfr < 30) { gCat = 'G4'; slideStage = 'مرحله ۴ — کاهش شدید GFR'; }
+    else if (gfr < 45) { gCat = 'G3b'; slideStage = 'مرحله ۳ (زیرگروه G3b) — کاهش متوسط تا شدید'; }
+    else if (gfr < 60) { gCat = 'G3a'; slideStage = 'مرحله ۳ (زیرگروه G3a) — کاهش خفیف تا متوسط'; }
+    else if (gfr < 90) { gCat = 'G2'; slideStage = 'مرحله ۲ — کاهش خفیف GFR'; }
+    else { gCat = 'G1'; slideStage = 'مرحله ۱ — GFR طبیعی (نیازمند نشانگر آسیب کلیوی)'; }
+
+    var cellId = gCat + '-' + alb;
+    var cells = document.querySelectorAll('.kdigo-cell');
+    for (var i = 0; i < cells.length; i++) {
+      if (cells[i].getAttribute('data-cell') === cellId) {
+        cells[i].classList.add('is-current');
+      } else {
+        cells[i].classList.remove('is-current');
+      }
+    }
+
+    var riskStatus = 'ok';
+    var riskText = `خطر کم`;
+    if ((gCat === 'G1' || gCat === 'G2') && alb === 'A1') {
+      riskStatus = 'ok'; riskText = `خطر کم (بدون نشانگر آسیب، CKD محسوب نمی‌شود)`;
+    } else if (cellId === 'G1-A2' || cellId === 'G2-A2' || cellId === 'G3a-A1') {
+      riskStatus = 'warn'; riskText = `خطر متوسط — پیگیری دوره‌ای سالانه و کنترل عوامل خطر`;
+    } else if (cellId === 'G1-A3' || cellId === 'G2-A3' || cellId === 'G3a-A2' || cellId === 'G3b-A1') {
+      riskStatus = 'warn'; riskText = `خطر بالا — کنترل فشرده فشار خون (< ۱۳۰/۸۰)، ACEi/ARB و ارجاع نفرولوژی`;
+    } else {
+      riskStatus = 'alert'; riskText = `خطر بسیار بالا — مراقبت تخصصی نفرولوژی و برنامه‌ریزی درمان جایگزین کلیه در مراحل ۴ و ۵`;
+    }
+
+    var sumEl = document.getElementById('ckd-stage-summary');
+    if (sumEl) {
+      sumEl.setAttribute('data-status', riskStatus);
+      sumEl.innerHTML =
+        `<div class="kpi-label">موقعیت بیمار در ماتریس KDIGO (<bdi dir="ltr">` + gCat + ` / ` + alb + `</bdi>)</div>` +
+        `<div class="kpi-value">` + slideStage + `</div>` +
+        `<div class="kpi-caption">` + riskText + `</div>`;
+    }
+    saveAppState();
+  }
+
+  function selectUremicSystem(sysNum) {
+    if (!uremicSystems[sysNum]) return;
+    appState.selectedUremicSys = sysNum;
+
+    var btns = document.querySelectorAll('[data-sys]');
+    for (var i = 0; i < btns.length; i++) {
+      if (parseInt(btns[i].getAttribute('data-sys'), 10) === sysNum) {
+        btns[i].classList.add('is-selected');
+      } else {
+        btns[i].classList.remove('is-selected');
+      }
+    }
+
+    var sys = uremicSystems[sysNum];
+    var box = document.getElementById('uremic-system-detail');
+    if (box) {
+      var listHtml = '';
+      for (var k = 0; k < sys.items.length; k++) {
+        listHtml += `<li>` + sys.items[k] + `</li>`;
+      }
+      box.innerHTML =
+        `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">` +
+          `<h4 style="margin:0; font-family:var(--font-headline); font-weight:700;">` + sys.title + `</h4>` +
+          `<span class="chip" data-status="info">` + sys.badge + `</span>` +
+        `</div>` +
+        `<ul class="clean-list" style="margin-bottom:var(--space-md);">` + listHtml + `</ul>` +
+        `<p style="margin:0; font-size:0.9rem; color:var(--on-primary-container); background:var(--primary-container); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded);"><strong>پیام بالینی:</strong> ` + sys.note + `</p>`;
+    }
+    saveAppState();
+  }
+
+  function answerQuiz(qId, optIndex) {
+    appState.quizAnswers[qId] = optIndex;
+    renderQuiz();
+    saveAppState();
+  }
+
+  function renderQuiz() {
+    var container = document.getElementById('quiz-container');
+    if (!container) return;
+
+    var score = 0;
+    var html = '';
+    for (var i = 0; i < quizData.length; i++) {
+      var q = quizData[i];
+      var chosen = appState.quizAnswers[q.id];
+      var isAnswered = typeof chosen === 'number';
+      if (isAnswered && chosen === q.correct) score++;
+
+      var optsHtml = '';
+      for (var j = 0; j < q.options.length; j++) {
+        var cls = 'quiz-opt';
+        if (isAnswered) {
+          if (j === q.correct) cls += ' is-correct';
+          else if (j === chosen) cls += ' is-wrong';
+        }
+        optsHtml += `<button type="button" class="` + cls + `" onclick="answerQuiz('` + q.id + `', ` + j + `)">` + q.options[j] + `</button>`;
+      }
+
+      var fbCls = isAnswered ? 'quiz-feedback is-visible' : 'quiz-feedback';
+      html +=
+        `<div class="quiz-card">` +
+          `<p class="quiz-q">` + q.q + `</p>` +
+          `<div class="quiz-options">` + optsHtml + `</div>` +
+          `<div class="` + fbCls + `">` + q.feedback + `</div>` +
+        `</div>`;
+    }
+
+    container.innerHTML = html;
+    var scoreChip = document.getElementById('quiz-score-chip');
+    if (scoreChip) {
+      scoreChip.textContent = `امتیاز: ` + score + ` از ` + quizData.length;
+      scoreChip.setAttribute('data-status', score >= 4 ? 'ok' : (score >= 2 ? 'info' : 'warn'));
+    }
+  }
+
+  function bindMoreInfoListeners() {
+    var detailsList = document.querySelectorAll('details.more-info');
+    for (var i = 0; i < detailsList.length; i++) {
+      detailsList[i].addEventListener('toggle', function(ev) {
+        var el = ev.currentTarget;
+        var id = el.dataset.infoId;
+        if (!id) return;
+        var idx = appState.openInfos.indexOf(id);
+        if (el.open && idx === -1) appState.openInfos.push(id);
+        if (!el.open && idx !== -1) appState.openInfos.splice(idx, 1);
+        saveAppState();
+      });
+    }
+  }
+
+  function setupScrollSpyAndReveals() {
+    var sections = document.querySelectorAll('.chapter-section');
+    if ('IntersectionObserver' in window) {
+      var revealObs = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            revealObs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      var spyObs = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var id = entries[i].target.id;
+            var stepNum = id.replace('step-', '');
+            var links = document.querySelectorAll('.toc-link');
+            for (var k = 0; k < links.length; k++) {
+              if (links[k].getAttribute('data-step') === stepNum) {
+                links[k].classList.add('is-active');
+              } else {
+                links[k].classList.remove('is-active');
+              }
+            }
+          }
+        }
+      }, { rootMargin: '-20% 0px -65% 0px' });
+
+      for (var s = 0; s < sections.length; s++) {
+        revealObs.observe(sections[s]);
+        spyObs.observe(sections[s]);
+      }
+    }
+  }
+
+  function restoreFromState(saved) {
+    if (!saved || typeof saved !== 'object') return;
+    if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+    if (Array.isArray(saved.openInfos)) appState.openInfos = saved.openInfos;
+    if (saved.selectedAkiCat && akiCategories[saved.selectedAkiCat]) appState.selectedAkiCat = saved.selectedAkiCat;
+    if (saved.selectedAkiPhase && akiPhases[saved.selectedAkiPhase]) appState.selectedAkiPhase = saved.selectedAkiPhase;
+    if (saved.selectedUremicSys && uremicSystems[saved.selectedUremicSys]) appState.selectedUremicSys = saved.selectedUremicSys;
+    if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+    if (typeof saved.allInfoExpanded === 'boolean') appState.allInfoExpanded = saved.allInfoExpanded;
+    if (saved.calcInputs && typeof saved.calcInputs === 'object') appState.calcInputs = saved.calcInputs;
+    if (typeof saved.fluidUrine === 'number') appState.fluidUrine = saved.fluidUrine;
+    if (typeof saved.fluidOther === 'number') appState.fluidOther = saved.fluidOther;
+    if (typeof saved.ckdGfr === 'number') appState.ckdGfr = saved.ckdGfr;
+    if (typeof saved.ckdAlb === 'string') appState.ckdAlb = saved.ckdAlb;
+  }
+
+  function applyRestoredInputs() {
+    var c = appState.calcInputs;
+    var map = {
+      'calc-base-cr': c.baseCr,
+      'calc-curr-cr': c.currCr,
+      'calc-bun': c.bun,
+      'calc-una': c.una,
+      'calc-pna': c.pna,
+      'calc-ucr': c.ucr,
+      'calc-uo': c.uo
+    };
+    for (var id in map) {
+      var el = document.getElementById(id);
+      if (el && map[id] !== undefined) el.value = map[id];
+    }
+
+    var fuSlider = document.getElementById('fluid-urine-slider');
+    var fuNum = document.getElementById('fluid-urine-num');
+    var foEl = document.getElementById('fluid-other');
+    if (fuSlider) fuSlider.value = Math.min(4000, Math.max(0, appState.fluidUrine));
+    if (fuNum) fuNum.value = appState.fluidUrine;
+    if (foEl) foEl.value = appState.fluidOther;
+
+    var gSlider = document.getElementById('ckd-gfr-slider');
+    var gNum = document.getElementById('ckd-gfr-num');
+    var albSel = document.getElementById('ckd-alb-select');
+    if (gSlider) gSlider.value = Math.min(115, Math.max(5, appState.ckdGfr));
+    if (gNum) gNum.value = appState.ckdGfr;
+    if (albSel) albSel.value = appState.ckdAlb;
+
+    var detailsList = document.querySelectorAll('details.more-info');
+    for (var i = 0; i < detailsList.length; i++) {
+      var infoId = detailsList[i].dataset.infoId;
+      if (appState.allInfoExpanded || (infoId && appState.openInfos.indexOf(infoId) !== -1)) {
+        detailsList[i].open = true;
+      }
+    }
+    var labelEl = document.getElementById('toggle-all-label');
+    if (labelEl) {
+      labelEl.textContent = appState.allInfoExpanded ? `بستن همه توضیحات بیشتر` : `باز کردن همه توضیحات بیشتر`;
+    }
+  }
+
+  async function initApp() {
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        var saved = await window.notebookAppApi.getAppState();
+        if (saved) restoreFromState(saved);
+      }
+    } catch (e) {
+      /* Safe fallback when running standalone */
+    }
+
+    applyRestoredInputs();
+    renderProgressUI();
+    selectAkiCategory(appState.selectedAkiCat);
+    updateAkiCalculator();
+    selectAkiPhase(appState.selectedAkiPhase);
+    updateFluidOutput();
+    updateCkdMatrix();
+    selectUremicSystem(appState.selectedUremicSys);
+    renderQuiz();
+    bindMoreInfoListeners();
+    setupScrollSpyAndReveals();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    try {
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    } catch (e) {
+      /* Ignore */
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+</script>
+</body>
+</html>
