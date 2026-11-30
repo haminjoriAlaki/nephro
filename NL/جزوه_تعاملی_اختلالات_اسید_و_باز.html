@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>جزوه تعاملی آموزش بالینی اختلالات اسید و باز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --positive-tint: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+      --warning: #b86e00;
+      --warning-tint: color-mix(in srgb, var(--data-3) 12%, var(--background));
+      --error-tint: color-mix(in srgb, var(--error) 10%, var(--background));
+      --focus: #0f7c8a;
+
+      /* Fonts (Persian first, then Vitals faces + JetBrains Mono) */
+      --font-headline: 'Vazirmatn', 'Figtree', sans-serif;
+      --font-body: 'Vazirmatn', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Vazirmatn', 'Figtree', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --focus-ring: 0 0 0 3px color-mix(in srgb, var(--primary) 28%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p { margin: 0 0 var(--space-md); max-width: 72ch; }
+    ul, ol { margin: 0 0 var(--space-md); padding-inline-start: var(--space-lg); }
+    li { margin-bottom: var(--space-xs); }
+
+    .num, .formula-ltr {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    /* Masthead / Header */
+    .masthead {
+      padding: var(--space-lg) 0 var(--space-md);
+      border-bottom: var(--card-border);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.04rem, 1rem + 0.25vw, 1.15rem);
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Reference range strip */
+    .ref-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+    .metric-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .metric-caption[data-status="ok"] { color: var(--secondary); font-weight: 600; }
+    .metric-caption[data-status="alert"] { color: var(--error); font-weight: 600; }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-tint);
+      color: var(--warning);
+    }
+
+    /* Section TOC Nav */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .toc-link:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Sections */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .chapter:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .chapter-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .chapter-lede {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Wash surface bands */
+    .wash-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .white-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Step cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+    }
+    .step-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    /* Expandable "توضیحات بیشتر" Clinical Pearls */
+    .more-info-box {
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      background: var(--primary-container);
+      overflow: hidden;
+    }
+    .more-info-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: start;
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .more-info-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .more-info-trigger:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .more-info-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .more-info-badge {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-primary-container);
+      border: var(--card-border);
+    }
+    .more-info-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+      color: var(--on-primary-container);
+    }
+    .more-info-trigger[aria-expanded="true"] .more-info-chevron {
+      transform: rotate(180deg);
+    }
+    .more-info-content {
+      display: none;
+      background: var(--background);
+      border-top: var(--card-border);
+      padding: var(--space-lg);
+      color: var(--on-surface);
+    }
+    .more-info-content.is-open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .ref-citation {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Calculator layout */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .field-unit {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: var(--body-size);
+      direction: ltr;
+      text-align: left;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .calc-error-banner {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--error-tint);
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border-inline-start: var(--status-bar-width) solid var(--error);
+    }
+    .calc-error-banner.is-visible { display: block; }
+
+    .calc-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Reference range visual bar (Vitals Treatment 5) */
+    .range-meter {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .range-meter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .range-svg {
+      width: 100%;
+      height: 56px;
+      display: block;
+    }
+
+    /* Gamblegram / Visual diagrams */
+    .gamble-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .formula-banner {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .formula-math {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Decision Tree */
+    .tree-container {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .tree-node {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .tree-node-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: start;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .tree-node-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .tree-node-btn:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .tree-node-btn[aria-expanded="true"] {
+      background: var(--surface-container-low);
+      border-bottom: var(--card-border);
+    }
+    .tree-node-body {
+      display: none;
+      padding: var(--space-lg);
+      gap: var(--space-md);
+    }
+    .tree-node-body.is-open {
+      display: grid;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .tree-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .branch-card {
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .branch-card[data-branch="high"] { border-inline-start-color: var(--error); }
+    .branch-card[data-branch="normal"] { border-inline-start-color: var(--data-3); }
+    .branch-card[data-branch="ok"] { border-inline-start-color: var(--tertiary); }
+
+    /* Two-column comparison / manifests */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Filter buttons row for metabolic alkalosis */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Quiz section */
+    .quiz-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-labs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .lab-pill {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-2xs) var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      direction: ltr;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--body-size);
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .quiz-opt-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-tint);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-container-low);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .quiz-feedback[data-result="ok"] {
+      border-inline-start-color: var(--tertiary);
+      background: var(--positive-tint);
+    }
+    .quiz-feedback[data-result="wrong"] {
+      border-inline-start-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .calc-layout, .gamble-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .wash-band, .white-panel, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- MASTHEAD -->
+      <header class="masthead">
+        <div class="kicker-row">
+          <span class="kicker">
+            <i data-lucide="activity" aria-hidden="true" width="16" height="16"></i>
+            جزوه جامع آموزش بالینی نفرولوژی و طب داخلی
+          </span>
+          <span class="chip" data-status="info">منبع محوری: اسید و باز + Harrison 2025 و Cecil 2022</span>
+        </div>
+
+        <h1 class="title">تشخیص و تفسیر بالینی اختلالات اسید و باز</h1>
+        <p class="lede">
+          راهنمای گام‌به‌گام تفسیر گازهای خون شریانی (ABG)، محاسبه شکاف آنیونی (Anion Gap)، نسبت دلتا-دلتا، الگوریتم‌های افتراق اسیدوز و آلکالوز متابولیک و تنفسی، همراه با ماشین‌حساب بالینی و مرواریدهای تکمیلی رفرنس‌های هاریسون ۲۰۲۵ و سیسیل ۲۰۲۲.
+        </p>
+
+        <!-- Target physiological reference range cards -->
+        <div class="ref-strip" aria-label="مقادیر مرجع فیزیولوژیک">
+          <div class="status-card" data-status="ok">
+            <span class="metric-label">اسیدیته خون شریانی (pH)</span>
+            <span class="metric-value num">7.35 – 7.45</span>
+            <span class="metric-caption" data-status="ok">محدوده هدف فیزیولوژیک</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="metric-label">فشار نسبی دی‌اکسید کربن (PaCO₂)</span>
+            <span class="metric-value num">35 – 45 mmHg</span>
+            <span class="metric-caption" data-status="ok">محدوده نرمال تهویه آلوئولی</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="metric-label">بیکربنات سرم (HCO₃⁻)</span>
+            <span class="metric-value num">22 – 26 mEq/L</span>
+            <span class="metric-caption" data-status="ok">محدوده نرمال متابولیک</span>
+          </div>
+          <div class="status-card" data-status="info">
+            <span class="metric-label">شکاف آنیونی سرم (Anion Gap)</span>
+            <span class="metric-value num">12 ± 2 mEq/L</span>
+            <span class="metric-caption">وابسته به آلبومین سرم</span>
+          </div>
+        </div>
+
+        <nav class="toc-nav" aria-label="فهرست بخش‌های جزوه">
+          <a class="toc-link" href="#sec-approach">۱. اپروچ ۵ مرحله‌ای و ماشین‌حساب</a>
+          <a class="toc-link" href="#sec-ag">۲. آنیون گپ و دلتا-دلتا</a>
+          <a class="toc-link" href="#sec-met-acidosis">۳. اسیدوز متابولیک و درخت تشخیصی</a>
+          <a class="toc-link" href="#sec-met-alkalosis">۴. آلکالوز متابولیک</a>
+          <a class="toc-link" href="#sec-resp">۵. اختلالات تنفسی و فرمول‌های جبرانی</a>
+          <a class="toc-link" href="#sec-quiz">۶. کوییز کیس‌محور</a>
+        </nav>
+      </header>
+
+      <!-- SECTION 1: APPROACH & INTERACTIVE CALCULATOR -->
+      <section id="sec-approach" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش اول · روش برخورد نظام‌مند و ابزار محاسبه بالینی</span>
+          <h2 class="chapter-title">نرمال بودن pH و HCO₃⁻ نشانه سلامت اسید و باز نیست؛ همیشه Anion Gap را حساب کنید</h2>
+          <p class="chapter-lede">
+            در اپروچ بالینی، تکیه صرف به نرمال بودن <bdi dir="ltr">pH</bdi>، <bdi dir="ltr">PaCO₂</bdi> و <bdi dir="ltr">HCO₃⁻</bdi> می‌تواند اختلالات مختلط شدید را پنهان کند. گام‌های پنج‌گانه زیر باید برای هر بیمار به ترتیب اجرا شوند.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-item">
+            <span class="step-badge">1</span>
+            <h3 class="step-title">بررسی pH و همخوانی ABG</h3>
+            <p>تشخیص اسیدمی (<bdi dir="ltr">pH &lt; 7.35</bdi>) یا آلکالمی (<bdi dir="ltr">pH &gt; 7.45</bdi>). اگر pH نرمال است اما <bdi dir="ltr">PaCO₂</bdi> یا <bdi dir="ltr">HCO₃⁻</bdi> غیرنرمال‌اند، اختلال مختلط حتمی است.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-badge">2</span>
+            <h3 class="step-title">تعیین اختلال اولیه</h3>
+            <p>مقایسه جهت تغییر <bdi dir="ltr">PaCO₂</bdi> (تنفسی) و <bdi dir="ltr">HCO₃⁻</bdi> (متابولیک) با جهت تغییر <bdi dir="ltr">pH</bdi> برای یافتن اختلال غالب.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-badge">3</span>
+            <h3 class="step-title">بررسی جبران (فرمول وینتر و جدول جبرانی)</h3>
+            <p>در اسیدوز متابولیک، بررسی <bdi dir="ltr">PaCO₂</bdi> مورد انتظار با فرمول وینتر (<bdi dir="ltr">1.5 × HCO₃⁻ + 8 ± 2</bdi>)؛ اگر <bdi dir="ltr">PaCO₂</bdi> خارج از بازه باشد، اختلال تنفسی همزمان وجود دارد.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-badge">4</span>
+            <h3 class="step-title">محاسبه الزامی Anion Gap</h3>
+            <p>حتی با <bdi dir="ltr">pH = 7.40</bdi> و <bdi dir="ltr">HCO₃⁻ = 25</bdi>، فرمول <bdi dir="ltr">AG = Na − (HCO₃⁻ + Cl⁻)</bdi> را حساب کنید تا اسیدوز با آنیون گپ بالا مخفی نماند.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-badge">5</span>
+            <h3 class="step-title">محاسبه نسبت دلتا (<bdi dir="ltr">ΔAG / ΔHCO₃⁻</bdi>)</h3>
+            <p>در صورت بالا بودن AG، مقایسه <bdi dir="ltr">ΔAG = AG − 12</bdi> با <bdi dir="ltr">ΔHCO₃⁻ = 24 − HCO₃⁻</bdi> برای کشف آلکالوز یا اسیدوز متابولیک همزمان.</p>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE CALCULATOR -->
+        <div class="wash-band" id="calculator-panel">
+          <div class="kicker-row">
+            <div>
+              <h3 style="font-size: var(--subhead-size); font-weight: 800;">ماشین‌حساب بالینی ABG، فرمول وینتر، آنیون گپ و دلتا-دلتا</h3>
+              <p style="margin: 0; color: var(--on-surface-variant); font-size: var(--label-size);">
+                مقادیر بیمار را وارد کنید یا یکی از کیس‌های واقعی جزوه را برای مشاهده تحلیل لحظه‌ای انتخاب نمایید.
+              </p>
+            </div>
+            <button type="button" class="btn btn-ghost" onclick="resetCalculator()">
+              <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+              بازگشت به مقادیر نرمال
+            </button>
+          </div>
+
+          <div class="presets-row" role="group" aria-label="کیس‌های آماده برای محاسبه">
+            <button type="button" class="btn btn-secondary" id="preset-btn-1" onclick="loadCalcPreset('case1')">
+              کیس ۱ جزوه: ظاهر نرمال + AG بالا (الکلی با استفراغ)
+            </button>
+            <button type="button" class="btn btn-secondary" id="preset-btn-2" onclick="loadCalcPreset('case2')">
+              کیس ۲ جزوه: اسیدوز متابولیک + آلکالوز تنفسی
+            </button>
+            <button type="button" class="btn btn-secondary" id="preset-btn-3" onclick="loadCalcPreset('case3')">
+              کیس ۳ جزوه: اسیدوز لاکتیک خالص (Cr 1.2)
+            </button>
+            <button type="button" class="btn btn-secondary" id="preset-btn-4" onclick="loadCalcPreset('case4')">
+              مثال بالینی: اسیدوز تنفسی حاد
+            </button>
+          </div>
+
+          <div class="calc-layout">
+            <!-- Inputs -->
+            <div class="white-panel">
+              <div class="inputs-grid">
+                <div class="field-group">
+                  <label class="field-label" for="inp-ph">
+                    <span>اسیدیته (pH)</span>
+                    <span class="field-unit">7.35–7.45</span>
+                  </label>
+                  <input class="field-input" id="inp-ph" type="number" step="0.01" min="6.50" max="7.90" value="7.40" oninput="runAbgCalculator()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inp-pco2">
+                    <span>PaCO₂</span>
+                    <span class="field-unit">mmHg</span>
+                  </label>
+                  <input class="field-input" id="inp-pco2" type="number" step="1" min="5" max="140" value="40" oninput="runAbgCalculator()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inp-hco3">
+                    <span>HCO₃⁻</span>
+                    <span class="field-unit">mEq/L</span>
+                  </label>
+                  <input class="field-input" id="inp-hco3" type="number" step="0.5" min="1" max="70" value="25" oninput="runAbgCalculator()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inp-na">
+                    <span>سدیم (Na⁺)</span>
+                    <span class="field-unit">mEq/L</span>
+                  </label>
+                  <input class="field-input" id="inp-na" type="number" step="1" min="90" max="190" value="135" oninput="runAbgCalculator()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inp-cl">
+                    <span>کلر (Cl⁻)</span>
+                    <span class="field-unit">mEq/L</span>
+                  </label>
+                  <input class="field-input" id="inp-cl" type="number" step="1" min="50" max="150" value="80" oninput="runAbgCalculator()">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="inp-alb">
+                    <span>آلبومین (اختیاری)</span>
+                    <span class="field-unit">g/dL</span>
+                  </label>
+                  <input class="field-input" id="inp-alb" type="number" step="0.1" min="0.5" max="6.5" value="4.0" oninput="runAbgCalculator()">
+                </div>
+              </div>
+
+              <div class="calc-error-banner" id="calc-error" role="alert"></div>
+
+              <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+                فرمول‌های مبنا: <span class="formula-ltr">AG = Na − (Cl + HCO₃⁻)</span> · <span class="formula-ltr">Winter: PaCO₂ = 1.5(HCO₃⁻) + 8 ± 2</span> · اصلاح آلبومین بر اساس سیسیل: <span class="formula-ltr">AGₙ ≈ 3 × Albumin</span>
+              </div>
+            </div>
+
+            <!-- Live Outputs -->
+            <div style="display: grid; gap: var(--space-md);">
+              <div class="calc-results-grid">
+                <div class="status-card" id="res-primary-card" data-status="info">
+                  <span class="metric-label">وضعیت اسید و باز و اختلال اولیه</span>
+                  <span class="metric-value" id="res-primary-title" style="font-size: 1.15rem;">—</span>
+                  <span class="metric-caption" id="res-primary-sub">—</span>
+                </div>
+
+                <div class="status-card" id="res-ag-card" data-status="ok">
+                  <span class="metric-label">شکاف آنیونی (Anion Gap)</span>
+                  <span class="metric-value num" id="res-ag-val">—</span>
+                  <span class="metric-caption" id="res-ag-sub">—</span>
+                </div>
+
+                <div class="status-card" id="res-comp-card" data-status="ok">
+                  <span class="metric-label">ارزیابی جبران (وینتر / جبران متابولیک)</span>
+                  <span class="metric-value" id="res-comp-val" style="font-size: 1.05rem;">—</span>
+                  <span class="metric-caption" id="res-comp-sub">—</span>
+                </div>
+
+                <div class="status-card" id="res-delta-card" data-status="info">
+                  <span class="metric-label">نسبت دلتا (<bdi dir="ltr">ΔAG / ΔHCO₃⁻</bdi>)</span>
+                  <span class="metric-value" id="res-delta-val" style="font-size: 1.1rem;">—</span>
+                  <span class="metric-caption" id="res-delta-sub">—</span>
+                </div>
+              </div>
+
+              <!-- Target / Reference Range SVG Band -->
+              <div class="range-meter">
+                <div class="range-meter-head">
+                  <span class="metric-label" id="meter-title">موقعیت PaCO₂ اندازه‌گیری‌شده نسبت به محدوده جبرانی مورد انتظار</span>
+                  <span class="chip" id="meter-chip" data-status="ok">در محدوده</span>
+                </div>
+                <svg class="range-svg" id="comp-svg" viewBox="0 0 460 56" role="img" aria-label="نمودار محدوده جبرانی مورد انتظار">
+                  <line x1="20" y1="28" x2="440" y2="28" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round"></line>
+                  <rect id="svg-target-band" x="180" y="12" width="80" height="32" rx="6" fill="var(--tertiary)" fill-opacity="0.16" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+                  <circle id="svg-actual-dot" cx="220" cy="28" r="7" fill="var(--primary)"></circle>
+                  <text id="svg-min-lbl" x="20" y="52" font-size="11" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace">10</text>
+                  <text id="svg-band-lbl" x="220" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" font-family="JetBrains Mono, monospace">Expected: 38–42</text>
+                  <text id="svg-max-lbl" x="440" y="52" text-anchor="end" font-size="11" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace">70</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable More Info Box 1 -->
+        <div class="more-info-box">
+          <button type="button" class="more-info-trigger" aria-expanded="false" aria-controls="pearl-approach" onclick="toggleMoreInfo(this, 'pearl-approach')">
+            <span class="more-info-meta">
+              <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+              <span>توضیحات بیشتر: فیزیولوژی بازجذب کلیوی بیکربنات و تله کاهش HCO₃⁻ در آزمایش خون</span>
+              <span class="more-info-badge">Harrison 2025 · Cecil 2022</span>
+            </span>
+            <i data-lucide="chevron-down" class="more-info-chevron" aria-hidden="true" width="18" height="18"></i>
+          </button>
+          <div class="more-info-content" id="pearl-approach">
+            <ul>
+              <li><strong>مکانیسم بازجذب کلیوی بیکربنات (Harrison Renal 2025):</strong> سلول‌های توبول پروگزیمال تقریباً تمام بیکربنات فیلترشده را از طریق مکانیسم وابسته به کربنیک‌انهیدراز بازجذب می‌کنند: ابتدا <bdi dir="ltr">H⁺</bdi> از طریق مبادله‌گر آپیکال <bdi dir="ltr">Na⁺/H⁺</bdi> به لومن ترشح شده و با <bdi dir="ltr">HCO₃⁻</bdi> ترکیب می‌شود (<bdi dir="ltr">H₂CO₃</bdi>). کربنیک‌انهیدراز حاشیه مسواکی آن را به آب و <bdi dir="ltr">CO₂</bdi> می‌شکند؛ <bdi dir="ltr">CO₂</bdi> وارد سلول شده، توسط کربنیک‌انهیدراز سیتوپلاسمی دوباره هیدراته می‌شود و بیکربنات حاصل از غشای بازولترال توسط هم‌انتقال‌دهنده <bdi dir="ltr">Na⁺/HCO₃⁻</bdi> به خون بازمی‌گردد. این فرآیند اشباع‌پذیر است (آستانه <bdi dir="ltr">24–26 mEq/L</bdi>).</li>
+              <li><strong>تله بالینی کاهش HCO₃⁻ بدون ABG (Cecil Renal 2022, Fig. 25.6):</strong> کاهش غلظت <bdi dir="ltr">HCO₃⁻</bdi> سرم به تنهایی به معنای اسیدوز متابولیک نیست؛ زیرا در جبران کلیوی <em>آلکالوز تنفسی مزمن</em> نیز <bdi dir="ltr">HCO₃⁻</bdi> کاهش می‌یابد! پیش از هر قضاوت باید <bdi dir="ltr">pH</bdi> شریانی در ABG چک شود (در اسیدوز متابولیک هیپرکلرمیک pH پایین و در آلکالوز تنفسی مزمن pH بالاست).</li>
+            </ul>
+            <p class="ref-citation">منابع: Harrison's Principles of Internal Medicine (Renal 2025, Ch. 320) و Cecil Textbook of Medicine (Renal 2022, Ch. 25, Fig. 25.6).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ANION GAP & DELTA-DELTA -->
+      <section id="sec-ag" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش دوم · تعادل الکتریکی پلاسما و اختلالات همزمان</span>
+          <h2 class="chapter-title">شکاف آنیونی (Anion Gap)، عوامل کاهنده آن و تفسیر دلتا-دلتا</h2>
+          <p class="chapter-lede">
+            در پلاسما مجموع بار کاتیون‌ها باید با مجموع بار آنیون‌ها برابر باشد. اختلاف میان سدیم و آنیون‌های اندازه‌گیری‌شده، بازتاب آنیون‌های اندازه‌گیری‌نشده (به‌ویژه آلبومین) است.
+          </p>
+        </div>
+
+        <div class="formula-banner">
+          <div>
+            <div class="metric-label">فرمول استاندارد شکاف آنیونی</div>
+            <div class="formula-math">AG = Na⁺ − (HCO₃⁻ + Cl⁻)</div>
+          </div>
+          <div class="chip" data-status="info">مقدار نرمال: <bdi dir="ltr">12 ± 2 mEq/L</bdi></div>
+        </div>
+
+        <div class="gamble-wrap">
+          <!-- SVG Gamblegram Diagram -->
+          <div class="white-panel">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">توازن کاتیون‌ها و آنیون‌ها (Gamblegram)</h3>
+            <svg viewBox="0 0 380 220" style="width: 100%; height: auto; display: block;" role="img" aria-label="نمودار تعادل کاتیون‌ها و آنیون‌ها و تعریف آنیون گپ">
+              <!-- Cations Column -->
+              <rect x="35" y="18" width="120" height="22" rx="4" fill="var(--data-context)"></rect>
+              <text x="95" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)" font-family="Vazirmatn, sans-serif">کاتیون‌های پنهان (UC)</text>
+              <rect x="35" y="42" width="120" height="156" rx="4" fill="var(--primary)"></rect>
+              <text x="95" y="116" text-anchor="middle" font-size="14" font-weight="800" fill="var(--on-primary)" font-family="JetBrains Mono, monospace">Na⁺ (140)</text>
+              <text x="95" y="136" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-family="Vazirmatn, sans-serif">کاتیون اصلی</text>
+
+              <!-- Anions Column -->
+              <rect x="215" y="18" width="120" height="44" rx="4" fill="var(--error)" fill-opacity="0.88"></rect>
+              <text x="275" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-error)" font-family="JetBrains Mono, monospace">Anion Gap</text>
+              <text x="275" y="54" text-anchor="middle" font-size="10" fill="var(--on-error)" font-family="Vazirmatn, sans-serif">آلبومین، لاکتات، کتو...</text>
+
+              <rect x="215" y="64" width="120" height="42" rx="4" fill="var(--tertiary)"></rect>
+              <text x="275" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)" font-family="JetBrains Mono, monospace">HCO₃⁻ (24)</text>
+
+              <rect x="215" y="108" width="120" height="90" rx="4" fill="var(--on-surface-variant)"></rect>
+              <text x="275" y="157" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)" font-family="JetBrains Mono, monospace">Cl⁻ (104)</text>
+
+              <!-- Bracket / Label -->
+              <text x="185" y="214" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface-variant)" font-family="Vazirmatn, sans-serif">اصل الکتروخنثایی: مجموع کاتیون‌ها = مجموع آنیون‌ها</text>
+            </svg>
+          </div>
+
+          <!-- Causes of Low Anion Gap (verbatim from SOURCE_IMAGE_3) -->
+          <div class="status-card" data-status="warn">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">عوامل مؤثر بر کاهش آنیون گپ (Low Anion Gap)</h3>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">بر اساس محتوای جزوه «اسید و باز»؛ کاهش AG می‌تواند حضور یک اسیدوز AG بالا را پنهان کند:</p>
+            <ol style="margin-bottom: 0;">
+              <li>کاهش بار آنیونی مؤثر آلبومین (بار منفی)، برای مثال در اسیدوز متابولیک</li>
+              <li>افزایش کلسیم، پتاسیم یا منیزیم (کاتیون‌های اندازه‌گیری‌نشده)</li>
+              <li>افزایش ایمونوگلوبولین‌ها، مانند مولتیپل میلوما و ماکروگلوبولینمی والدنستروم (دارای بار مثبت)</li>
+              <li>مسمومیت با لیتیم</li>
+              <li>کاهش آلبومین (هیپوآلبومینمی)</li>
+              <li>هیپوکورتیزولیسم و هیپرلیپیدمی، به علت کمتر برآورد شدن غلظت سدیم و کلر</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Delta-Delta Table (SOURCE_IMAGE_1 + SOURCE_IMAGE_2) -->
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>نسبت دلتا (<bdi dir="ltr">ΔAG / ΔHCO₃⁻</bdi>)</th>
+                <th>تفسیر تشخیصی</th>
+                <th>منطق پاتوفیزیولوژیک و مثال جزوه</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="chip" data-status="warn"><bdi dir="ltr">ΔAG &gt; 1 · ΔHCO₃⁻</bdi></span></td>
+                <td><strong>High AG + آلکالوز متابولیک همزمان</strong></td>
+                <td>بیکربنات کمتر از میزان افزایش AG افت کرده (یا حتی نرمال مانده) است. مثال جزوه: فرد الکلی با استفراغ (<bdi dir="ltr">pH 7.4, PCO₂ 40, HCO₃⁻ 25, Na 135, Cl 80 → AG = 30</bdi>).</td>
+              </tr>
+              <tr>
+                <td><span class="chip" data-status="info"><bdi dir="ltr">ΔAG / ΔHCO₃⁻ = 1</bdi></span></td>
+                <td><strong>High AG خالص</strong></td>
+                <td>هر میلی‌اکی‌والان افزایش آنیون اسیدی دقیقاً یک میلی‌اکی‌والان بیکربنات را بافر کرده است.</td>
+              </tr>
+              <tr>
+                <td><span class="chip" data-status="alert"><bdi dir="ltr">ΔAG &lt; 1 · ΔHCO₃⁻</bdi></span></td>
+                <td><strong>High AG + Normal AG همزمان</strong></td>
+                <td>افت بیکربنات بیشتر از افزایش AG است؛ یعنی علاوه بر اسیدوز AG بالا، دفع بیکربنات (اسهال یا RTA) نیز وجود دارد.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Expandable More Info Box 2 -->
+        <div class="more-info-box">
+          <button type="button" class="more-info-trigger" aria-expanded="false" aria-controls="pearl-ag" onclick="toggleMoreInfo(this, 'pearl-ag')">
+            <span class="more-info-meta">
+              <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+              <span>توضیحات بیشتر: فرمول اصلاح آلبومین، سرنخ میلوما و شکاف اسمولال (Osmolal Gap)</span>
+              <span class="more-info-badge">Harrison 2025 · Cecil 2022</span>
+            </span>
+            <i data-lucide="chevron-down" class="more-info-chevron" aria-hidden="true" width="18" height="18"></i>
+          </button>
+          <div class="more-info-content" id="pearl-ag">
+            <ul>
+              <li><strong>اصلاح AG در هیپوآلبومینمی (Cecil Renal 2022):</strong> چون بخش عمده آنیون‌های اندازه‌گیری‌نشده را آلبومین تشکیل می‌دهد، مقدار نرمال آنیون گپ در بیماران مبتلا به هیپوآلبومینمی تغییر می‌کند و حدوداً برابر است با <strong><bdi dir="ltr">3 × Albumin (g/dL)</bdi></strong> (مثلاً در آلبومین <bdi dir="ltr">2 g/dL</bdi>، شکاف آنیونی نرمال به جای ۱۲ حدود ۶ است).</li>
+              <li><strong>مولتیپل میلوما و AKI (Harrison Renal 2025):</strong> یافتن آنیون گپ پایین می‌تواند سرنخ بسیار مهمی برای تشخیص مولتیپل میلوما در بیمار با آسیب حاد کلیوی (AKI) باشد؛ زیرا زنجیره‌های سبک و ایمونوگلوبولین‌های کاتیونی (بار مثبت) موجب کاهش AG می‌شوند.</li>
+              <li><strong>همراهی High AG با Osmolal Gap (Harrison 2025 &amp; Cecil 2022):</strong> وجود همزمان افزایش آنیون گپ و افزایش شکاف اسمولال (اختلاف اسمولالیته اندازه‌گیری‌شده و محاسبه‌شده) مطرح‌کننده مسمومیت با <strong>اتیلن‌گلیکول</strong> (همراه با کریستالوری اگزالات در ادرار) یا <strong>متانول</strong> است. در اورمی نیز احتباس آنیون‌هایی مانند فسفات، هیپورات، سولفات و اورات باعث بالا رفتن AG می‌شود.</li>
+            </ul>
+            <p class="ref-citation">منابع: Cecil Renal 2022 (Ch. 25, p. 275) و Harrison Renal 2025 (Ch. 321, Evaluation of AKI).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: METABOLIC ACIDOSIS & DECISION TREE -->
+      <section id="sec-met-acidosis" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش سوم · علل، تظاهرات بالینی و الگوریتم افتراق</span>
+          <h2 class="chapter-title">اسیدوز متابولیک و درخت تصمیم تشخیصی</h2>
+          <p class="chapter-lede">
+            اسیدوز متابولیک ناشی از افزایش تولید اسیدها، کاهش دفع کلیوی اسید یا از دست رفتن بیکربنات است و طیف گسترده‌ای از عوارض قلبی-عروقی، تنفسی و عصبی ایجاد می‌کند.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="status-card" data-status="info">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">سه علت عمده اسیدوز متابولیک</h3>
+            <ol style="margin-bottom: 0;">
+              <li><strong>افزایش تولید آنیون‌های اسیدی:</strong> مانند لاکتات و کتواسیدها (ایجاد High AG)</li>
+              <li><strong>تجمع اسیدهای درون‌زاد:</strong> مانند نارسایی کلیه (کاهش دفع اسید و احتباس آنیون‌ها)</li>
+              <li><strong>از دست دادن بیکربنات:</strong> مانند اسهال و اسیدوز توبولار کلیوی (<bdi dir="ltr">RTA</bdi>) (ایجاد Normal AG / هیپرکلرمیک)</li>
+            </ol>
+          </div>
+
+          <div class="status-card" data-status="alert">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">تظاهرات بالینی اسیدوز متابولیک</h3>
+            <ul style="margin-bottom: 0;">
+              <li>کاهش pH و افزایش تهویه، به صورت <strong>تنفس کوسمائول (Kussmaul)</strong></li>
+              <li>احتمال کاهش قدرت انقباض قلب</li>
+              <li>احتمال اتساع شریان‌های محیطی و انقباض عروق مغزی</li>
+              <li>کاهش ظرفیت عروق ریوی و ایجاد ادم ریوی، حتی با افزایش مختصر حجم مایعات بدن</li>
+              <li>اختلال عملکرد سیستم عصبی مرکزی: سردرد، بی‌حالی، خواب‌آلودگی و حتی کما</li>
+              <li>عدم تحمل گلوکز به علت کاهش فعالیت انسولین</li>
+              <li><strong>هایپرکالمی</strong> به علت انتقال پتاسیم به خارج از سلول</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE EXPANDABLE DIAGNOSTIC TREE -->
+        <div class="wash-band">
+          <div>
+            <h3 style="font-size: var(--subhead-size); font-weight: 800;">الگوریتم درختی بازشونده اپروچ به <bdi dir="ltr">↓ HCO₃⁻</bdi> و اسیدوز متابولیک</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: var(--label-size);">
+              روی هر گره از درخت کلیک کنید تا شاخه‌های تشخیصی، آزمایش‌های تکمیلی و اتیولوژی‌ها باز شوند.
+            </p>
+          </div>
+
+          <div class="tree-container">
+            <!-- Node 1 -->
+            <div class="tree-node">
+              <button type="button" class="tree-node-btn" aria-expanded="true" aria-controls="tree-step-1" onclick="toggleTreeNode(this, 'tree-step-1')">
+                <span>گام ۱: مشاهده کاهش <bdi dir="ltr">HCO₃⁻</bdi> سرم ← بررسی ABG و تفکیک از آلکالوز تنفسی مزمن</span>
+                <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="tree-node-body is-open" id="tree-step-1">
+                <div class="tree-branches">
+                  <div class="branch-card" data-branch="ok">
+                    <strong>اگر pH بالا باشد (<bdi dir="ltr">&gt; 7.45</bdi>) و PaCO₂ پایین</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">تشخیص: <strong>آلکالوز تنفسی مزمن</strong> (کاهش جبرانی بیکربنات توسط کلیه). نیازی به درمان اسیدوز نیست.</p>
+                  </div>
+                  <div class="branch-card" data-branch="high">
+                    <strong>اگر pH پایین باشد (<bdi dir="ltr">&lt; 7.35</bdi>) (یا اختلال مختلط)</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">تشخیص: <strong>اسیدوز متابولیک</strong> تأیید می‌شود ← فوراً به گام ۲ (محاسبه Anion Gap سرم) بروید.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="tree-node">
+              <button type="button" class="tree-node-btn" aria-expanded="true" aria-controls="tree-step-2" onclick="toggleTreeNode(this, 'tree-step-2')">
+                <span>گام ۲: طبقه‌بندی بر اساس شکاف آنیونی سرم (<bdi dir="ltr">AG = Na − [Cl + HCO₃⁻]</bdi>)</span>
+                <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="tree-node-body is-open" id="tree-step-2">
+                <div class="tree-branches">
+                  <div class="branch-card" data-branch="high">
+                    <span class="chip" data-status="alert">High Anion Gap (&gt; 12–14)</span>
+                    <strong>اسیدوز متابولیک با آنیون گپ بالا</strong>
+                    <ul style="margin: 0; font-size: 0.92rem;">
+                      <li><strong>اسیدوز لاکتیک:</strong> تیپ A (هیپوپرفیوژن/هیپوکسی: شوک، سپسیس، مسمومیت CO، آنمی شدید) و تیپ B (متفورمین، سیانید، نارسایی کبد، بدخیمی) + D-لاکتیک</li>
+                      <li><strong>کتواسیدوز:</strong> دیابتی (DKA)، الکلی (AKA)، گرسنگی</li>
+                      <li><strong>مسمومیت‌ها:</strong> سالیسیلات، اتیلن‌گلیکول، متانول</li>
+                      <li><strong>اسیدوز اورمیک:</strong> نارسایی پیشرفته کلیه</li>
+                    </ul>
+                  </div>
+
+                  <div class="branch-card" data-branch="normal">
+                    <span class="chip" data-status="warn">Normal Anion Gap (هیپرکلرمیک)</span>
+                    <strong>اسیدوز متابولیک با آنیون گپ نرمال ← محاسبه Urine Anion Gap</strong>
+                    <p style="margin: 0; font-size: 0.92rem;">
+                      فرمول UAG: <span class="formula-ltr">UAG = Uₙₐ + Uₖ − U_Cl</span>
+                    </p>
+                    <ul style="margin: 0; font-size: 0.92rem;">
+                      <li><strong>UAG منفی (علت خارج‌کلیوی):</strong> پاسخ کلیوی سالم با دفع بالای <bdi dir="ltr">NH₄⁺</bdi> ← <strong>اسهال</strong>، دفع ترشحات پانکراس یا صفراوی، دیورسیون حالب.</li>
+                      <li><strong>UAG مثبت (علت کلیوی):</strong> ناتوانی کلیه در دفع <bdi dir="ltr">NH₄⁺</bdi> ← <strong>اسیدوز توبولار کلیوی (RTA تیپ ۱، ۲ یا ۴)</strong> و مراحل اولیه CKD.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Node 3: Mini UAG Calculator -->
+            <div class="tree-node">
+              <button type="button" class="tree-node-btn" aria-expanded="false" aria-controls="tree-step-3" onclick="toggleTreeNode(this, 'tree-step-3')">
+                <span>گام ۳ (ابزار کمکی): ماشین‌حساب سریع شکاف آنیونی ادرار (Urine Anion Gap) برای اسیدوز هیپرکلرمیک</span>
+                <i data-lucide="chevron-down" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <div class="tree-node-body" id="tree-step-3">
+                <div class="inputs-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="inp-una"><span>سدیم ادرار (Uₙₐ)</span><span class="field-unit">mEq/L</span></label>
+                    <input class="field-input" id="inp-una" type="number" value="35" oninput="runUagCalculator()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="inp-uk"><span>پتاسیم ادرار (Uₖ)</span><span class="field-unit">mEq/L</span></label>
+                    <input class="field-input" id="inp-uk" type="number" value="25" oninput="runUagCalculator()">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="inp-ucl"><span>کلر ادرار (U_Cl)</span><span class="field-unit">mEq/L</span></label>
+                    <input class="field-input" id="inp-ucl" type="number" value="85" oninput="runUagCalculator()">
+                  </div>
+                  <div class="status-card" id="res-uag-card" data-status="ok">
+                    <span class="metric-label">نتیجه UAG</span>
+                    <span class="metric-value num" id="res-uag-val">-25 mEq/L</span>
+                    <span class="metric-caption" id="res-uag-sub">UAG منفی: دفع مناسب NH₄⁺ (علت خارج‌کلیوی مثل اسهال)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable More Info Box 3 -->
+        <div class="more-info-box">
+          <button type="button" class="more-info-trigger" aria-expanded="false" aria-controls="pearl-met-acid" onclick="toggleMoreInfo(this, 'pearl-met-acid')">
+            <span class="more-info-meta">
+              <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+              <span>توضیحات بیشتر: D-لاکتیک اسیدوز، تله UAG، نکات حیاتی RTA و آستانه درمان در AKI و CKD</span>
+              <span class="more-info-badge">Harrison 2025 · Cecil 2022</span>
+            </span>
+            <i data-lucide="chevron-down" class="more-info-chevron" aria-hidden="true" width="18" height="18"></i>
+          </button>
+          <div class="more-info-content" id="pearl-met-acid">
+            <ul>
+              <li><strong>D-لاکتیک اسیدوز (Cecil 2022):</strong> در بیماران با سندرم روده کوتاه یا بای‌پس ژژونوایلئال پس از مصرف وعده پرکربوهیدرات رخ می‌دهد؛ باکتری‌های کولون کربوهیدرات را به D-لاکتات تبدیل می‌کنند. علائم عصبی (گیجی، تکلم بریده‌بریده، آتاکسی) ایجاد می‌شود اما آزمایش روتین لاکتات سرم (که فقط L-لاکتات را می‌سنجد) <em>نرمال</em> گزارش می‌شود!</li>
+              <li><strong>تله‌های UAG و نقش شکاف اسمولال ادرار (Cecil 2022):</strong> در اسهال مزمن، به دلیل حجم بالای بافر <bdi dir="ltr">NH₃</bdi>، ممکن است pH ادرار همچنان بالای ۶ باشد اما UAG منفی است. برعکس، در کتواسیدوز یا مسمومیت با تولوئن (دفع <bdi dir="ltr">NH₄⁺</bdi> همراه با کتوآنین‌ها یا هیپورات به جای کلر)، UAG ممکن است به طور کاذب مثبت بماند؛ در این موارد از <em>Urine Osmolal Gap</em> استفاده می‌شود.</li>
+              <li><strong>مرواریدهای RTA تیپ ۱ و ۲ (Cecil 2022):</strong> در RTA دیستال (تیپ ۱)، سنگ‌های کلسیم فسفات (به دلیل pH ادراری <bdi dir="ltr">≥ 6.5</bdi> و سیترات پایین ادرار) شایع‌اند. پیش از تجویز بیکربنات برای اصلاح اسیدوز در بیماران با کمبود شدید پتاسیم، <strong>ابتدا باید پتاسیم اصلاح شود</strong> تا شیفت پتاسیم به داخل سلول موجب هیپوکالمی مرگبار نشود. در درمان قلیایی با سیترات پتاسیم، pH ادرار نباید از ۷ بالاتر برود (خطر رسوب کلسیم فسفات).</li>
+              <li><strong>مسمومیت با سالیسیلات (Cecil 2022):</strong> در بالغین معمولاً الگوی مختلط اسیدوز متابولیک AG بالا + آلکالوز تنفسی (تحریک مستقیم مرکز تنفس) دیده می‌شود، در حالی که در کودکان اسیدوز AG بالا غالب است. قلیایی کردن خون و ادرار ورود دارو به CNS را کم و دفع کلیوی آن را زیاد می‌کند؛ در سطوح بالای <bdi dir="ltr">80 mg/dL</bdi> یا مسمومیت شدید همودیالیز لازم است.</li>
+              <li><strong>آستانه درمان در AKI در مقابل CKD (Harrison 2025 &amp; Cecil 2022):</strong> در AKI اسیدوز متابولیک معمولاً درمان دارویی نمی‌شود مگر شدید باشد (<bdi dir="ltr">pH &lt; 7.20</bdi> و <bdi dir="ltr">HCO₃⁻ &lt; 15 mmol/L</bdi>). در مقابل، در CKD مزمن به دلیل کاتابولیسم پروتئین، بیماری استخوانی و تسریع افت GFR، مکمل قلیایی خوراکی (<bdi dir="ltr">NaHCO₃</bdi>) در سطوح <bdi dir="ltr">HCO₃⁻ &lt; 20–23 mmol/L</bdi> (و در سیسیل زیر ۲۲) توصیه می‌شود، ضمن پایش بار سدیم در بیماران دچار اضافه‌بار حجم.</li>
+            </ul>
+            <p class="ref-citation">منابع: Cecil Renal 2022 (Ch. 25, pp. 275–278; Ch. 27 &amp; 30) و Harrison Renal 2025 (Ch. 321 &amp; 322).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: METABOLIC ALKALOSIS -->
+      <section id="sec-met-alkalosis" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش چهارم · مکانیسم‌ها و رویکرد کلر ادراری</span>
+          <h2 class="chapter-title">آلکالوز متابولیک: علل ایجاد، تداوم و پاسخ به نرمال سالین</h2>
+          <p class="chapter-lede">
+            آلکالوز متابولیک با افزایش pH شریانی، افزایش بیکربنات و افزایش <bdi dir="ltr">PCO₂</bdi> در اثر هیپوونتیلاسیون جبرانی مشخص می‌شود.
+          </p>
+        </div>
+
+        <div class="status-card" data-status="info">
+          <h3 style="font-size: var(--subhead-size); font-weight: 700;">دو محور اصلی در جزوه اسید و باز</h3>
+          <p style="margin-bottom: var(--space-xs);">آلکالوز متابولیک به دو دلیل ایجاد می‌شود: <strong>۱) بیکربنات زیاد شده (اضافه شدن قلیا یا کاهش دفع بیکربنات)</strong> و <strong>۲) از دست رفتن اسید (مانند استفراغ یا ساکشن معده)</strong>.</p>
+          <p style="margin: 0; color: var(--on-surface-variant);">مثال‌های کلیدی جزوه: تجویز مواد قلیایی، سندرم شیر-قلیا (Milk-Alkali)، سندرم بارتر (Bartter)، سندرم جیتلمن (Gitelman)، استفراغ در فرد الکلی (ایجاد آلکالوز همزمان با کتواسیدوز).</p>
+        </div>
+
+        <!-- Interactive Filterable Table for Metabolic Alkalosis -->
+        <div class="wash-band">
+          <div class="kicker-row">
+            <h3 style="font-size: var(--subhead-size); font-weight: 800;">طبقه‌بندی بالینی بر اساس حجم مؤثر شریانی (EAV) و کلر ادرار (<bdi dir="ltr">U_Cl</bdi>)</h3>
+            <div class="filter-bar" role="group" aria-label="فیلتر جدول آلکالوز متابولیک">
+              <button type="button" class="btn btn-secondary is-active" id="alk-filter-all" onclick="filterAlkTable('all', this)">همه دسته‌ها</button>
+              <button type="button" class="btn btn-secondary" id="alk-filter-saline" onclick="filterAlkTable('saline', this)">پاسخ‌دهنده به سالین (<bdi dir="ltr">U_Cl &lt; 15</bdi>)</button>
+              <button type="button" class="btn btn-secondary" id="alk-filter-res-low" onclick="filterAlkTable('res-low', this)">مقاوم به سالین / EAV پایین</button>
+              <button type="button" class="btn btn-secondary" id="alk-filter-res-high" onclick="filterAlkTable('res-high', this)">مقاوم به سالین / EAV بالا</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table id="alk-table">
+              <thead>
+                <tr>
+                  <th>وضعیت حجم (EAV)</th>
+                  <th>کلر ادرار (<bdi dir="ltr">mEq/L</bdi>)</th>
+                  <th>پاسخ به سالین</th>
+                  <th>علل و سندرم‌ها</th>
+                  <th>درمان اصلی (Cecil Table 25.5)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-alk-cat="saline">
+                  <td><strong>پایین (Low EAV)</strong></td>
+                  <td class="num"><span class="chip" data-status="ok">&lt; 15</span></td>
+                  <td>اصلاح می‌شود (Saline-Responsive)</td>
+                  <td>اتلاف گوارشی اسید (استفراغ، ساکشن NG)، کلریدوریا مادرزادی، آدنوم ویلو، آلکالوز پس از هیپرکاپنی، دیورتیک‌های قبلی</td>
+                  <td>تجویز <bdi dir="ltr">NaCl</bdi> ایزوتونیک (سالین) + اصلاح کمبود پتاسیم</td>
+                </tr>
+                <tr data-alk-cat="res-low">
+                  <td><strong>پایین (Low EAV)</strong></td>
+                  <td class="num"><span class="chip" data-status="warn">&gt; 15</span></td>
+                  <td>مقاوم (Saline-Resistant)</td>
+                  <td>مصرف فعال دیورتیک (لوپ و تیازید)، کمبود منیزیم (<bdi dir="ltr">Mg²⁺</bdi>)، <strong>سندرم بارتر</strong>، <strong>سندرم جیتلمن</strong></td>
+                  <td>قطع دیورتیک و اصلاح EAV؛ در بارتر/جیتلمن: آمیلوراید، تریامترن یا اسپیرونولاکتون + مکمل <bdi dir="ltr">K⁺</bdi> و <bdi dir="ltr">Mg²⁺</bdi></td>
+                </tr>
+                <tr data-alk-cat="res-high">
+                  <td><strong>بالا (High EAV)</strong></td>
+                  <td class="num"><span class="chip" data-status="alert">&gt; 15</span></td>
+                  <td>مقاوم (Saline-Resistant)</td>
+                  <td>هیپرآلدوسترونیسم اولیه (سندرم کان)، <strong>سندرم لیدل</strong>، هیپرآلدوسترونیسم مهارشونده با گلوکوکورتیکوئید (GSH)، تومور مترشحه رنین</td>
+                  <td>جراحی آدنوم یا اسپیرونولاکتون (در کان)، آمیلوراید/تریامترن (در لیدل)، دگزامتازون (در GSH)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Expandable More Info Box 4 -->
+        <div class="more-info-box">
+          <button type="button" class="more-info-trigger" aria-expanded="false" aria-controls="pearl-met-alk" onclick="toggleMoreInfo(this, 'pearl-met-alk')">
+            <span class="more-info-meta">
+              <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+              <span>توضیحات بیشتر: تفاوت مرحله «ایجاد» و «تداوم»، پارادوکس الکترولیت ادرار در استفراغ فعال و اثر Bohr</span>
+              <span class="more-info-badge">Cecil Renal 2022</span>
+            </span>
+            <i data-lucide="chevron-down" class="more-info-chevron" aria-hidden="true" width="18" height="18"></i>
+          </button>
+          <div class="more-info-content" id="pearl-met-alk">
+            <ul>
+              <li><strong>ایجاد (Generation) در برابر تداوم (Maintenance):</strong> کلیه سالم ظرفیت فوق‌العاده‌ای برای دفع بیکربنات دارد؛ بنابراین تنها تولید بیکربنات برای پایدار ماندن آلکالوز کافی نیست، بلکه باید عامل تداوم‌دهنده‌ای مثل <strong>کاهش حجم مؤثر شریانی (EAV)</strong>، کاهش <bdi dir="ltr">K⁺</bdi>، کاهش GFR یا اثر مازاد مینرالوکورتیکوئید وجود داشته باشد.</li>
+              <li><strong>مروارید بالینی کلر ادرار در استفراغ فعال:</strong> هنگام استفراغ فعال، بیکربنات پلاسما از آستانه بازجذب پروگزیمال فراتر رفته و دفع <bdi dir="ltr">NaHCO₃</bdi> و <bdi dir="ltr">KHCO₃</bdi> در ادرار رخ می‌دهد؛ بنابراین در فاز فعال، سدیم و پتاسیم ادرار <em>بالا</em> و pH ادرار ۷ تا ۸ است، اما <strong>کلر ادرار همچنان زیر ۱۵</strong> می‌ماند (به همین دلیل <bdi dir="ltr">U_Cl</bdi> شاخص دقیق‌تری از <bdi dir="ltr">U_Na</bdi> است). با توقف استفراغ، هر دو <bdi dir="ltr">U_Na</bdi> و <bdi dir="ltr">U_Cl</bdi> پایین می‌شوند و تجویز سالین آلکالوز را اصلاح می‌کند.</li>
+              <li><strong>خطرات آلکالوز شدید:</strong> افزایش pH خون باعث دپرسیون تنفسی، انقباض عروقی و کاهش تحویل اکسیژن به بافت‌ها از طریق <strong>اثر بور (Bohr effect)</strong> می‌شود؛ لذا در بیماران بدحال با نیاز حیاتی به پرفیوژن قلب و مغز باید به سرعت اصلاح گردد.</li>
+            </ul>
+            <p class="ref-citation">منبع: Cecil Textbook of Medicine (Renal 2022, Ch. 25, pp. 279–280, Tables 25.4 &amp; 25.5).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: RESPIRATORY DISORDERS & COMPENSATION TABLE -->
+      <section id="sec-resp" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش پنجم · اسیدوز و آلکالوز تنفسی و قوانین جبران</span>
+          <h2 class="chapter-title">اختلالات تنفسی و جدول جامع فرمول‌های جبرانی</h2>
+          <p class="chapter-lede">
+            تشخیص افتراقی اختلال اولیه تنفسی از جبران ثانویه متابولیک نیازمند مقایسه دقیق مقادیر واقعی با تغییرات مورد انتظار در فاز حاد و مزمن است.
+          </p>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>اختلال اولیه</th>
+                <th>تغییر اولیه</th>
+                <th>فرمول و میزان تغییر جبرانی مورد انتظار (Cecil Table 25.6 &amp; Winter)</th>
+                <th>تفسیر عددی سریع</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>اسیدوز متابولیک</strong></td>
+                <td class="num">↓ HCO₃⁻</td>
+                <td>
+                  <strong>فرمول وینتر:</strong> <span class="formula-ltr">PaCO₂ = 1.5 × HCO₃⁻ + 8 ± 2</span><br>
+                  <span style="font-size: var(--label-size); color: var(--on-surface-variant);">سیسیل: کاهش <bdi dir="ltr">1.2 mmHg</bdi> در PCO₂ به ازای هر <bdi dir="ltr">1 mEq/L</bdi> افت HCO₃⁻؛ یا <bdi dir="ltr">PCO₂ ≈ HCO₃⁻ + 15</bdi> یا دو رقم اعشار pH</span>
+                </td>
+                <td>PCO₂ بالاتر از بازه = اسیدوز تنفسی همزمان؛ پایین‌تر = آلکالوز تنفسی همزمان</td>
+              </tr>
+              <tr>
+                <td><strong>آلکالوز متابولیک</strong></td>
+                <td class="num">↑ HCO₃⁻</td>
+                <td>افزایش <bdi dir="ltr">0.7 mmHg</bdi> در <bdi dir="ltr">PaCO₂</bdi> به ازای هر <bdi dir="ltr">1 mEq/L</bdi> افزایش <bdi dir="ltr">HCO₃⁻</bdi></td>
+                <td><span class="formula-ltr">ΔPaCO₂ ≈ 0.7 × (HCO₃⁻ − 24)</span></td>
+              </tr>
+              <tr>
+                <td><strong>اسیدوز تنفسی حاد</strong></td>
+                <td class="num">↑ PaCO₂</td>
+                <td>به ازای هر <bdi dir="ltr">10 mmHg</bdi> افزایش PCO₂، <bdi dir="ltr">HCO₃⁻</bdi> به میزان <strong><bdi dir="ltr">1 mEq/L</bdi></strong> بالا می‌رود (شیفت گلبول قرمز).</td>
+                <td><span class="formula-ltr">Expected HCO₃⁻ ≈ 24 + 0.1 × ΔPCO₂</span></td>
+              </tr>
+              <tr>
+                <td><strong>اسیدوز تنفسی مزمن</strong></td>
+                <td class="num">↑ PaCO₂</td>
+                <td>پس از ۲۴–۴۸ ساعت، به ازای هر <bdi dir="ltr">10 mmHg</bdi> افزایش PCO₂، <bdi dir="ltr">HCO₃⁻</bdi> به میزان <strong><bdi dir="ltr">3.5 mEq/L</bdi></strong> بالا می‌رود.</td>
+                <td><span class="formula-ltr">Expected HCO₃⁻ ≈ 24 + 0.35 × ΔPCO₂</span></td>
+              </tr>
+              <tr>
+                <td><strong>آلکالوز تنفسی حاد</strong></td>
+                <td class="num">↓ PaCO₂</td>
+                <td>به ازای هر <bdi dir="ltr">10 mmHg</bdi> کاهش PCO₂، <bdi dir="ltr">HCO₃⁻</bdi> به میزان <strong><bdi dir="ltr">2 mEq/L</bdi></strong> افت می‌کند.</td>
+                <td><span class="formula-ltr">Expected HCO₃⁻ ≈ 24 − 0.2 × |ΔPCO₂|</span></td>
+              </tr>
+              <tr>
+                <td><strong>آلکالوز تنفسی مزمن</strong></td>
+                <td class="num">↓ PaCO₂</td>
+                <td>پس از ۲–۳ روز، به ازای هر <bdi dir="ltr">10 mmHg</bdi> کاهش PCO₂، <bdi dir="ltr">HCO₃⁻</bdi> به میزان <strong><bdi dir="ltr">5 mEq/L</bdi></strong> افت می‌کند.</td>
+                <td><span class="formula-ltr">Expected HCO₃⁻ ≈ 24 − 0.5 × |ΔPCO₂|</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-grid">
+          <div class="status-card" data-status="alert">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">اسیدوز تنفسی (<bdi dir="ltr">PaCO₂ &gt; 45 mmHg</bdi>)</h3>
+            <p style="margin: 0;">در اثر تهویه آلوئولی ناکافی رخ می‌دهد. حتی <bdi dir="ltr">PaCO₂ &lt; 45</bdi> نیز در صورتی که جبران متابولیک ناکافی باشد می‌تواند نشانه اسیدوز تنفسی همزمان باشد.</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <h3 style="font-size: var(--subhead-size); font-weight: 700;">آلکالوز تنفسی (<bdi dir="ltr">PaCO₂ &lt; 35 mmHg</bdi>)</h3>
+            <p style="margin: 0;">شایع‌ترین اختلال اسید و باز در بیماران بستری است و می‌تواند اولین سرنخ بالینی سپسیس گرم‌منفی، نارسایی کبد یا مسمومیت سالیسیلات باشد.</p>
+          </div>
+        </div>
+
+        <!-- Expandable More Info Box 5 -->
+        <div class="more-info-box">
+          <button type="button" class="more-info-trigger" aria-expanded="false" aria-controls="pearl-resp" onclick="toggleMoreInfo(this, 'pearl-resp')">
+            <span class="more-info-meta">
+              <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+              <span>توضیحات بیشتر: انسفالوپاتی هیپرکاپنیک، احتیاط بیکربنات در آسم و تغییرات الکترولیتی آلکالوز تنفسی مزمن</span>
+              <span class="more-info-badge">Cecil Renal 2022</span>
+            </span>
+            <i data-lucide="chevron-down" class="more-info-chevron" aria-hidden="true" width="18" height="18"></i>
+          </button>
+          <div class="more-info-content" id="pearl-resp">
+            <ul>
+              <li><strong>چرا اسیدوز تنفسی حاد پرعلامت‌تر از اسیدوز متابولیک حاد است؟</strong> دی‌اکسید کربن (<bdi dir="ltr">CO₂</bdi>) بسیار سریع‌تر از <bdi dir="ltr">HCO₃⁻</bdi> از سد خونی-مغزی عبور می‌کند و موجب افت سریع pH مایع مغزی-نخاعی و اتساع عروق مغزی می‌شود. تظاهرات شامل سردرد، آستریکسیس، خواب‌آلودگی، کما و گاهی <em>سودوتومور سربری (ادم پاپی)</em> است. در هیپرکاپنی شدید (<bdi dir="ltr">pH &lt; 7.1</bdi>) کاهش انقباض میوکارد، آریتمی و اتساع عروق محیطی رخ می‌دهد.</li>
+              <li><strong>اولویت درمانی و هشدار بیکربنات در اسیدوز تنفسی:</strong> خطر فوری در بیماران حاد، <strong>هیپوکسمی</strong> است (نه هیپرکاپنی)، بنابراین برقراری راه هوایی و اکسیژن‌رسانی اولویت اول است. در بیماران استاتوس آسماتیکوس با تهویه محدود (Permissive Hypercapnia)، تجویز <bdi dir="ltr">NaHCO₃</bdi> می‌تواند با تولید <bdi dir="ltr">CO₂</bdi> اضافی، وقتی تهویه قابل افزایش نیست، هیپرکاپنی را تشدید کند.</li>
+              <li><strong>سرنخ‌های آزمایشگاهی در آلکالوز تنفسی مزمن:</strong> کلیه برای جبران کاهش <bdi dir="ltr">HCO₃⁻</bdi> و حفظ حجم خارج‌سلولی، کلرید سدیم (<bdi dir="ltr">NaCl</bdi>) را احتباس می‌کند که منجر به افزایش نسبی <bdi dir="ltr">Cl⁻</bdi> سرم می‌شود. همچنین یک افزایش خفیف <bdi dir="ltr">3–5 mEq/L</bdi> در Anion Gap به دلیل افزایش بار منفی آلبومین و تحریک آنزیم فسفوفروکتوکیناز (تولید لاکتات) در pH بالا دیده می‌شود. شدت هیپوکاپنی در نارسایی کبد با سطح آمونیاک خون و پیش‌آگهی همبستگی دارد.</li>
+            </ul>
+            <p class="ref-citation">منبع: Cecil Textbook of Medicine (Renal 2022, Ch. 25, pp. 280–281, Table 25.6).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: INTERACTIVE CASE QUIZ -->
+      <section id="sec-quiz" class="chapter">
+        <div class="chapter-head">
+          <span class="chapter-num">بخش ششم · سنجش مهارت تفسیر بالینی</span>
+          <h2 class="chapter-title">کوییز تعاملی کیس‌محور</h2>
+          <p class="chapter-lede">
+            ابتدا کیس‌های جزوه را بدون نگاه کردن به پاسخ تحلیل کنید و سپس با سناریوهای تکمیلی هاریسون و سیسیل دانش خود را بسنجید. پاسخ‌های شما به صورت خودکار ذخیره می‌شوند.
+          </p>
+        </div>
+
+        <div class="quiz-header-bar">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+            <span class="metric-label">پیشرفت شما:</span>
+            <span class="chip" id="quiz-score-chip" data-status="info">۰ از ۵ پاسخ داده شده · امتیاز: ۰</span>
+          </div>
+          <button type="button" class="btn btn-ghost" id="quiz-reset-btn" onclick="handleQuizReset(this)">
+            <i data-lucide="refresh-cw" aria-hidden="true" width="16" height="16"></i>
+            پاک کردن پاسخ‌ها
+          </button>
+        </div>
+
+        <div class="quiz-list" id="quiz-container">
+          <!-- Populated dynamically from defensive JS template literals -->
+        </div>
+      </section>
+
+      <footer class="sources-footer">
+        <strong>منابع و مستندات علمی این جزوه:</strong>
+        <span>۱. فایل مرجع اصلی «اسید و باز» (چارچوب ساختاری، کیس‌های بالینی، عوامل کاهش آنیون گپ، تظاهرات اسیدوز متابولیک و دلتا-دلتا).</span>
+        <span>۲. Harrison's Principles of Internal Medicine — Renal Section (2025): فصول ۳۲۰ (فیزیولوژی توبولی)، ۳۲۱ (AKI و سموم درون‌زا/برون‌زا) و ۳۲۲ (اسیدوز در CKD).</span>
+        <span>۳. Goldman-Cecil Medicine — Renal Disease Section (2022): فصل ۲۵ (اختلالات مایعات، الکترولیت‌ها و اسید و باز، جداول ۲۵.۳ تا ۲۵.۶ و الگوریتم ۲۵.۶).</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & DATA (Using backtick template literals for all strings)
+    // =========================================================================
+    var appState = {
+      inputs: { ph: 7.40, pco2: 40, hco3: 25, na: 135, cl: 80, alb: 4.0 },
+      uag: { una: 35, uk: 25, ucl: 85 },
+      quizAnswers: {},
+      openPearls: {}
+    };
+
+    var QUIZ_CASES = [
+      {
+        id: `q1`,
+        title: `کیس ۱ (آزمون مستقیم جزوه اسید و باز): بیمار با کراتینین ۱/۲`,
+        stem: `بیماری با کراتینین سرم 1.2 mg/dL و آزمایش‌های زیر مراجعه کرده است. کدام تشخیص مطرح است؟`,
+        labs: [`pH = 7.20`, `HCO₃⁻ = 14`, `Na = 140`, `Cl = 100`, `Cr = 1.2`],
+        options: [
+          `الف) اسهال`,
+          `ب) اسیدوز توبولار کلیوی (RTA)`,
+          `ج) اسیدوز لاکتیک`,
+          `د) نارسایی کلیه`
+        ],
+        correctIndex: 2,
+        explanation: `پاسخ صحیح: اسیدوز لاکتیک. شکاف آنیونی برابر است با 26 = (100 + 14) - 140 که بالا است (High AG). اسهال و RTA با آنیون گپ نرمال همراه‌اند و چون کراتینین بیمار نرمال (1.2) است نارسایی کلیه نیز رد می‌شود.`
+      },
+      {
+        id: `q2`,
+        title: `کیس ۲ (جزوه اسید و باز): تله ABG ظاهراً نرمال در بیمار الکلی`,
+        stem: `بیمار با سابقه مصرف الکل و استفراغ مکرر مراجعه کرده است. مقادیر زیر ثبت شده‌اند. تشخیص دقیق چیست؟`,
+        labs: [`pH = 7.40`, `PCO₂ = 40`, `HCO₃⁻ = 25`, `Na = 135`, `Cl = 80`],
+        options: [
+          `الف) عدم وجود اختلال اسید و باز`,
+          `ب) اسیدوز متابولیک با AG بالا + آلکالوز متابولیک همزمان`,
+          `ج) اسیدوز تنفسی جبران‌شده`,
+          `د) آلکالوز تنفسی مزمن`
+        ],
+        correctIndex: 1,
+        explanation: `پاسخ صحیح: اسیدوز متابولیک با AG بالا + آلکالوز متابولیک همزمان. نرمال بودن pH، PCO2 و HCO3- نشانه سلامت نیست! محاسبه AG عدد 30 را نشان می‌دهد (بالا). چون ΔAG = 18 و ΔHCO3- تقریباً صفر است، ΔAG/ΔHCO3- > 1 بوده که وجود همزمان کتواسیدوز الکلی و آلکالوز ناشی از استفراغ را ثابت می‌کند.`
+      },
+      {
+        id: `q3`,
+        title: `کیس ۳ (جزوه اسید و باز): بررسی همزمان جبران و شکاف آنیونی`,
+        stem: `بیماری با ضعف و تاکی‌پنه مراجعه کرده است. آزمایش‌های زیر را تفسیر کنید:`,
+        labs: [`pH = 7.39`, `HCO₃⁻ = 14`, `PCO₂ = 24`, `Na = 140`, `Cl = 106`],
+        options: [
+          `الف) اسیدوز متابولیک AG بالا + آلکالوز تنفسی`,
+          `ب) اسیدوز متابولیک AG بالا + اسیدوز متابولیک AG نرمال`,
+          `ج) فقط اسیدوز متابولیک جبران‌شده`,
+          `د) آلکالوز متابولیک + اسیدوز تنفسی`
+        ],
+        correctIndex: 0,
+        explanation: `پاسخ صحیح: اسیدوز متابولیک AG بالا تنها + آلکالوز تنفسی. اولاً AG = 140 - (14 + 106) = 20 است و ΔAG (8) ≈ ΔHCO3- (10) پس اسیدوز متابولیک از نوع High AG خالص است. ثانیاً طبق فرمول وینتر PaCO2 مورد انتظار 29 ± 2 بوده ولی PaCO2 بیمار 24 (پایین‌تر از حد جبرانی) و pH نزدیک نرمال (7.39) است که نشانه آلکالوز تنفسی همزمان (مثل مسمومیت سالیسیلات یا سپسیس) است.`
+      },
+      {
+        id: `q4`,
+        title: `کیس ۴ (Cecil 2022): اختلال نورولوژیک پس از وعده غذایی در سندرم روده کوتاه`,
+        stem: `بیماری با سابقه رزکسیون وسیع روده باریک، چند ساعت پس از صرف یک وعده پرکربوهیدرات دچار گیجی، تکلم بریده‌بریده و آتاکسی شده است. در ABG اسیدوز متابولیک با AG = 22 دارد، اما لاکتات استاندارد سرم نرمال گزارش شده است. محتمل‌ترین علت چیست؟`,
+        labs: [`High AG = 22`, `L-Lactate = Normal`, `Glucose = Normal`, `Ketones = Negative`],
+        options: [
+          `الف) اسیدوز توبولار کلیوی تیپ ۱`,
+          `ب) D-لاکتیک اسیدوز`,
+          `ج) مسمومیت با لیتیم`,
+          `د) سندرم لیدل`
+        ],
+        correctIndex: 1,
+        explanation: `پاسخ صحیح: D-لاکتیک اسیدوز. در سندرم روده کوتاه یا بای‌پس ژژونوایلئال، کربوهیدرات‌ها به کولون رسیده و توسط باکتری‌ها به D-لاکتات تبدیل می‌شوند. D-لاکتات باعث High AG و علائم عصبی (آتاکسی و دیزآرتری) می‌شود اما کیت استاندارد بیمارستانی فقط ایزومر L-لاکتات را می‌سنجد و نرمال گزارش می‌شود.`
+      },
+      {
+        id: `q5`,
+        title: `کیس ۵ (Cecil 2022): آلکالوز متابولیک همراه با هیپرتانسیون مقاوم`,
+        stem: `بیمار جوانی با فشار خون بالا، هیپوکالمی، آلکالوز متابولیک و کلر ادرار بیش از 25 mEq/L مراجعه کرده و به انفوزیون نرمال سالین پاسخ نداده است. در بررسی بیشتر رنین و آلدوسترون سرم هر دو پایین هستند. کدام درمان هدفمندتر است؟`,
+        labs: [`HTN + ↑ EAV`, `U_Cl = 28 mEq/L`, `Low Renin`, `Low Aldosterone`],
+        options: [
+          `الف) ادامه انفوزیون نرمال سالین`,
+          `ب) آمیلوراید یا تریامترن (به دلیل مطرح بودن سندرم لیدل)`,
+          `ج) استازولامید و دیورتیک لوپ`,
+          `د) دگزامتازون به عنوان خط اول در همه موارد`
+        ],
+        correctIndex: 1,
+        explanation: `پاسخ صحیح: آمیلوراید یا تریامترن. آلکالوز متابولیک با EAV بالا و U_Cl > 15 به سالین مقاوم است. پایین بودن همزمان رنین و آلدوسترون با تابلوی بالینی «سندرم لیدل» (فعالیت دائمی کانال سدیمی ENaC در مجرای جمع‌کننده) مطابقت دارد که درمان اختصاصی آن مهارکننده‌های ENaC یعنی آمیلوراید یا تریامترن است.`
+      }
+    ];
+
+    var PRESETS = {
+      case1: { ph: 7.40, pco2: 40, hco3: 25, na: 135, cl: 80, alb: 4.0 },
+      case2: { ph: 7.39, pco2: 24, hco3: 14, na: 140, cl: 106, alb: 4.0 },
+      case3: { ph: 7.20, pco2: 29, hco3: 14, na: 140, cl: 100, alb: 4.0 },
+      case4: { ph: 7.26, pco2: 60, hco3: 26, na: 140, cl: 102, alb: 4.0 }
+    };
+
+    // =========================================================================
+    // PERSISTENCE HELPER
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful no-op in preview if payload fails
+        }
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE EXPANDERS ("توضیحات بیشتر" & DECISION TREE)
+    // =========================================================================
+    function toggleMoreInfo(btn, targetId) {
+      if (!btn) return;
+      var panel = document.getElementById(targetId);
+      if (!panel) return;
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      var nextOpen = !isOpen;
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (nextOpen) {
+        panel.classList.add('is-open');
+      } else {
+        panel.classList.remove('is-open');
+      }
+      appState.openPearls[targetId] = nextOpen;
+      persistState();
+    }
+
+    function toggleTreeNode(btn, targetId) {
+      if (!btn) return;
+      var body = document.getElementById(targetId);
+      if (!body) return;
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      if (isOpen) {
+        body.classList.remove('is-open');
+      } else {
+        body.classList.add('is-open');
+      }
+    }
+
+    // =========================================================================
+    // ABG / WINTER / AG / DELTA-DELTA CALCULATOR
+    // =========================================================================
+    function loadCalcPreset(key) {
+      var p = PRESETS[key];
+      if (!p) return;
+      var map = {
+        'inp-ph': p.ph,
+        'inp-pco2': p.pco2,
+        'inp-hco3': p.hco3,
+        'inp-na': p.na,
+        'inp-cl': p.cl,
+        'inp-alb': p.alb
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = map[id];
+      });
+      // Highlight active preset button
+      ['case1', 'case2', 'case3', 'case4'].forEach(function (k, idx) {
+        var btn = document.getElementById('preset-btn-' + (idx + 1));
+        if (btn) {
+          if (k === key) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      });
+      runAbgCalculator();
+    }
+
+    function resetCalculator() {
+      var defaults = { ph: 7.40, pco2: 40, hco3: 24, na: 140, cl: 104, alb: 4.0 };
+      var elPh = document.getElementById('inp-ph');
+      var elPco2 = document.getElementById('inp-pco2');
+      var elHco3 = document.getElementById('inp-hco3');
+      var elNa = document.getElementById('inp-na');
+      var elCl = document.getElementById('inp-cl');
+      var elAlb = document.getElementById('inp-alb');
+      if (elPh) elPh.value = defaults.ph;
+      if (elPco2) elPco2.value = defaults.pco2;
+      if (elHco3) elHco3.value = defaults.hco3;
+      if (elNa) elNa.value = defaults.na;
+      if (elCl) elCl.value = defaults.cl;
+      if (elAlb) elAlb.value = defaults.alb;
+      ['preset-btn-1', 'preset-btn-2', 'preset-btn-3', 'preset-btn-4'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.classList.remove('is-active');
+      });
+      runAbgCalculator();
+    }
+
+    function runAbgCalculator() {
+      var elPh = document.getElementById('inp-ph');
+      var elPco2 = document.getElementById('inp-pco2');
+      var elHco3 = document.getElementById('inp-hco3');
+      var elNa = document.getElementById('inp-na');
+      var elCl = document.getElementById('inp-cl');
+      var elAlb = document.getElementById('inp-alb');
+      var errEl = document.getElementById('calc-error');
+
+      if (!elPh || !elPco2 || !elHco3 || !elNa || !elCl || !elAlb) return;
+
+      var ph = parseFloat(elPh.value);
+      var pco2 = parseFloat(elPco2.value);
+      var hco3 = parseFloat(elHco3.value);
+      var na = parseFloat(elNa.value);
+      var cl = parseFloat(elCl.value);
+      var alb = parseFloat(elAlb.value);
+      if (isNaN(alb) || alb <= 0) alb = 4.0;
+
+      if (isNaN(ph) || isNaN(pco2) || isNaN(hco3) || isNaN(na) || isNaN(cl) ||
+          ph < 6.5 || ph > 7.9 || pco2 <= 0 || hco3 <= 0 || na <= 0 || cl <= 0) {
+        if (errEl) {
+          errEl.textContent = `لطفاً مقادیر عددی معتبر فیزیولوژیک وارد کنید (pH بین 6.5 تا 7.9 و سایر مقادیر بزرگ‌تر از صفر).`;
+          errEl.classList.add('is-visible');
+        }
+        return;
+      }
+      if (errEl) errEl.classList.remove('is-visible');
+
+      appState.inputs = { ph: ph, pco2: pco2, hco3: hco3, na: na, cl: cl, alb: alb };
+      persistState();
+
+      // 1. Anion Gap & Albumin-adjusted expected normal AG (Cecil: ~3 * albumin)
+      var ag = na - (cl + hco3);
+      var expectedNormalAg = 3 * alb;
+      var isHighAg = ag > (expectedNormalAg + 2) || ag > 14;
+
+      var resAgCard = document.getElementById('res-ag-card');
+      var resAgVal = document.getElementById('res-ag-val');
+      var resAgSub = document.getElementById('res-ag-sub');
+
+      if (resAgVal) resAgVal.textContent = ag.toFixed(1) + ` mEq/L`;
+      if (resAgCard && resAgSub) {
+        if (isHighAg) {
+          resAgCard.setAttribute('data-status', 'alert');
+          resAgSub.setAttribute('data-status', 'alert');
+          resAgSub.textContent = `بالا (High AG) · حد نرمال با آلبومین فعلی: ` + expectedNormalAg.toFixed(1);
+        } else if (ag < 6) {
+          resAgCard.setAttribute('data-status', 'warn');
+          resAgSub.setAttribute('data-status', 'warn');
+          resAgSub.textContent = `پایین (Low AG) · احتمال هیپوآلبومینمی، میلوما یا لیتیم`;
+        } else {
+          resAgCard.setAttribute('data-status', 'ok');
+          resAgSub.setAttribute('data-status', 'ok');
+          resAgSub.textContent = `در محدوده نرمال (نرمال متناسب با آلبومین ≈ ` + expectedNormalAg.toFixed(1) + `)`;
+        }
+      }
+
+      // 2. Primary disorder & Compensation
+      var primaryTitle = ``;
+      var primarySub = ``;
+      var primaryStatus = `info`;
+      var compTitle = ``;
+      var compSub = ``;
+      var compStatus = `ok`;
+
+      // Target range for visual meter (defaults to PaCO2 35-45)
+      var meterLabel = `موقعیت PaCO₂ اندازه‌گیری‌شده نسبت به محدوده جبرانی مورد انتظار`;
+      var bandMin = 35;
+      var bandMax = 45;
+      var actualMeasure = pco2;
+      var scaleMin = 10;
+      var scaleMax = 75;
+      var unitTxt = `mmHg`;
+
+      if (ph < 7.35) {
+        primaryStatus = `alert`;
+        if (hco3 < 22 && pco2 <= 45) {
+          primaryTitle = `اسیدوز متابولیک اولیه`;
+          primarySub = `pH اسیدمیک و HCO₃⁻ کاهش یافته است`;
+          var winterMid = 1.5 * hco3 + 8;
+          bandMin = winterMid - 2;
+          bandMax = winterMid + 2;
+          compTitle = bandMin.toFixed(1) + ` – ` + bandMax.toFixed(1) + ` mmHg`;
+          if (pco2 < bandMin) {
+            compStatus = `warn`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) کمتر از وینتر ← آلکالوز تنفسی همزمان`;
+          } else if (pco2 > bandMax) {
+            compStatus = `alert`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) بیشتر از وینتر ← اسیدوز تنفسی همزمان`;
+          } else {
+            compStatus = `ok`;
+            compSub = `جبران تنفسی مناسب (منطبق با فرمول وینتر)`;
+          }
+        } else if (pco2 > 45 && hco3 >= 22) {
+          primaryTitle = `اسیدوز تنفسی اولیه`;
+          primarySub = `pH اسیدمیک و احتباس PaCO₂ وجود دارد`;
+          meterLabel = `موقعیت HCO₃⁻ واقعی نسبت به جبران حاد تا مزمن تنفسی`;
+          var dP = pco2 - 40;
+          bandMin = 24 + 0.1 * dP;
+          bandMax = 24 + 0.35 * dP;
+          actualMeasure = hco3;
+          scaleMin = 15;
+          scaleMax = 48;
+          unitTxt = `mEq/L`;
+          compTitle = `حاد: ` + bandMin.toFixed(1) + ` | مزمن: ` + bandMax.toFixed(1) + ` mEq/L`;
+          if (hco3 < bandMin - 1.5) {
+            compStatus = `alert`;
+            compSub = `HCO₃⁻ کمتر از حد حاد ← اسیدوز متابولیک همزمان`;
+          } else if (hco3 > bandMax + 1.5) {
+            compStatus = `warn`;
+            compSub = `HCO₃⁻ بالاتر از حد مزمن ← آلکالوز متابولیک همزمان`;
+          } else {
+            compStatus = `ok`;
+            compSub = Math.abs(hco3 - bandMin) < Math.abs(hco3 - bandMax) ? `منطبق با جبران حاد` : `منطبق با جبران مزمن`;
+          }
+        } else {
+          primaryTitle = `اسیدوز مختلط (متابولیک + تنفسی)`;
+          primarySub = `هم کاهش HCO₃⁻ و هم افزایش PaCO₂ وجود دارد`;
+          compStatus = `alert`;
+          compTitle = `عدم جبران متقابل`;
+          compSub = `هر دو مؤلفه در جهت اسیدوز عمل می‌کنند`;
+        }
+      } else if (ph > 7.45) {
+        primaryStatus = `warn`;
+        if (hco3 > 26 && pco2 >= 35) {
+          primaryTitle = `آلکالوز متابولیک اولیه`;
+          primarySub = `pH آلکالمیک و HCO₃⁻ افزایش یافته است`;
+          var expPco2 = 40 + 0.7 * (hco3 - 24);
+          bandMin = expPco2 - 3;
+          bandMax = expPco2 + 3;
+          compTitle = bandMin.toFixed(1) + ` – ` + bandMax.toFixed(1) + ` mmHg`;
+          if (pco2 < bandMin) {
+            compStatus = `warn`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) پایین‌تر از حد جبرانی ← آلکالوز تنفسی همزمان`;
+          } else if (pco2 > bandMax) {
+            compStatus = `alert`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) بالاتر از حد جبرانی ← اسیدوز تنفسی همزمان`;
+          } else {
+            compStatus = `ok`;
+            compSub = `هیپوونتیلاسیون جبرانی مناسب (0.7 به ازای هر 1 افزایش HCO₃⁻)`;
+          }
+        } else if (pco2 < 35 && hco3 <= 26) {
+          primaryTitle = `آلکالوز تنفسی اولیه`;
+          primarySub = `pH آلکالمیک و کاهش PaCO₂ وجود دارد`;
+          meterLabel = `موقعیت HCO₃⁻ واقعی نسبت به جبران حاد تا مزمن تنفسی`;
+          var dPa = 40 - pco2;
+          bandMin = 24 - 0.5 * dPa;
+          bandMax = 24 - 0.2 * dPa;
+          actualMeasure = hco3;
+          scaleMin = 10;
+          scaleMax = 34;
+          unitTxt = `mEq/L`;
+          compTitle = `حاد: ` + bandMax.toFixed(1) + ` | مزمن: ` + bandMin.toFixed(1) + ` mEq/L`;
+          if (hco3 < bandMin - 1.5) {
+            compStatus = `alert`;
+            compSub = `HCO₃⁻ کمتر از حد مزمن ← اسیدوز متابولیک همزمان`;
+          } else if (hco3 > bandMax + 1.5) {
+            compStatus = `warn`;
+            compSub = `HCO₃⁻ بالاتر از حد حاد ← آلکالوز متابولیک همزمان`;
+          } else {
+            compStatus = `ok`;
+            compSub = Math.abs(hco3 - bandMax) < Math.abs(hco3 - bandMin) ? `منطبق با آلکالوز تنفسی حاد` : `منطبق با آلکالوز تنفسی مزمن`;
+          }
+        } else {
+          primaryTitle = `آلکالوز مختلط (متابولیک + تنفسی)`;
+          primarySub = `هم افزایش HCO₃⁻ و هم کاهش PaCO₂ وجود دارد`;
+          compStatus = `alert`;
+          compTitle = `اختلال دوگانه هم‌جهت`;
+          compSub = `هر دو سیستم در جهت آلکالوز هستند`;
+        }
+      } else {
+        // Normal pH (7.35 - 7.45)
+        if (hco3 < 22 || pco2 < 35) {
+          primaryStatus = `warn`;
+          primaryTitle = `pH نرمال ولی اختلال مختلط حتمی!`;
+          primarySub = `همزمانی اسیدوز متابولیک و آلکالوز تنفسی (جبران کامل رخ نمی‌دهد)`;
+          var wMid = 1.5 * hco3 + 8;
+          bandMin = wMid - 2;
+          bandMax = wMid + 2;
+          compTitle = bandMin.toFixed(1) + ` – ` + bandMax.toFixed(1) + ` mmHg`;
+          if (pco2 < bandMin) {
+            compStatus = `warn`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) کمتر از بازه وینتر ← آلکالوز تنفسی همزمان`;
+          } else if (pco2 > bandMax) {
+            compStatus = `alert`;
+            compSub = `PaCO₂ واقعی (` + pco2 + `) بیشتر از بازه وینتر ← اسیدوز تنفسی همزمان`;
+          } else {
+            compStatus = `info`;
+            compSub = `pH کاملاً نرمال باوجود کاهش HCO₃⁻ نشانگر اختلال مختلط است`;
+          }
+        } else if (hco3 > 26 || pco2 > 45) {
+          primaryStatus = `warn`;
+          primaryTitle = `pH نرمال ولی اختلال مختلط حتمی!`;
+          primarySub = `همزمانی آلکالوز متابولیک و اسیدوز تنفسی`;
+          var eP = 40 + 0.7 * (hco3 - 24);
+          bandMin = eP - 3;
+          bandMax = eP + 3;
+          compTitle = bandMin.toFixed(1) + ` – ` + bandMax.toFixed(1) + ` mmHg`;
+          compStatus = `warn`;
+          compSub = `تغییرات متابولیک و تنفسی pH را به محدوده نرمال برگردانده‌اند`;
+        } else if (isHighAg) {
+          primaryStatus = `alert`;
+          primaryTitle = `اختلال مختلط پنهان زیر pH نرمال!`;
+          primarySub = `باوجود نرمال بودن pH، PaCO₂ و HCO₃⁻، شکاف آنیونی بالاست`;
+          compStatus = `info`;
+          compTitle = `38 – 42 mmHg`;
+          compSub = `تست‌های ظاهراً نرمال نباید مانع محاسبه AG شوند`;
+        } else {
+          primaryStatus = `ok`;
+          primaryTitle = `وضعیت اسید و باز در محدوده نرمال`;
+          primarySub = `pH، PaCO₂، HCO₃⁻ و AG همگی طبیعی هستند`;
+          compStatus = `ok`;
+          compTitle = `35 – 45 mmHg`;
+          compSub = `نیاز به جبران غیرعادی وجود ندارد`;
+        }
+      }
+
+      var resPrimCard = document.getElementById('res-primary-card');
+      var resPrimTitle = document.getElementById('res-primary-title');
+      var resPrimSub = document.getElementById('res-primary-sub');
+      if (resPrimCard) resPrimCard.setAttribute('data-status', primaryStatus);
+      if (resPrimTitle) resPrimTitle.textContent = primaryTitle;
+      if (resPrimSub) {
+        resPrimSub.textContent = primarySub;
+        resPrimSub.setAttribute('data-status', primaryStatus === 'alert' ? 'alert' : (primaryStatus === 'ok' ? 'ok' : ''));
+      }
+
+      var resCompCard = document.getElementById('res-comp-card');
+      var resCompVal = document.getElementById('res-comp-val');
+      var resCompSub = document.getElementById('res-comp-sub');
+      if (resCompCard) resCompCard.setAttribute('data-status', compStatus);
+      if (resCompVal) resCompVal.textContent = compTitle;
+      if (resCompSub) {
+        resCompSub.textContent = compSub;
+        resCompSub.setAttribute('data-status', compStatus === 'alert' ? 'alert' : (compStatus === 'ok' ? 'ok' : ''));
+      }
+
+      // 3. Delta-Delta calculation (when High AG is present)
+      var resDeltaCard = document.getElementById('res-delta-card');
+      var resDeltaVal = document.getElementById('res-delta-val');
+      var resDeltaSub = document.getElementById('res-delta-sub');
+
+      if (isHighAg) {
+        var deltaAg = ag - 12;
+        var deltaHco3 = 24 - hco3;
+        if (deltaHco3 <= 0.5) {
+          if (resDeltaCard) resDeltaCard.setAttribute('data-status', 'warn');
+          if (resDeltaVal) resDeltaVal.textContent = `ΔAG > 1·ΔHCO₃⁻ (نسبت > 2)`;
+          if (resDeltaSub) resDeltaSub.textContent = `High AG + آلکالوز متابولیک همزمان (ΔAG = ` + deltaAg.toFixed(1) + ` اما HCO₃⁻ افت نکرده است)`;
+        } else {
+          var ratio = deltaAg / deltaHco3;
+          if (ratio > 1.2) {
+            if (resDeltaCard) resDeltaCard.setAttribute('data-status', 'warn');
+            if (resDeltaVal) resDeltaVal.textContent = `نسبت = ` + ratio.toFixed(2) + ` (> 1)`;
+            if (resDeltaSub) resDeltaSub.textContent = `High AG + آلکالوز متابولیک همزمان (افت HCO₃⁻ کمتر از انتظار)`;
+          } else if (ratio < 0.8) {
+            if (resDeltaCard) resDeltaCard.setAttribute('data-status', 'alert');
+            if (resDeltaVal) resDeltaVal.textContent = `نسبت = ` + ratio.toFixed(2) + ` (< 1)`;
+            if (resDeltaSub) resDeltaSub.textContent = `High AG + Normal AG همزمان (اسهال یا RTA همراه)`;
+          } else {
+            if (resDeltaCard) resDeltaCard.setAttribute('data-status', 'ok');
+            if (resDeltaVal) resDeltaVal.textContent = `نسبت = ` + ratio.toFixed(2) + ` (≈ 1)`;
+            if (resDeltaSub) resDeltaSub.textContent = `اسیدوز متابولیک با آنیون گپ بالا خالص (High AG تنها)`;
+          }
+        }
+      } else {
+        if (resDeltaCard) resDeltaCard.setAttribute('data-status', 'info');
+        if (resDeltaVal) resDeltaVal.textContent = `غیرقابل اعمال`;
+        if (resDeltaSub) resDeltaSub.textContent = `نسبت دلتا-دلتا فقط هنگام بالا بودن Anion Gap محاسبه می‌شود`;
+      }
+
+      // 4. Update visual SVG target reference-range meter
+      updateRangeSvg(meterLabel, bandMin, bandMax, actualMeasure, scaleMin, scaleMax, unitTxt, compStatus);
+    }
+
+    function updateRangeSvg(labelText, bMin, bMax, val, sMin, sMax, unitTxt, status) {
+      var titleEl = document.getElementById('meter-title');
+      var chipEl = document.getElementById('meter-chip');
+      var bandEl = document.getElementById('svg-target-band');
+      var dotEl = document.getElementById('svg-actual-dot');
+      var minLbl = document.getElementById('svg-min-lbl');
+      var maxLbl = document.getElementById('svg-max-lbl');
+      var bandLbl = document.getElementById('svg-band-lbl');
+
+      if (!bandEl || !dotEl) return;
+      if (titleEl) titleEl.textContent = labelText;
+
+      var xStart = 20;
+      var xEnd = 440;
+      var width = xEnd - xStart;
+
+      function mapX(v) {
+        var clamped = Math.max(sMin, Math.min(sMax, v));
+        return xStart + ((clamped - sMin) / (sMax - sMin)) * width;
+      }
+
+      var bx1 = mapX(Math.min(bMin, bMax));
+      var bx2 = mapX(Math.max(bMin, bMax));
+      var bWidth = Math.max(10, bx2 - bx1);
+      var dotX = mapX(val);
+
+      bandEl.setAttribute('x', bx1.toFixed(1));
+      bandEl.setAttribute('width', bWidth.toFixed(1));
+      dotEl.setAttribute('cx', dotX.toFixed(1));
+
+      if (val >= Math.min(bMin, bMax) - 0.1 && val <= Math.max(bMin, bMax) + 0.1) {
+        dotEl.setAttribute('fill', 'var(--tertiary)');
+        if (chipEl) {
+          chipEl.setAttribute('data-status', 'ok');
+          chipEl.textContent = `واقعی: ` + val.toFixed(1) + ` ` + unitTxt + ` (در بازه هدف)`;
+        }
+      } else {
+        dotEl.setAttribute('fill', status === 'warn' ? 'var(--warning)' : 'var(--error)');
+        if (chipEl) {
+          chipEl.setAttribute('data-status', status === 'warn' ? 'warn' : 'alert');
+          chipEl.textContent = `واقعی: ` + val.toFixed(1) + ` ` + unitTxt + ` (خارج از بازه)`;
+        }
+      }
+
+      if (minLbl) minLbl.textContent = sMin + ` ` + unitTxt;
+      if (maxLbl) maxLbl.textContent = sMax + ` ` + unitTxt;
+      if (bandLbl) {
+        var midX = Math.max(85, Math.min(375, bx1 + bWidth / 2));
+        bandLbl.setAttribute('x', midX.toFixed(1));
+        bandLbl.textContent = `بازه هدف: ` + Math.min(bMin, bMax).toFixed(1) + `–` + Math.max(bMin, bMax).toFixed(1);
+      }
+    }
+
+    // =========================================================================
+    // MINI URINE ANION GAP CALCULATOR
+    // =========================================================================
+    function runUagCalculator() {
+      var elUna = document.getElementById('inp-una');
+      var elUk = document.getElementById('inp-uk');
+      var elUcl = document.getElementById('inp-ucl');
+      var card = document.getElementById('res-uag-card');
+      var valEl = document.getElementById('res-uag-val');
+      var subEl = document.getElementById('res-uag-sub');
+
+      if (!elUna || !elUk || !elUcl || !card || !valEl || !subEl) return;
+
+      var una = parseFloat(elUna.value);
+      var uk = parseFloat(elUk.value);
+      var ucl = parseFloat(elUcl.value);
+
+      if (isNaN(una) || isNaN(uk) || isNaN(ucl)) {
+        valEl.textContent = `—`;
+        subEl.textContent = `اعداد ادراری معتبر وارد کنید`;
+        return;
+      }
+
+      appState.uag = { una: una, uk: uk, ucl: ucl };
+      persistState();
+
+      var uag = una + uk - ucl;
+      valEl.textContent = uag.toFixed(0) + ` mEq/L`;
+      if (uag < 0) {
+        card.setAttribute('data-status', 'ok');
+        subEl.setAttribute('data-status', 'ok');
+        subEl.textContent = `UAG منفی: دفع بالای NH₄⁺ (علت خارج‌کلیوی مثل اسهال)`;
+      } else {
+        card.setAttribute('data-status', 'alert');
+        subEl.setAttribute('data-status', 'alert');
+        subEl.textContent = `UAG مثبت: نقص دفع کلیوی NH₄⁺ (مطرح‌کننده RTA)`;
+      }
+    }
+
+    // =========================================================================
+    // METABOLIC ALKALOSIS TABLE FILTER
+    // =========================================================================
+    function filterAlkTable(category, btnEl) {
+      var rows = document.querySelectorAll('#alk-table tbody tr');
+      rows.forEach(function (row) {
+        if (category === 'all' || row.getAttribute('data-alk-cat') === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      ['alk-filter-all', 'alk-filter-saline', 'alk-filter-res-low', 'alk-filter-res-high'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) b.classList.remove('is-active');
+      });
+      if (btnEl) btnEl.classList.add('is-active');
+    }
+
+    // =========================================================================
+    // INTERACTIVE CLINICAL QUIZ
+    // =========================================================================
+    function renderQuiz() {
+      var container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      QUIZ_CASES.forEach(function (q, qIdx) {
+        var card = document.createElement('article');
+        card.className = 'quiz-card';
+
+        var titleEl = document.createElement('h3');
+        titleEl.style.fontSize = 'var(--subhead-size)';
+        titleEl.style.fontWeight = '800';
+        titleEl.textContent = q.title;
+        card.appendChild(titleEl);
+
+        var stemEl = document.createElement('p');
+        stemEl.style.margin = '0';
+        stemEl.textContent = q.stem;
+        card.appendChild(stemEl);
+
+        var labsRow = document.createElement('div');
+        labsRow.className = 'quiz-labs';
+        q.labs.forEach(function (lab) {
+          var pill = document.createElement('span');
+          pill.className = 'lab-pill';
+          pill.textContent = lab;
+          labsRow.appendChild(pill);
+        });
+        card.appendChild(labsRow);
+
+        var optsGrid = document.createElement('div');
+        optsGrid.className = 'quiz-options';
+
+        var chosenIdx = appState.quizAnswers[q.id];
+        var isAnswered = typeof chosenIdx === 'number';
+
+        q.options.forEach(function (optText, oIdx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          if (isAnswered) {
+            btn.disabled = true;
+            if (oIdx === q.correctIndex) btn.classList.add('is-correct');
+            else if (oIdx === chosenIdx) btn.classList.add('is-wrong');
+          }
+          btn.onclick = function () { selectQuizOption(q.id, oIdx); };
+          optsGrid.appendChild(btn);
+        });
+        card.appendChild(optsGrid);
+
+        var fb = document.createElement('div');
+        fb.className = 'quiz-feedback';
+        if (isAnswered) {
+          fb.classList.add('is-visible');
+          var isRight = chosenIdx === q.correctIndex;
+          fb.setAttribute('data-result', isRight ? 'ok' : 'wrong');
+          fb.textContent = q.explanation;
+        }
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+
+      updateQuizScoreChip();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      persistState();
+      renderQuiz();
+    }
+
+    function updateQuizScoreChip() {
+      var chip = document.getElementById('quiz-score-chip');
+      if (!chip) return;
+      var total = QUIZ_CASES.length;
+      var answered = 0;
+      var correct = 0;
+      QUIZ_CASES.forEach(function (q) {
+        if (typeof appState.quizAnswers[q.id] === 'number') {
+          answered++;
+          if (appState.quizAnswers[q.id] === q.correctIndex) correct++;
+        }
+      });
+      chip.textContent = answered + ` از ` + total + ` پاسخ داده شده · امتیاز: ` + correct + ` از ` + total;
+      if (answered === total && correct === total) {
+        chip.setAttribute('data-status', 'ok');
+      } else if (answered > 0) {
+        chip.setAttribute('data-status', 'info');
+      }
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `برای تأیید پاکسازی دوباره کلیک کنید`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `پاک کردن پاسخ‌ها`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `پاک کردن پاسخ‌ها`;
+      appState.quizAnswers = {};
+      persistState();
+      renderQuiz();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.inputs) appState.inputs = saved.inputs;
+            if (saved.uag) appState.uag = saved.uag;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (saved.openPearls) appState.openPearls = saved.openPearls;
+          }
+        } catch (err) {
+          // Use default initial state
+        }
+      }
+
+      // Restore calculator inputs
+      var inpMap = {
+        'inp-ph': appState.inputs.ph,
+        'inp-pco2': appState.inputs.pco2,
+        'inp-hco3': appState.inputs.hco3,
+        'inp-na': appState.inputs.na,
+        'inp-cl': appState.inputs.cl,
+        'inp-alb': appState.inputs.alb,
+        'inp-una': appState.uag.una,
+        'inp-uk': appState.uag.uk,
+        'inp-ucl': appState.uag.ucl
+      };
+      Object.keys(inpMap).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && inpMap[id] !== undefined) el.value = inpMap[id];
+      });
+
+      // Restore expanded "توضیحات بیشتر" panels
+      Object.keys(appState.openPearls).forEach(function (pearlId) {
+        if (appState.openPearls[pearlId]) {
+          var panel = document.getElementById(pearlId);
+          var btn = document.querySelector('[aria-controls="' + pearlId + '"]');
+          if (panel) panel.classList.add('is-open');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      runAbgCalculator();
+      runUagCalculator();
+      renderQuiz();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
