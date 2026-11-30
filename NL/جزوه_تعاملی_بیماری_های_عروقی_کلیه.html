@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>بیماری‌های عروقی کلیه — جزوه تعاملی فصل ۲۸ سیسیل ۲۰۲۲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts (RTL Vazirmatn primary + Vitals Latin fallbacks) */
+      --font-headline: 'Vazirmatn', 'Figtree', sans-serif;
+      --font-body: 'Vazirmatn', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Vazirmatn', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-bg: #fdf5e6;
+      --warning-text: #7a4800;
+      --error-bg: #fceeed;
+      --ok-bg: #eaf5ef;
+      --focus: #0f7c8a;
+      --highlight-bg: #fff2a8;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top bar (Vitals treatment 2 - once per page) */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    /* Header / Masthead */
+    .masthead {
+      padding-block: var(--space-lg) var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-bg);
+      color: var(--secondary);
+      line-height: 1.4;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title-sub {
+      display: block;
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .lede {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Key figure cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card[data-status="ok"] { border-inline-start-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-inline-start-color: var(--error); }
+    .status-card[data-status="warn"] { border-inline-start-color: var(--warning); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-val {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .figure-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+    .figure-caption.status-alert { color: var(--error); font-weight: 600; }
+    .figure-caption.status-ok { color: var(--secondary); font-weight: 600; }
+
+    /* Search & Tool Bar */
+    .toolbar-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .toolbar-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--surface-container);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+    .btn.btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn.btn-secondary:hover { background: var(--surface-container-low); }
+    .btn.btn-active {
+      background: var(--on-primary-container);
+      color: var(--on-primary);
+      border-color: var(--on-primary-container);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .kw-chip {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .kw-chip:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    .search-status {
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .search-status.visible { display: flex; }
+
+    /* Two-column study grid */
+    .study-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+    .study-layout * { min-width: 0; }
+
+    /* Desktop Sticky TOC Sidebar */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .toc-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .progress-wrap {
+      margin-bottom: var(--space-md);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-inline-start: 3px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .toc-link.active {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-inline-start-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+
+    .toc-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 700;
+      min-width: 1.5rem;
+    }
+
+    /* Mobile TOC Bar (hidden on desktop, visible on tablet/mobile) */
+    .mobile-toc {
+      display: none;
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mobile-toc-scroll {
+      display: flex;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding-block: var(--space-xs);
+    }
+    .mobile-toc-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mobile-toc-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Content Sections */
+    .chapters-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .chapter-section {
+      scroll-margin-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+    }
+    .chapter-section.search-dimmed {
+      display: none;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      max-width: 65ch;
+    }
+
+    .prose-block {
+      max-width: 68ch;
+      margin-bottom: var(--space-lg);
+    }
+    .prose-block p {
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-block ul {
+      margin: 0 0 var(--space-md) 0;
+      padding-inline-start: 1.35rem;
+    }
+    .prose-block li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    /* Clinical Pearl (نکته برجسته بالینی) */
+    .clinical-pearl {
+      background: var(--primary-container);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .clinical-pearl[data-status="alert"] {
+      background: var(--error-bg);
+      border-inline-start-color: var(--error);
+      color: var(--on-surface);
+    }
+    .clinical-pearl[data-status="ok"] {
+      background: var(--ok-bg);
+      border-inline-start-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .pearl-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: var(--space-xs);
+    }
+    .clinical-pearl[data-status="alert"] .pearl-header { color: var(--error); }
+    .clinical-pearl[data-status="ok"] .pearl-header { color: var(--secondary); }
+
+    /* Expandable "توضیحات بیشتر" Box (Harrison 2025 & Cecil 2022) */
+    .more-info-box {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      margin-block: var(--space-md);
+      overflow: hidden;
+    }
+
+    .more-info-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: none;
+      cursor: pointer;
+      text-align: start;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .more-info-trigger:hover {
+      background: var(--surface-container);
+    }
+
+    .more-info-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .more-info-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .more-info-topic {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .more-info-source {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .chevron-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .more-info-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .more-info-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      background: var(--background);
+      border-top: var(--card-border);
+    }
+    .more-info-body.open {
+      display: block;
+    }
+    .more-info-body p { margin: 0 0 var(--space-sm) 0; }
+    .more-info-body p:last-child { margin-bottom: 0; }
+    .more-info-body ul {
+      margin: var(--space-xs) 0 0 0;
+      padding-inline-start: 1.25rem;
+    }
+    .more-info-body li { margin-bottom: var(--space-xs); }
+
+    /* Diagnostic Summary Box (باکس جمع‌بندی تشخیصی) */
+    .summary-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .summary-box-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .summary-cell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .summary-cell-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .summary-cell-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-block: var(--space-md);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-container-low); }
+
+    /* Interactive Vascular Anatomy Schematic (Section 1) */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-block: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vessel-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .vessel-tab-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .vessel-tab-btn:hover { background: var(--surface-container); }
+    .vessel-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .vessel-detail-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .svg-clickable {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-clickable:hover { opacity: 0.85; }
+
+    /* Interactive ADAMTS13 Range Meter (Vitals treatment 5: reference-range band) */
+    .range-meter-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-block: var(--space-lg);
+    }
+    .meter-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .range-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Interactive Pattern Matcher (Section 8) */
+    .matcher-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .clue-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .clue-pill:hover { background: var(--surface-container); }
+    .clue-pill.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matcher-result {
+      background: var(--background);
+      border: var(--card-border);
+      border-inline-start: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Pearl-focused mode */
+    body.pearls-only .prose-block,
+    body.pearls-only .interactive-panel,
+    body.pearls-only .table-wrap,
+    body.pearls-only .range-meter-card {
+      display: none;
+    }
+
+    mark.search-hit {
+      background: var(--highlight-bg);
+      color: var(--on-surface);
+      padding: 0 0.15rem;
+      border-radius: 2px;
+    }
+
+    .icon-sm {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: var(--space-2xl);
+      padding-block: var(--space-xl);
+      border-top: var(--card-border);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.7;
+    }
+
+    .back-top-btn {
+      position: fixed;
+      bottom: var(--space-lg);
+      inset-inline-end: var(--space-lg);
+      min-height: 44px;
+      min-width: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      box-shadow: var(--card-lift);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+    .back-top-btn.visible { display: inline-flex; }
+
+    @container (max-width: 680px) {
+      .anatomy-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .study-layout { grid-template-columns: 1fr; }
+      .toc-rail { display: none; }
+      .mobile-toc { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: var(--space-md); }
+      .toolbar-top { grid-template-columns: 1fr; }
+      .meter-controls { grid-template-columns: 1fr; }
+      .anatomy-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell" id="top">
+    <div class="container">
+
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="kicker-row">
+          <span class="chip" data-status="info">مرجع اصلی: فصل ۲۸ سیسیل ۲۰۲۲</span>
+          <span class="chip" data-status="ok">تکمیل بالینی و پاتوفیزیولوژی: هاریسون ۲۰۲۵ و فصول ۲۶ و ۲۹ سیسیل</span>
+        </div>
+        <h1 class="title">
+          بیماری‌های عروقی کلیه
+          <span class="title-sub"><bdi dir="ltr">Renal Vascular Disorders — Cecil Medicine 2022, Chapter 28</bdi></span>
+        </h1>
+        <p class="lede">
+          کلیه‌ها با وجود اینکه کمتر از یک درصد جرم بدن را تشکیل می‌دهند، حدود یک‌چهارم برون‌ده قلبی را دریافت می‌کنند. این جزوه تعاملی تمامی سرفصل‌های فصل ۲۸ سیسیل ۲۰۲۲ را از آناتومی شریانی و وریدی تا تنگی شریان کلیه، دیسپلازی فیبروموسکولار، آمبولی کلسترول، ترومبوتیک میکروآنژیوپاتی (<bdi dir="ltr">TMA</bdi>)، ترومبوز ورید کلیه و واسکولیت‌های عروقی کلیه در ساختاری منظم، قابل جستجو و همراه با کادرهای بازشونده «توضیحات بیشتر» ارائه می‌دهد.
+        </p>
+
+        <!-- Key Figures Row -->
+        <div class="card-grid" aria-label="شاخص‌های کلیدی عددی فصل ۲۸">
+          <div class="status-card" data-status="info">
+            <div class="figure-label">سهم جریان خون کلیوی از برون‌ده قلبی</div>
+            <div class="figure-val"><bdi dir="ltr">20%–25%</bdi></div>
+            <div class="figure-caption">حجم هر کلیه حدود ۱۵۰ میلی‌لیتر؛ کمتر از ۱٪ توده بدن</div>
+          </div>
+          <div class="status-card" data-status="warn">
+            <div class="figure-label">آستانه تنگی همودینامیک شریان کلیه</div>
+            <div class="figure-val"><bdi dir="ltr">&ge; 50%–60%</bdi></div>
+            <div class="figure-caption">کاهش قطر لومن لازم برای فعال‌سازی <bdi dir="ltr">RAAS</bdi></div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="figure-label">سهم فیبروپلازی مدیال در <bdi dir="ltr">FMD</bdi> بزرگسالان</div>
+            <div class="figure-val"><bdi dir="ltr">70%</bdi></div>
+            <div class="figure-caption status-ok">نمای «رشته تسبیح» و پاسخ مناسب به آنژیوپلاستی</div>
+          </div>
+          <div class="status-card" data-status="alert">
+            <div class="figure-label">آستانه فعالیت <bdi dir="ltr">ADAMTS13</bdi> در <bdi dir="ltr">TTP</bdi></div>
+            <div class="figure-val"><bdi dir="ltr">&lt; 10%</bdi></div>
+            <div class="figure-caption status-alert">نیاز به تعویض پلاسمای فوری پیش از دریافت جواب آزمایش</div>
+          </div>
+        </div>
+
+        <!-- Search & Interactive Controls -->
+        <section class="toolbar-band" aria-label="ابزارهای جستجو و فیلتر مطالعه">
+          <div class="toolbar-top">
+            <div class="field-group">
+              <label for="topic-search" class="field-label">جستجو در مباحث، بیماری‌ها، آنتی‌بادی‌ها، داروها و یافته‌های تشخیصی</label>
+              <div class="search-input-wrap">
+                <input type="search" id="topic-search" class="text-input" oninput="handleSearchInput(this.value)" autocomplete="off">
+                <button type="button" class="btn btn-secondary" onclick="clearSearch()">پاک کردن</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="toggle-all-btn" class="btn btn-secondary" onclick="toggleAllMoreInfo()">باز کردن همه «توضیحات بیشتر»</button>
+              <button type="button" id="pearls-mode-btn" class="btn btn-secondary" onclick="togglePearlsOnly()">فقط نکات برجسته و جمع‌بندی‌ها</button>
+            </div>
+          </div>
+
+          <div class="keyword-row">
+            <span class="field-label">کلیدواژه‌های سریع:</span>
+            <button type="button" class="kw-chip" onclick="quickSearch('RAS')">تنگی شریان کلیه</button>
+            <button type="button" class="kw-chip" onclick="quickSearch('رشته تسبیح')">دیسپلازی فیبروموسکولار</button>
+            <button type="button" class="kw-chip" onclick="quickSearch('کلسترول')">آمبولی کلسترول</button>
+            <button type="button" class="kw-chip" onclick="quickSearch('ADAMTS13')"><bdi dir="ltr">ADAMTS13</bdi></button>
+            <button type="button" class="kw-chip" onclick="quickSearch('اکولیزوماب')">اکولیزوماب</button>
+            <button type="button" class="kw-chip" onclick="quickSearch('2.8')">پروفیلاکسی <bdi dir="ltr">RVT</bdi></button>
+            <button type="button" class="kw-chip" onclick="quickSearch('اسکلرودرمی')">بحران اسکلرودرمی</button>
+            <button type="button" class="kw-chip" onclick="quickSearch('پلی‌آرتریت')">پلی‌آرتریت ندوزا</button>
+          </div>
+
+          <div id="search-status-bar" class="search-status" role="status" aria-live="polite">
+            <span id="search-status-text"></span>
+            <button type="button" class="btn btn-secondary" onclick="clearSearch()">نمایش تمام فصل‌ها</button>
+          </div>
+        </section>
+
+        <!-- Mobile TOC Bar -->
+        <nav class="mobile-toc" aria-label="فهرست ناوبری سریع موبایل">
+          <div class="field-label">پرش سریع به بخش‌ها:</div>
+          <div class="mobile-toc-scroll" id="mobile-toc-list">
+            <a href="#sec-anatomy" class="mobile-toc-pill active">۱. آناتومی و طبقه‌بندی</a>
+            <a href="#sec-ras" class="mobile-toc-pill">۲. تنگی شریان (<bdi dir="ltr">RAS</bdi>)</a>
+            <a href="#sec-fmd" class="mobile-toc-pill">۳. دیسپلازی (<bdi dir="ltr">FMD</bdi>)</a>
+            <a href="#sec-emboli" class="mobile-toc-pill">۴. ترومبوآمبولی و کلسترول</a>
+            <a href="#sec-tma" class="mobile-toc-pill">۵. میکروآنژیوپاتی (<bdi dir="ltr">TMA</bdi>)</a>
+            <a href="#sec-rvt" class="mobile-toc-pill">۶. ترومبوز ورید (<bdi dir="ltr">RVT</bdi>)</a>
+            <a href="#sec-vasculitis" class="mobile-toc-pill">۷. واسکولیت‌های کلیوی</a>
+            <a href="#sec-matcher" class="mobile-toc-pill">۸. تطبیق الگوی بالینی</a>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Main Study Layout -->
+      <div class="study-layout">
+
+        <!-- Desktop Navigation Rail -->
+        <aside class="toc-rail" aria-label="فهرست مطالب فصل ۲۸">
+          <h2 class="toc-title">فهرست ناوبری فصل ۲۸</h2>
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>پیشرفت مطالعه</span>
+              <span id="read-progress-pct">۰٪</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="read-progress-bar"></div>
+            </div>
+          </div>
+          <nav>
+            <ul class="toc-list" id="desktop-toc-list">
+              <li><a href="#sec-anatomy" class="toc-link active" data-target="sec-anatomy"><span class="toc-num">۰۱</span><span>آناتومی و دسته‌بندی عروقی</span></a></li>
+              <li><a href="#sec-ras" class="toc-link" data-target="sec-ras"><span class="toc-num">۰۲</span><span>تنگی شریان کلیه (<bdi dir="ltr">RAS</bdi>)</span></a></li>
+              <li><a href="#sec-fmd" class="toc-link" data-target="sec-fmd"><span class="toc-num">۰۳</span><span>دیسپلازی فیبروموسکولار (<bdi dir="ltr">FMD</bdi>)</span></a></li>
+              <li><a href="#sec-emboli" class="toc-link" data-target="sec-emboli"><span class="toc-num">۰۴</span><span>ترومبوآمبولی و آمبولی کلسترول</span></a></li>
+              <li><a href="#sec-tma" class="toc-link" data-target="sec-tma"><span class="toc-num">۰۵</span><span>ترومبوتیک میکروآنژیوپاتی (<bdi dir="ltr">TMA</bdi>)</span></a></li>
+              <li><a href="#sec-rvt" class="toc-link" data-target="sec-rvt"><span class="toc-num">۰۶</span><span>ترومبوز ورید کلیه (<bdi dir="ltr">RVT</bdi>)</span></a></li>
+              <li><a href="#sec-vasculitis" class="toc-link" data-target="sec-vasculitis"><span class="toc-num">۰۷</span><span>واسکولیت‌های عروقی کلیه</span></a></li>
+              <li><a href="#sec-matcher" class="toc-link" data-target="sec-matcher"><span class="toc-num">۰۸</span><span>تطبیق الگوی تشخیصی تعاملی</span></a></li>
+            </ul>
+          </nav>
+        </aside>
+
+        <!-- Chapters Flow -->
+        <main class="chapters-flow" id="chapters-root">
+
+          <!-- SECTION 1: ANATOMY & CLASSIFICATION -->
+          <section id="sec-anatomy" class="chapter-section" data-title="آناتومی عروق کلیه و طبقه‌بندی بیماری‌ها">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۱ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">آناتومی عروق کلیه و دسته‌بندی بیماری‌ها بر اساس کالیبر عروق</h2>
+              <p class="section-subtitle">ارتباط مستقیم ساختار شریانی و وریدی با آسیب ایسکمیک مدولا، سندرم فندق‌شکن و الگوی درگیری بیماری‌های عروقی</p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                هر کلیه با حجمی حدود ۱۵۰ میلی‌لیتر کمتر از ۱٪ توده بدن را تشکیل می‌دهد، اما کلیه‌ها مجموعاً <strong>۲۰٪ تا ۲۵٪ برون‌ده قلبی</strong> را دریافت می‌کنند. این جریان خون عظیم و پیوند نزدیک آن با عملکردهای گلومرولی و توبولی سبب می‌شود طیف وسیعی از بیماری‌های عروقی با پرفشاری خون (<bdi dir="ltr">HTN</bdi>)، بیماری مزمن کلیه (<bdi dir="ltr">CKD</bdi>)، نارسایی مرحله نهایی کلیه (<bdi dir="ltr">ESKD</bdi>) و آسیب حاد کلیه (<bdi dir="ltr">AKI</bdi>) تظاهر یابند.
+              </p>
+              <p>
+                <strong>درخت شریانی کلیه:</strong> شریان‌های کلیوی مستقیماً از آئورت منشأ گرفته و وارد ناف کلیه می‌شوند. شریان کلیوی راست از قدام ورید اجوف تحتانی (<bdi dir="ltr">IVC</bdi>) عبور کرده و <strong>طولانی‌تر</strong> از شریان کلیوی چپ است. در تا <strong>۳۰٪ جمعیت</strong>، شریان‌های کلیوی فرعی (<bdi dir="ltr">Accessory renal arteries</bdi>) از آئورت منشأ می‌گیرند که در ارزیابی پرفشاری خون رنوواسکولار اهمیت دارند. شاخه‌بندی شریانی به ترتیب شامل شریان‌های سگمنتال، بین‌لوبی (<bdi dir="ltr">Interlobar</bdi>)، قوسی (<bdi dir="ltr">Arcuate</bdi> در محل اتصال کورتکس و مدولا)، شریول‌های بین‌لوبولی (<bdi dir="ltr">Interlobular</bdi>)، شریول‌های آوران (<bdi dir="ltr">Afferent</bdi>) و در نهایت کلافه مویرگی گلومرول است.
+              </p>
+              <p>
+                <strong>گردش خون مدولاری (<bdi dir="ltr">Vasa Recta</bdi>):</strong> شریول‌های وابران گلومرول‌های سطحی شبکه مویرگی کورتکس را می‌سازند، در حالی که شریول‌های وابران گلومرول‌های نزدیک مرز کورتیکومدولاری (ژوکستامدولاری) در همراهی با قوس‌های هنله نزولی و صعودی به عمق مدولا نفوذ کرده و <strong>وازا رکتا</strong> را می‌سازند. وازا رکتا تنها منبع خون‌رسانی مدولای کلیه است و این بخش را به‌شدت مستعد آسیب ایسکمیک می‌کند.
+              </p>
+              <p>
+                <strong>آناتومی وریدی و سندرم فندق‌شکن (<bdi dir="ltr">Nutcracker Syndrome</bdi>):</strong> ورید کلیوی چپ در مسیر بازگشت به <bdi dir="ltr">IVC</bdi> از قدام آئورت و تحتانی شریان مزانتریک تحتانی عبور می‌کند که به ندرت می‌تواند دچار فشردگی شود و با هماچوری (با یا بدون درد پهلوی چپ) تظاهر یابد. ورید گونادال چپ نیز به ورید کلیوی چپ تخلیه می‌شود؛ بنابراین انسداد ورید کلیوی چپ توسط ترومبوز یا تومور می‌تواند با <strong>واریکوسل چپ</strong> همراه شود. در مقابل، ورید کلیوی راست بسیار کوتاه‌تر است و همراه با ورید گونادال راست مستقیماً به <bdi dir="ltr">IVC</bdi> تخلیه می‌شود.
+              </p>
+            </div>
+
+            <!-- Interactive Vascular Tree Explorer -->
+            <div class="interactive-panel" aria-label="کاوشگر تعاملی درخت عروقی کلیه">
+              <div class="sub-heading" style="margin-top: 0;">کاوشگر تعاملی طبقه‌بندی بیماری‌ها بر اساس کالیبر عروق (فصل ۲۸ سیسیل)</div>
+              <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: 0;">
+                روی هر سطح عروقی در نمودار یا دکمه‌های زیر کلیک کنید تا آناتومی و بیماری‌های مرتبط آن سطح را ببینید:
+              </p>
+
+              <div class="vessel-btn-group" role="tablist" aria-label="انتخاب سطح عروقی">
+                <button type="button" class="vessel-tab-btn active" id="vbtn-main" onclick="selectVesselLevel('main')">شریان اصلی و شاخه‌های سگمنتال</button>
+                <button type="button" class="vessel-tab-btn" id="vbtn-micro" onclick="selectVesselLevel('micro')">شریول‌های بین‌لوبولی و گلومرولی</button>
+                <button type="button" class="vessel-tab-btn" id="vbtn-medulla" onclick="selectVesselLevel('medulla')">وازا رکتا و مدولای کلیه</button>
+                <button type="button" class="vessel-tab-btn" id="vbtn-vein" onclick="selectVesselLevel('vein')">وریدهای کلیوی</button>
+              </div>
+
+              <div class="anatomy-grid">
+                <div class="svg-stage">
+                  <svg viewBox="0 0 360 270" width="100%" height="260" aria-label="شماتیک تعاملی عروق کلیه" role="img">
+                    <!-- Aorta & IVC -->
+                    <rect x="280" y="15" width="24" height="240" rx="6" fill="var(--data-context)" opacity="0.45"></rect>
+                    <text x="292" y="11" font-size="10" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">آئورت</text>
+                    <rect x="318" y="15" width="24" height="240" rx="6" fill="var(--surface-container-high)"></rect>
+                    <text x="330" y="11" font-size="10" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle">IVC</text>
+
+                    <!-- Kidney outline -->
+                    <path d="M 160,30 C 70,22 28,70 28,135 C 28,200 70,248 160,240 C 190,236 200,205 186,178 C 175,156 175,114 186,92 C 200,65 190,34 160,30 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"></path>
+                    <!-- Medulla pyramid hint -->
+                    <path id="svg-medulla" class="svg-clickable" onclick="selectVesselLevel('medulla')" d="M 110,85 L 155,112 L 155,158 L 110,185 C 92,165 92,105 110,85 Z" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"></path>
+                    <text x="122" y="139" font-size="10" font-weight="700" fill="var(--on-surface-variant)" text-anchor="middle" pointer-events="none">مدولا (وازا رکتا)</text>
+
+                    <!-- Main Renal Artery -->
+                    <g id="svg-main" class="svg-clickable" onclick="selectVesselLevel('main')">
+                      <path d="M 280,115 L 185,115 L 145,88 M 185,115 L 145,120" fill="none" stroke="var(--error)" stroke-width="7" stroke-linecap="round"></path>
+                      <circle cx="235" cy="115" r="7" fill="var(--background)" stroke="var(--error)" stroke-width="2.5"></circle>
+                      <text x="235" y="101" font-size="10" font-weight="700" fill="var(--on-surface)" text-anchor="middle">شریان کلیوی</text>
+                    </g>
+
+                    <!-- Interlobular / Glomerular Microvessels -->
+                    <g id="svg-micro" class="svg-clickable" onclick="selectVesselLevel('micro')">
+                      <path d="M 145,88 L 95,62 M 145,88 L 78,92 M 145,120 L 66,135" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"></path>
+                      <circle cx="72" cy="60" r="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+                      <circle cx="60" cy="94" r="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+                      <circle cx="56" cy="136" r="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+                      <text x="72" y="45" font-size="10" font-weight="700" fill="var(--primary)" text-anchor="middle">شریول و گلومرول</text>
+                    </g>
+
+                    <!-- Renal Vein -->
+                    <g id="svg-vein" class="svg-clickable" onclick="selectVesselLevel('vein')">
+                      <path d="M 185,152 L 318,152" fill="none" stroke="var(--data-4)" stroke-width="7" stroke-linecap="round"></path>
+                      <path d="M 248,152 L 248,215" fill="none" stroke="var(--data-4)" stroke-width="3.5" stroke-dasharray="4 3"></path>
+                      <text x="235" y="172" font-size="10" font-weight="700" fill="var(--data-4)" text-anchor="middle">ورید کلیوی</text>
+                      <text x="248" y="230" font-size="9" font-weight="600" fill="var(--on-surface-variant)" text-anchor="middle">ورید گونادال چپ</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="vessel-detail-card" id="vessel-detail-output" aria-live="polite">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="clinical-pearl" data-status="info">
+              <div class="pearl-header">نکته برجسته بالینی · نشانه‌های آناتومیک پنهان</div>
+              <p style="margin: 0;">
+                بروز <strong>واریکوسل جدید در سمت چپ</strong> (به دلیل تخلیه ورید گونادال چپ به ورید کلیوی چپ) می‌تواند نشانه انسداد ورید کلیوی چپ در اثر ترومبوز یا تهاجم کارسینوم سلول کلیوی باشد؛ در حالی که ورید گونادال راست مستقیماً به <bdi dir="ltr">IVC</bdi> می‌ریزد.
+              </p>
+            </div>
+
+            <!-- More Info Box: Harrison 2025 + Cecil 2022 -->
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">پاتوفیزیولوژی اتورگولاسیون کلیوی و تداخل دارویی در شریول آوران و وابران</span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵ و فصل ۲۹ سیسیل ۲۰۲۲)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>تنظیم خودکار (<bdi dir="ltr">Autoregulation</bdi>) در برابر افت فشار خون:</strong> کلیه سالم برای حفظ <bdi dir="ltr">GFR</bdi> هنگام کاهش پرفیوژن، از رفلکس میوژنیک و واسطه‌های موضعی استفاده می‌کند: پروستاگلاندین‌ها (<bdi dir="ltr">PGE2, PGI2</bdi>)، نیتریک اکسید و سیستم کالیکرئین-کینین باعث <strong>اتساع شریول آوران</strong> می‌شوند، در حالی که آنژیوتانسین <bdi dir="ltr">II</bdi> با <strong>انقباض شریول وابران</strong> فشار مویرگی گلومرول را حفظ می‌کند. با این حال، طبق هاریسون ۲۰۲۵ حتی در بزرگسالان سالم، وقتی فشار خون سیستولیک به زیر <bdi dir="ltr">80 mmHg</bdi> سقوط کند، اتورگولاسیون کلیه معمولاً دچار شکست می‌شود.
+                </p>
+                <p>
+                  <strong>اثر داروها بر این تعادل:</strong> داروهای ضدالتهاب غیراستروئیدی (<bdi dir="ltr">NSAIDs</bdi>) با مهار تولید پروستاگلاندین‌های کلیوی مانع اتساع شریول آوران می‌شوند و مهارکننده‌های <bdi dir="ltr">ACE</bdi> یا <bdi dir="ltr">ARB</bdi>ها انقباض جبرانی شریول وابران را مهار می‌کنند. در بیماران مبتلا به آترواسکلروز، فشار خون مزمن یا <bdi dir="ltr">CKD</bdi> (که شریول آوران به حداکثر اتساع خود رسیده است)، مصرف همزمان این داروها به‌آسانی منجر به <bdi dir="ltr">AKI</bdi> همودینامیک می‌شود.
+                </p>
+              </div>
+            </div>
+
+            <!-- Diagnostic Summary Box -->
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · چارچوب طبقه‌بندی فصل ۲۸</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">عروق بزرگ (شریان اصلی و سگمنتال)</div>
+                  <div class="summary-cell-value">تنگی آترواسکلروتیک (<bdi dir="ltr">RAS</bdi>)، دیسپلازی فیبروموسکولار (<bdi dir="ltr">FMD</bdi>)، دایسکشن آئورت، ترومبوآمبولی و واسکولیت عروق بزرگ/متوسط</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">عروق کوچک (بین‌لوبولی و آرتریول‌ها)</div>
+                  <div class="summary-cell-value">نفروسکلروز هیپرتانسیو، آمبولی کلسترول، پره‌اکلامپسی، بحران کلیوی اسکلرودرمی، <bdi dir="ltr">TMA</bdi> و <bdi dir="ltr">APS</bdi></div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">بستر وریدی کلیه</div>
+                  <div class="summary-cell-value">ترومبوز ورید کلیه (<bdi dir="ltr">RVT</bdi>) و سندرم فندق‌شکن (<bdi dir="ltr">Nutcracker</bdi>) در فشردگی ورید کلیوی چپ</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: RENOVASCULAR DISEASE & RAS -->
+          <section id="sec-ras" class="chapter-section" data-title="تنگی شریان کلیه و بیماری رنوواسکولار">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۲ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">بیماری رنوواسکولار و تنگی شریان کلیه (<bdi dir="ltr">Renal Artery Stenosis</bdi>)</h2>
+              <p class="section-subtitle">پاتوفیزیولوژی محور رنین-آنژیوتانسین در تنگی یک‌طرفه در برابر دوطرفه، معیارهای بالینی و جایگاه درمان طبی در مقایسه با استنت‌گذاری</p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                هر فرآیندی که قطر لومن شریان اصلی یا شاخه‌های فرعی کلیه را حداقل به میزان <strong><bdi dir="ltr">50%–60%</bdi></strong> کاهش دهد، از نظر همودینامیک تنگی معنی‌دار (<bdi dir="ltr">RAS</bdi>) محسوب می‌شود. کاهش فشار مویرگی گلومرول در کلیه تنگ، رهاسازی <strong>رنین</strong> از همان کلیه را تحریک کرده و سطح سرمی آنژیوتانسین <bdi dir="ltr">II</bdi> و آلدوسترون را افزایش می‌دهد. آنژیوتانسین <bdi dir="ltr">II</bdi> با ایجاد انقباض ترجیحی در شریول وابران، فشار گلومرولی و <bdi dir="ltr">GFR</bdi> تک‌نفرونی را در ماورای تنگی حفظ می‌کند، اما به بهای پرفشاری خون سیستمیک.
+              </p>
+              <p>
+                <strong>تفاوت کلیدی تنگی یک‌طرفه در برابر دوطرفه:</strong> در تنگی یک‌طرفه با دو کلیه فعال، کلیه سالم مقابل در پاسخ به افزایش فشار خون سیستمیک دفع سدیم را افزایش می‌دهد (<strong><bdi dir="ltr">Pressure Natriuresis</bdi></strong>). بنابراین بیمار دچار پرفشاری خون ناشی از انقباض عروقی با واسطه آنژیوتانسین <bdi dir="ltr">II</bdi> <strong>بدون هیپروولمی قابل‌توجه</strong> است. درمان با <bdi dir="ltr">ACEi</bdi> یا <bdi dir="ltr">ARB</bdi> فشار را کاهش می‌دهد؛ در این حالت حتی اگر پرفیوژن کلیه تنگ افت کند، کلیه سالم مقابل ممکن است مانع افزایش کراتینین سرم شود (مگر آنکه کلیه مقابل هم دچار آسیب زمینه‌ای دیابت یا فشار خون مزمن باشد). در مقابل، در <strong><bdi dir="ltr">RAS</bdi> دوطرفه، تنگی یک‌طرفه در تک‌کلیه، یا بیماری آئورتی معادل دوطرفه</strong>، تجویز <bdi dir="ltr">ACEi</bdi> یا <bdi dir="ltr">ARB</bdi> با برداشتن انقباض وابران باعث افت ناگهانی فشار فیلتراسیون و بروز <strong><bdi dir="ltr">AKI</bdi></strong> می‌شود.
+              </p>
+            </div>
+
+            <h3 class="sub-heading">یافته‌های بالینی مطرح‌کننده بیماری رنوواسکولار آترواسکلروتیک (جدول ۲۸-۱ سیسیل)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>یافته بالینی یا پاراکلینیک</th>
+                    <th>تفسیر و اهمیت تشخیصی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>شروع پرفشاری خون جدید و شدید یا بدتر شدن ناگهانی <bdi dir="ltr">HTN</bdi> مزمن در سن <bdi dir="ltr">&gt; 55</bdi> سال</td>
+                    <td>قوی‌ترین سرنخ اپیدمیولوژیک برای اتیولوژی آترواسکلروتیک (برخلاف <bdi dir="ltr">FMD</bdi> در جوانان)</td>
+                  </tr>
+                  <tr>
+                    <td>پرفشاری خون شتاب‌دار (<bdi dir="ltr">Accelerated</bdi>)، مقاوم یا بدخیم</td>
+                    <td>نیازمند سه داروی ضدفشارخون از جمله دیورتیک بدون کنترل مطلوب</td>
+                  </tr>
+                  <tr>
+                    <td>کلیه آتروفیک بدون توجیه یا اختلاف اندازه <bdi dir="ltr">&gt; 1.5 cm</bdi> بین دو کلیه</td>
+                    <td>نشانه ایسکمی مزمن یک‌طرفه و آتروفی پارانشیم کلیوی در سونوگرافی</td>
+                  </tr>
+                  <tr>
+                    <td>ادم ریه ناگهانی و غیرقابل توجیه (<bdi dir="ltr">Flash Pulmonary Edema</bdi>)</td>
+                    <td>تظاهر کلاسیک <bdi dir="ltr">RAS</bdi> دوطرفه یا تک‌کلیه به دلیل احتباس شدید سدیم و آب و نوسان فشار</td>
+                  </tr>
+                  <tr>
+                    <td><bdi dir="ltr">CKD</bdi> بدون توجیه در فرد مبتلا به آترواسکلروز سیستمیک</td>
+                    <td>همراهی با بیماری کرونری، عروق محیطی یا کاروتید (نفروپاتی ایسکمیک)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                <strong>تشخیص و تصویربرداری:</strong> سونوگرافی داپلر، <bdi dir="ltr">CTA</bdi> و <bdi dir="ltr">MRA</bdi> برای غربالگری به کار می‌روند. <bdi dir="ltr">CTA</bdi> و <bdi dir="ltr">MRA</bdi> حساسیت و ویژگی بالایی در <bdi dir="ltr">RAS</bdi> آترواسکلروتیک دارند. با این حال، در بیماران با بیماری پیشرفته کلیه (<bdi dir="ltr">GFR &lt; 15–30 mL/min</bdi>) تجویز گادولینیوم در <bdi dir="ltr">MRA</bdi> به دلیل خطر <strong>فیبروز سیستمیک نفروژنیک (<bdi dir="ltr">NSF</bdi>)</strong> ممکن است ممنوع باشد (هرچند این خطر با ترکیبات ماکروسیکلیک و خطی غیریونی جدیدتر بسیار کمتر شده است).
+              </p>
+              <p>
+                <strong>درمان مدیکال در برابر ریواسکولاریزاسیون (نتایج <bdi dir="ltr">ASTRAL</bdi> و <bdi dir="ltr">CORAL</bdi>):</strong> درمان پایه در همه بیماران <bdi dir="ltr">RAS</bdi> آترواسکلروتیک شامل کنترل شدید چربی خون (استاتین‌ها)، آسپرین، قطع سیگار و کنترل فشار خون و دیابت است. <bdi dir="ltr">ACEi</bdi> یا <bdi dir="ltr">ARB</bdi> به‌همراه دیورتیک‌ها بسیار مؤثرند اما نیازمند پایش نزدیک کراتینین هستند. دو کارآزمایی بزرگ تصادفی‌شده (<bdi dir="ltr">ASTRAL 2009</bdi> و <bdi dir="ltr">CORAL 2014</bdi>) نشان دادند آنژیوپلاستی همراه استنت در مقایسه با درمان دارویی بهینه، مزیت معنی‌داری در کنترل فشار خون، حفظ عملکرد کلیه یا کاهش مرگ‌ومیر در اغلب بیماران <bdi dir="ltr">RAS</bdi> آترواسکلروتیک ندارد (با این نقد که بیماران پرخطر با ادم ریه فلاش مکرر از مطالعه حذف شده بودند). در ضمن، <strong>آنژیوپلاستی به تنهایی بدون استنت‌گذاری</strong> در <bdi dir="ltr">RAS</bdi> آترواسکلروتیک به دلیل خطر بالای تنگی مجدد هیچ جایگاهی ندارد.
+              </p>
+            </div>
+
+            <div class="clinical-pearl" data-status="alert">
+              <div class="pearl-header">نکته برجسته بالینی · هشدار افت <bdi dir="ltr">GFR</bdi> با <bdi dir="ltr">ACEi/ARB</bdi></div>
+              <p style="margin: 0;">
+                بروز <strong><bdi dir="ltr">AKI</bdi> بلافاصله پس از شروع <bdi dir="ltr">ACEi</bdi> یا <bdi dir="ltr">ARB</bdi></strong> به‌همراه سابقه <strong>ادم ریه فلاش (<bdi dir="ltr">Flash Pulmonary Edema</bdi>)</strong> یک علامت هشدار کلاسیک برای <strong>تنگی دوطرفه شریان کلیه یا تنگی در تک‌کلیه فعال</strong> است و از معدود مواردی محسوب می‌شود که بالینگران علیرغم نتایج <bdi dir="ltr">ASTRAL/CORAL</bdi> ریواسکولاریزاسیون را مدنظر قرار می‌دهند.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">نفروپاتی ایسکمیک بدون پروتئینوری، اختلاف طول در سونوگرافی و پرهیز از سمیت کنتراست</span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>نفروپاتی ایسکمیک (<bdi dir="ltr">Ischemic Nephropathy</bdi>):</strong> طبق هاریسون ۲۰۲۵، این وضعیت یکی از علل مهم پیشرفت به سمت <bdi dir="ltr">ESRD</bdi> است و معمولاً <strong>بدون پروتئینوری قابل‌توجه</strong> در افراد بالای ۵۰ سال با سابقه پرفشاری خون و علائم سایر بیماری‌های عروق بزرگ (مانند لنگش متناوب ناشی از بیماری عروق محیطی، سکته مغزی و بیماری عروق کرونر) تظاهر می‌یابد.
+                </p>
+                <p>
+                  <strong>ارزیابی تصویربرداری و احتیاط کنتراست:</strong> در سونوگرافی کلیه، اختلاف طول <strong>بیش از <bdi dir="ltr">1 cm</bdi></strong> (و در <bdi dir="ltr">RAS</bdi> کلاسیک <bdi dir="ltr">&gt; 1.5 cm</bdi>) مطرح‌کننده نقص تکاملی یک‌طرفه یا بیماری رنوواسکولار نامتقارن است. در بیماران <bdi dir="ltr">CKD</bdi> (به‌ویژه نفروپاتی دیابتی) تا حد امکان باید از تجویز ماده حاجب داخل‌وریدی یا داخل‌شریانی اجتناب کرد و در صورت اجبار، از هیپوولمی پیشگیری، دوز کنتراست را به حداقل رساند و کم‌سم‌ترین کنتراست را برگزید (شواهد سودمندی بی‌کربنات و استیل‌سیستئین ضعیف‌تر از تصور پیشین است).
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · تنگی آترواسکلروتیک شریان کلیه (<bdi dir="ltr">RAS</bdi>)</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">تیپ بالینی بیمار</div>
+                  <div class="summary-cell-value">سن <bdi dir="ltr">&gt; 55</bdi> سال، آترواسکلروز سیستمیک، فشار خون مقاوم، ادم ریه فلاش</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">روش‌های تشخیصی</div>
+                  <div class="summary-cell-value">داپلر، <bdi dir="ltr">CTA</bdi>، <bdi dir="ltr">MRA</bdi> (احتیاط گادولینیوم در <bdi dir="ltr">GFR &lt; 15–30</bdi>)</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">درمان خط اول</div>
+                  <div class="summary-cell-value">درمان دارویی تهاجمی (استاتین، آسپرین، <bdi dir="ltr">ACEi/ARB</bdi> با پایش کراتینین)؛ استنت فقط در موارد منتخب</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: FIBROMUSCULAR DYSPLASIA -->
+          <section id="sec-fmd" class="chapter-section" data-title="دیسپلازی فیبروموسکولار">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۳ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">دیسپلازی فیبروموسکولار (<bdi dir="ltr">Fibromuscular Dysplasia — FMD</bdi>)</h2>
+              <p class="section-subtitle">بیماری غیرآترواسکلروتیک و غیرالتهابی با درگیری بخش دیستال شریان کلیه و نمای کلاسیک رشته تسبیح در زنان جوان</p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                <strong><bdi dir="ltr">FMD</bdi></strong> یک بیماری عروقی <strong>غیرآترواسکلروتیک و غیرالتهابی</strong> است که علت قطعی آن ناشناخته است اما یک نقص تکاملی تلقی می‌شود. این بیماری عمدتاً <strong>زنان جوان</strong> را درگیر می‌کند و مسئول <strong>۳۵٪ تا ۵۰٪ موارد پرفشاری خون رنوواسکولار در کودکان</strong> و <strong>۵٪ تا ۱۰٪ موارد در بزرگسالان</strong> است. <bdi dir="ltr">FMD</bdi> شایع‌تر شریان‌های کلیوی را درگیر می‌کند (در حدود <strong>۳۵٪ بیماران به‌صورت دوطرفه</strong>)، ولی می‌تواند شریان‌های کاروتید، ورتبرال و مزانتریک را نیز مبتلا سازد.
+              </p>
+            </div>
+
+            <h3 class="sub-heading">زیرگروه‌های بافت‌شناسی و آنژیوگرافیک <bdi dir="ltr">FMD</bdi> (فصل ۲۸ سیسیل)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>زیرگروه</th>
+                    <th>سهم در بزرگسالان</th>
+                    <th>نمای آنژیوگرافی و محل درگیری</th>
+                    <th>سیر بالینی و پاسخ درمانی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>فیبروپلازی مدیال با آنوریسم جداری</strong> (<bdi dir="ltr">Medial fibroplasia</bdi>)</td>
+                    <td><span class="chip" data-status="ok">۷۰٪ موارد (شایع‌ترین)</span></td>
+                    <td>برجستگی‌های فیبروموسکولار متناوب و بخش‌های آنوریسمی در <strong>دو سوم دیستال</strong> شریان کلیوی؛ نمای مولتی‌فوکال <strong>«رشته تسبیح» (<bdi dir="ltr">String-of-beads</bdi>)</strong></td>
+                    <td>معمولاً سیر خوش‌خیم و پاسخ بسیار خوب به آنژیوپلاستی</td>
+                  </tr>
+                  <tr>
+                    <td><strong>فیبروپلازی پری‌مدیال</strong> (<bdi dir="ltr">Perimedial</bdi>)</td>
+                    <td>حدود ۱۵٪ موارد</td>
+                    <td>درگیری نیمه بیرونی مدیا با تنگی‌های متعدد شدید</td>
+                    <td>تنگی‌های قابل‌توجه شریانی، نیازمند پیگیری فشار خون و عملکرد کلیه</td>
+                  </tr>
+                  <tr>
+                    <td><strong>درگیری انتیما و/یا ادونتیشیا</strong></td>
+                    <td>کمتر شایع</td>
+                    <td>در آنژیوگرافی به‌صورت ضایعه <strong>یونی‌فوکال (<bdi dir="ltr">Unifocal</bdi>)</strong> تظاهر می‌یابد</td>
+                    <td>نوع انتیمال احتمال بالاتری برای حوادث ایسکمیک و درگیری چندارگانی دارد</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                <strong>تشخیص و درمان:</strong> برخلاف <bdi dir="ltr">RAS</bdi> آترواسکلروتیک که پروگزیمال شریان را درگیر می‌کند، <bdi dir="ltr">FMD</bdi> بخش <strong>دیستال شریان کلیوی</strong> را مبتلا می‌سازد؛ به همین دلیل حساسیت <bdi dir="ltr">CTA</bdi> و <bdi dir="ltr">MRA</bdi> در آن کمتر است و برای تشخیص تنگی در شاخه‌های کوچک‌تر، <strong>آرتریوگرافی (آنژیوگرافی کاتتری)</strong> ضروری است. در بسیاری از بیماران درمان دارویی به تنهایی (با انتخاب اول <bdi dir="ltr">ACEi</bdi> یا <bdi dir="ltr">ARB</bdi>) برای کنترل فشار خون کافی است. در بیماران با پرفشاری خون شدید یا مقاوم یا افت عملکرد کلیه، مداخله با <strong>آنژیوپلاستی (با یا بدون استنت‌گذاری)</strong> یا جراحی انجام می‌شود. آنژیوپلاستی بدون استنت در بسیاری از بیماران <bdi dir="ltr">FMD</bdi> موفقیت‌آمیز است، هرچند عود تنگی یا پیدایش ضایعات جدید در نقاط دیگر امکان‌پذیر بوده و پایش منظم فشار خون، کراتینین و تصویربرداری ضروری است.
+              </p>
+            </div>
+
+            <div class="clinical-pearl" data-status="ok">
+              <div class="pearl-header">نکته برجسته بالینی · تفاوت کلیدی استنت‌گذاری در <bdi dir="ltr">FMD</bdi> در برابر آترواسکلروز</div>
+              <p style="margin: 0;">
+                در تنگی آترواسکلروتیک شریان کلیه، آنژیوپلاستی بدون استنت به دلیل ریسک بالای ری‌استنوزیس جایگاهی ندارد؛ اما در <strong><bdi dir="ltr">FMD</bdi> مدیال</strong>، آنژیوپلاستی با بالون به‌تنهایی (اغلب بدون نیاز به استنت) درمان انتخابی مداخله‌ای با پاسخ بسیار عالی است.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">پیش‌آگهی طولانی‌مدت در هاریسون ۲۰۲۵ و درگیری شریان‌های همجوار (شکل ۲۸-۳ سیسیل)</span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵ و فصل ۲۸ سیسیل ۲۰۲۲)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>پیش‌آگهی عملکرد کلیه (هاریسون ۲۰۲۵):</strong> برخلاف نفروپاتی ایسکمیک آترواسکلروتیک یا <bdi dir="ltr">IgAN</bdi> و دیابت که به <bdi dir="ltr">ESRD</bdi> منجر می‌شوند، هاریسون ۲۰۲۵ تأکید می‌کند که بیماری شریانی کلیوی ناشی از <bdi dir="ltr">FMD</bdi> (که عمدتاً در زنان سفیدپوست در دهه چهارم زندگی دیده می‌شود) <strong>به نارسایی کلیه پیشرفت نمی‌کند</strong> و یک فرم قابل‌درمان پرفشاری خون است.
+                </p>
+                <p>
+                  <strong>یافته‌های همراه در تصویربرداری (شکل ۲۸-۳ سیسیل):</strong> در بیماران مبتلا به فیبروپلازی مدیال دوطرفه شریان‌های کلیوی، گاهی در آنژیوگرافی وجود شریان حاشیه‌ای بزرگ دراموند (<bdi dir="ltr">Marginal artery of Drummond</bdi>) مشاهده می‌شود که نشانه درگیری همزمان شریان مزانتریک فوقانی توسط <bdi dir="ltr">FMD</bdi> است. همچنین به ندرت <bdi dir="ltr">FMD</bdi> می‌تواند سبب دایسکشن یا ماکروآنوریسم نیازمند مداخله شود.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · دیسپلازی فیبروموسکولار (<bdi dir="ltr">FMD</bdi>)</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">بیمار کلاسیک</div>
+                  <div class="summary-cell-value">زن جوان (یا کودک)، فشار خون جدید، بدون عوامل خطر آترواسکلروز</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">تشخیص استاندارد</div>
+                  <div class="summary-cell-value">آرتریوگرافی (نمای «رشته تسبیح» در دو سوم دیستال شریان؛ ۳۵٪ دوطرفه)</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">تدبیر درمانی</div>
+                  <div class="summary-cell-value"><bdi dir="ltr">ACEi/ARB</bdi>؛ آنژیوپلاستی (اغلب بدون استنت) در موارد مقاوم یا افت <bdi dir="ltr">GFR</bdi></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: THROMBOEMBOLIC, ATHEROEMBOLIC & AORTIC DISSECTION -->
+          <section id="sec-emboli" class="chapter-section" data-title="بیماری ترومبوآمبولیک، آمبولی کلسترول و دایسکشن آئورت">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۴ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">بیماری‌های ترومبوآمبولیک، آتروامبولیک (آمبولی کلسترول) و دایسکشن آئورت</h2>
+              <p class="section-subtitle">افتراق بالینی و پاتولوژیک انفارکتوس حاد آمبولیک با منشأ قلبی از سندرم تاخیری کریستال‌های کلسترول پس از اقدامات عروقی</p>
+            </div>
+
+            <div class="prose-block">
+              <h3 class="sub-heading" style="margin-top: 0;">۱. بیماری ترومبوآمبولیک شریان کلیه (<bdi dir="ltr">Thromboembolic Disease</bdi>)</h3>
+              <p>
+                آمبولی‌های شریانی سیستمیک که معمولاً از دهلیز یا بطن چپ در بیماران مبتلا به <strong>فیبریلاسیون دهلیزی، اندوکاردیت عفونی، بیماری دریچه‌ای قلب یا میکسوم دهلیزی</strong> (و به‌ندرت آمبولی پارادوکسیکال از سیستم وریدی از طریق <bdi dir="ltr">ASD</bdi>) منشأ می‌گیرند، سبب انسداد حاد شریان‌های کلیوی می‌شوند.
+              </p>
+              <ul>
+                <li><strong>تظاهرات بالینی:</strong> درد پهلو، هماچوری واضح (<bdi dir="ltr">Gross hematuria</bdi>) و تب.</li>
+                <li><strong>یافته‌های آزمایشگاهی:</strong> غیراختصاصی اما شامل <strong>افزایش شدید <bdi dir="ltr">LDH</bdi> سرم</strong>، هماچوری و لکوسیتوز.</li>
+                <li><strong>تشخیص قطعی:</strong> مشاهده ناحیه کانونی بدون جذب ماده حاجب (<bdi dir="ltr">Focal nonenhancing region</bdi>) در <bdi dir="ltr">CT</bdi> با کنتراست. تصویربرداری برای افتراق آمبولی از دایسکشن شریان کلیوی ضروری است.</li>
+              </ul>
+
+              <h3 class="sub-heading">۲. دایسکشن آئورت (<bdi dir="ltr">Aortic Dissection</bdi>)</h3>
+              <p>
+                شایع‌ترین علامت حین دایسکشن آئورت، <strong>درد قفسه سینه با ماهیت پاره‌شونده (<bdi dir="ltr">Ripping sensation</bdi>)</strong> است و از دست رفتن ایزوله نبض در یک یا چند اندام سرنخ بالینی مهمی به شمار می‌رود که می‌تواند با گسترش به شریان‌های کلیوی موجب ایسکمی کلیوی شود.
+              </p>
+
+              <h3 class="sub-heading">۳. بیماری آتروامبولیک کلیه / آمبولی کلسترول (<bdi dir="ltr">Atheroembolic Renal Disease</bdi>)</h3>
+              <p>
+                رهایی کریستال‌های کلسترول معمولاً پس از <strong>پروسیجرهای عروقی تهاجمی</strong> (که کلاهک فیبروز پلاک اولسره آئورت یا شریان کلیوی را پاره می‌کنند) رخ می‌دهد؛ تغییر مسیر کاتتریزاسیون قلبی از شریان فمورال به <strong>شریان رادیال</strong> و به‌کارگیری سیم‌های نرم‌تر بروز آن را کاهش داده است. همچنین درمان <strong>ترومبولیتیک و آنتی‌کوآگولاسیون درمانی</strong> با حل کردن لخته روی پلاک آتروماتوز می‌تواند آمبولیزاسیون را برانگیزد. کریستال‌ها در شریان‌های اینترلوبر، آرکوئیت یا اینترلو بولار گیر می‌افتند.
+              </p>
+              <ul>
+                <li><strong>الگوی زمانی و کلیوی:</strong> افت عملکرد کلیه معمولاً <strong>۳ روز یا بیشتر پس از اقدام محرک</strong> ظاهر می‌شود. بسته به بار آمبولیک و شدت التهاب، برخی بیماران پایدار می‌شوند و برخی به <bdi dir="ltr">CKD</bdi> پیشرفته و <bdi dir="ltr">ESRD</bdi> پیشرفت می‌کنند. همچنین ایسکمی حاد با رهاسازی رنین سبب پرفشاری خون شدید ناگهانی می‌شود.</li>
+                <li><strong>علائم سیستمیک همراه:</strong> <strong><bdi dir="ltr">Livedo reticularis</bdi></strong> (طرح شبکه‌ای ارغوانی پوست)، ایسکمی انگشتان یا اندام، درد شکم (ناشی از پانکراتیت یا ایسکمی روده)، خونریزی گوارشی، درد عضلانی و علائم <bdi dir="ltr">CNS</bdi> شامل نقص‌های کانونی، کنفوزیون، <strong>آماوروزیس فوگاکس (<bdi dir="ltr">Amaurosis fugax</bdi>)</strong> و ایسکمی شبکیه (پلاک‌های هولن‌هورست).</li>
+                <li><strong>آزمایشگاه:</strong> <strong>ائوزینوفیلی محیطی، هیپوکمپلمانتمی (کاهش کمپلمان)، افزایش <bdi dir="ltr">ESR</bdi> و ائوزینوفیلوری</strong> به‌طور متغیر دیده می‌شوند.</li>
+                <li><strong>بیوپسی کلیه:</strong> در فرآیند فیکساسیون بافتی، کریستال‌های کلسترول شسته می‌شوند و نمای اختصاصی <strong>شکاف‌های سوزنی‌شکل دوکی‌مانند (<bdi dir="ltr">Needle-shaped clefts</bdi>)</strong> در لومن شریانی احاطه‌شده با التهاب و تکثیر فیبروز انتیمال باقی می‌ماند.</li>
+                <li><strong>درمان:</strong> درمان اختصاصی وجود ندارد. محور درمان <strong>پیشگیری</strong>، کنترل فشار خون (کاربرد <bdi dir="ltr">ACEi/ARB</bdi> در صورت عدم محدودیت افت کلیه)، <strong>استاتین‌ها</strong>، حمایت تغذیه‌ای، قطع یا <strong>اجتناب از آنتی‌کوآگولاسیون</strong> (برای پیشگیری از آمبولیزاسیون مجدد) و <bdi dir="ltr">RRT</bdi> در <bdi dir="ltr">AKI</bdi> شدید است. سودمندی کورتیکواستروئیدها و ایلوپروست به اثبات نرسیده است.</li>
+              </ul>
+            </div>
+
+            <div class="clinical-pearl" data-status="alert">
+              <div class="pearl-header">نکته برجسته بالینی · دام مرگبار ضدانعقاد در آمبولی کلسترول</div>
+              <p style="margin: 0;">
+                برخلاف ترومبوآمبولی قلبی و <bdi dir="ltr">RVT</bdi> که درمان آن‌ها آنتی‌کوآگولاسیون است، در <strong>بیماری آتروامبولیک کلسترول باید از آنتی‌کوآگولاسیون پرهیز کرد</strong>؛ زیرا با حل کردن ترومبوز محافظ روی پلاک‌های اولسره آتروماتوز، طوفان آمبولی کلسترول را تشدید می‌کند.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">افتراق نفروپاتی کنتراست از آمبولی کلسترول و ویژگی‌های نفروسکلروز هیپرتانسیو</span>
+                  <span class="more-info-source">(سیسیل ۲۰۲۲ فصول ۲۴، ۲۸ و ۲۹)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>افتراق از نفروپاتی ناشی از کنتراست (<bdi dir="ltr">CIN</bdi>):</strong> هر دو پس از آنژیوگرافی رخ می‌دهند، اما <bdi dir="ltr">CIN</bdi> ظرف ۲۴ تا ۴۸ ساعت ایجاد شده و معمولاً ظرف ۳ تا ۷ روز رو به بهبود می‌رود و تظاهرات پوستی، گوارشی یا ائوزینوفیلی ندارد؛ در مقابل، آمبولی کلسترول <strong>۳ روز یا بیشتر پس از پروسیجر</strong> آغاز می‌شود، همراه با <bdi dir="ltr">Livedo reticularis</bdi>، ایسکمی انگشتان، ائوزینوفیلی و کاهش کمپلمان است و اغلب سیر پیشرونده یا مزمن دارد.
+                </p>
+                <p>
+                  <strong>نفروسکلروز هیپرتانسیو (فصول ۲۴ و ۲۸ سیسیل):</strong> در فشار خون مزمن، ضخیم‌شدن انتیما و تنگی لومن شریان‌ها و شریول‌های بین‌لوبولی ایجاد می‌شود که در افراد آفریقایی‌تبار حتی با کنترل فشار خون مشابه، بسیار بیشتر به <bdi dir="ltr">CKD</bdi> و <bdi dir="ltr">ESRD</bdi> می‌انجامد. معمولاً سابقه چندساله <bdi dir="ltr">HTN</bdi> پیش از نارسایی کلیه، رتینوپاتی هیپرتانسیو یا <bdi dir="ltr">LVH</bdi> وجود دارد، پروتئینوری خفیف یا غایب (<bdi dir="ltr">&lt; 2 g/day</bdi>) است و کلیه‌ها در سونوگرافی به‌طور قرینه کوچک هستند.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · ترومبوآمبولی در برابر آمبولی کلسترول</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">ترومبوآمبولی حاد کلیوی</div>
+                  <div class="summary-cell-value">شروع ناگهانی، فیبریلاسیون دهلیزی/اندوکاردیت، <bdi dir="ltr">LDH</bdi> بسیار بالا، نقص پرفیوژن کانونی در <bdi dir="ltr">CT</bdi> با کنتراست</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">آمبولی کلسترول</div>
+                  <div class="summary-cell-value">شروع <bdi dir="ltr">&ge; 3</bdi> روز بعد از آنژیوگرافی فمورال، <bdi dir="ltr">Livedo reticularis</bdi>، ائوزینوفیلی، هیپوکمپلمانتمی، شکاف سوزنی در بیوپسی</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">اقدام کلیدی</div>
+                  <div class="summary-cell-value">در آمبولی کلسترول: قطع ضدانعقاد + استاتین + کنترل فشار خون؛ در آنژیوگرافی ترجیح مسیر رادیال</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: TMA & MICROVASCULAR DISORDERS -->
+          <section id="sec-tma" class="chapter-section" data-title="ترومبوتیک میکروآنژیوپاتی، پره‌اکلامپسی و بحران اسکلرودرمی">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۵ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">ترومبوتیک میکروآنژیوپاتی (<bdi dir="ltr">TMA</bdi>)، پره‌اکلامپسی و بیماری‌های ریزعروقی</h2>
+              <p class="section-subtitle">طبقه‌بندی اتیولوژیک جدید <bdi dir="ltr">TMA</bdi> بر اساس جدول ۲۸-۳ سیسیل، نقش <bdi dir="ltr">ADAMTS13</bdi> و مسیر کمپلمان آلترناتیو، و <bdi dir="ltr">TMA</bdi> ناشی از بدخیمی و مهارکننده‌های <bdi dir="ltr">VEGF</bdi></p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                <strong>ترومبوتیک میکروآنژیوپاتی (<bdi dir="ltr">TMA</bdi>):</strong> یک ضایعه پاتولوژیک مشترک ناشی از مکانیسم‌های بیماری‌زای گوناگون است که با <strong>آسیب سلول اندوتلیال، ترومبوز ریزعروقی (پلاکتی و هیالین) و کم‌خونی همولیتیک میکروآنژیوپاتیک (<bdi dir="ltr">MAHA</bdi>)</strong> همراه با ترومبوسیتوپنی و حضور شیستوسیت‌ها مشخص می‌شود. <bdi dir="ltr">AKI</bdi> به دلیل حساسیت بالای اندوتلیوم گلومرولی در <bdi dir="ltr">TMA</bdi> شایع است.
+              </p>
+              <p>
+                <strong>سطح درگیری عروقی:</strong> اگرچه همپوشانی بافتی وجود دارد، <strong><bdi dir="ltr">HUS</bdi> و <bdi dir="ltr">TTP</bdi> عمدتاً گلومرول‌ها</strong> را درگیر می‌کنند، <strong>اسکلرودرمی</strong> اغلب به <strong>شریان‌های بین‌لوبولی</strong> گسترش می‌یابد، و <strong>پرفشاری خون بدخیم</strong> بیشتر <strong>شریول‌های آوران</strong> را مبتلا می‌سازد.
+              </p>
+              <p>
+                <strong>پره‌اکلامپسی و سندرم <bdi dir="ltr">HELLP</bdi>:</strong> با پرفشاری خون پایدار جدید (<bdi dir="ltr">&ge; 140/90 mmHg</bdi>) و پروتئینوری (<bdi dir="ltr">&gt; 300 mg/day</bdi>) پس از هفته ۲۰ بارداری در زن سابقاً نرموتانسیو تعریف می‌شود. این بیماری عروقی سیستمیک می‌تواند اختلالات <bdi dir="ltr">CNS</bdi> (تاری دید، سردرد)، درد شکم، اختلال کبدی، ترومبوسیتوپنی و <bdi dir="ltr">AKI</bdi> ایجاد کند. بروز تشنج گرندمال معادل اکلامپسی و تظاهر همولیز، افزایش آنزیم‌های کبدی و افت پلاکت نشانگر سندرم <bdi dir="ltr">HELLP</bdi> است.
+              </p>
+            </div>
+
+            <!-- Interactive ADAMTS13 Reference Band Tool (Vitals treatment 5) -->
+            <div class="range-meter-card" aria-label="نوار مرجع آزمایشگاهی فعالیت ADAMTS13">
+              <div class="sub-heading" style="margin-top: 0;">نوار خط‌کش تعاملی فعالیت <bdi dir="ltr">ADAMTS13</bdi> در افتراق <bdi dir="ltr">TTP</bdi> از <bdi dir="ltr">aHUS</bdi></div>
+              <div class="meter-controls">
+                <div class="field-group">
+                  <label for="adamts-slider" class="field-label">تنظیم درصد فعالیت <bdi dir="ltr">ADAMTS13</bdi> بیمار (۰٪ تا ۱۰۰٪)</label>
+                  <input type="range" id="adamts-slider" class="range-slider" min="0" max="100" value="6" oninput="syncAdamtsSlider(this.value)">
+                </div>
+                <div class="field-group">
+                  <label for="adamts-number" class="field-label">مقدار دقیق (٪)</label>
+                  <input type="number" id="adamts-number" class="text-input" min="0" max="100" value="6" oninput="syncAdamtsNumber(this.value)">
+                </div>
+              </div>
+
+              <svg viewBox="0 0 600 84" width="100%" height="84" aria-label="نمودار نوار مرجع فعالیت ADAMTS13" role="img">
+                <!-- Background track -->
+                <rect x="20" y="24" width="560" height="22" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <!-- Alert zone < 10% (TTP) -->
+                <rect x="20" y="24" width="56" height="22" rx="6" fill="var(--error)" opacity="0.22"></rect>
+                <!-- Normal/aHUS reference band >= 10% -->
+                <rect x="76" y="24" width="504" height="22" rx="0" fill="var(--tertiary)" opacity="0.14"></rect>
+                <!-- Dashed threshold at 10% -->
+                <line x1="76" y1="12" x2="76" y2="56" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"></line>
+                <text x="76" y="10" font-size="11" font-weight="700" fill="var(--error)" text-anchor="middle">آستانه ۱۰٪</text>
+                <text x="48" y="68" font-size="10" font-weight="700" fill="var(--error)" text-anchor="middle">TTP (&lt;10%)</text>
+                <text x="328" y="68" font-size="10" font-weight="600" fill="var(--secondary)" text-anchor="middle">aHUS / STEC-HUS / TMA دارویی (&ge;10%)</text>
+                <!-- Marker circle -->
+                <circle id="adamts-marker" cx="53.6" cy="35" r="9" fill="var(--primary)" stroke="var(--background)" stroke-width="2.5"></circle>
+              </svg>
+
+              <div id="adamts-interpretation" class="status-card" data-status="alert" aria-live="polite" style="margin-top: var(--space-sm);"></div>
+            </div>
+
+            <h3 class="sub-heading">جدول مقایسه‌ای سندرم‌های <bdi dir="ltr">TMA</bdi> (بر اساس جدول ۲۸-۳ سیسیل ۲۰۲۲ و بخش دارو/بدخیمی)</h3>
+            <div class="vessel-btn-group" aria-label="فیلتر جدول TMA">
+              <button type="button" class="vessel-tab-btn active" onclick="filterTmaTable('all', this)">همه سندرم‌های <bdi dir="ltr">TMA</bdi></button>
+              <button type="button" class="vessel-tab-btn" onclick="filterTmaTable('plasma', this)">نیازمند تعویض پلاسما (<bdi dir="ltr">PEX</bdi>)</button>
+              <button type="button" class="vessel-tab-btn" onclick="filterTmaTable('complement', this)">درمان با اکولیزوماب</button>
+              <button type="button" class="vessel-tab-btn" onclick="filterTmaTable('supportive', this)">درمان حمایتی / قطع دارو</button>
+            </div>
+
+            <div class="table-wrap">
+              <table id="tma-table">
+                <thead>
+                  <tr>
+                    <th>سندرم</th>
+                    <th>پاتوژنز</th>
+                    <th>ویژگی‌های بالینی</th>
+                    <th>ویژگی‌های تشخیصی</th>
+                    <th>تدبیر درمانی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-tma-cat="supportive">
+                    <td><strong><bdi dir="ltr">STEC-HUS</bdi></strong> (همولیتیک اورمیک با شیگاتوکسین)</td>
+                    <td>عفونت گوارشی با پاتوژن مولد شیگاتوکسین (<bdi dir="ltr">E. coli O157 / O104</bdi>)</td>
+                    <td>همه سنین با اوج در کودکان (<bdi dir="ltr">O157</bdi>)؛ پرودروم اسهالی شایع (در ۵٪ بدون اسهال)</td>
+                    <td>غلبه <strong>فیبرین</strong> در ترومبوز داخل عروقی؛ تورم سلول‌های اندوتلیال؛ ایزوله‌سازی <bdi dir="ltr">STEC</bdi> در مدفوع</td>
+                    <td><strong>درمان حمایتی</strong>؛ بدون جایگاه برای تعویض پلاسما؛ آنتی‌بیوتیک بحث‌برانگیز؛ نقش احتمالی اکولیزوماب در درگیری شدید <bdi dir="ltr">CNS</bdi></td>
+                  </tr>
+                  <tr data-tma-cat="plasma">
+                    <td><strong><bdi dir="ltr">TTP</bdi></strong> (پورپورای ترومبوتیک ترومبوسیتوپنیک)</td>
+                    <td>کمبود <bdi dir="ltr">ADAMTS13</bdi> (ارثی یا آنتی‌بادی اکتسابی یا القاشده با تیکلوپیدین)</td>
+                    <td>درگیری خانوادگی در نوع ارثی؛ در زنان مستعد بروز در تریمستر ۲ و ۳ بارداری؛ بدون اسهال؛ <strong>علائم نورولوژیک غالب</strong></td>
+                    <td>فعالیت پایین <strong><bdi dir="ltr">ADAMTS13 &lt; 10%</bdi></strong>؛ غلبه <strong><bdi dir="ltr">VWF</bdi></strong> در ترومبوز؛ فقدان تورم اندوتلیال</td>
+                    <td><strong>تعویض پلاسمای فوری</strong>؛ سرکوب ایمنی (مانند ریتوکسیمب در آنتی‌بادی اکتسابی)؛ قطع تیکلوپیدین</td>
+                  </tr>
+                  <tr data-tma-cat="complement">
+                    <td><strong><bdi dir="ltr">aHUS</bdi> با واسطه کمپلمان</strong></td>
+                    <td>اختلال تنظیم مسیر کمپلمان آلترناتیو: ارثی (نفوذ ناقص) یا اکتسابی (آنتی‌بادی ضد فاکتور <bdi dir="ltr">H</bdi>)</td>
+                    <td>اسهال در ۳۰٪ هنگام مراجعه ممکن است دیده شود؛ اغلب محرک عفونی یا بارداری؛ <strong>عود بالا در پیوند کلیه</strong></td>
+                    <td>فعالیت <strong><bdi dir="ltr">ADAMTS13 &gt; 10%</bdi></strong>؛ <bdi dir="ltr">C3</bdi> ممکن است پایین باشد (طبیعی بودن بیماری را رد نمی‌کند)؛ تست منفی ژنتیک بیماری را رد نمی‌کند</td>
+                    <td><strong>اکولیزوماب (<bdi dir="ltr">Eculizumab</bdi>)</strong>؛ پاسخ نسبی به تعویض پلاسما؛ پیوند کبد در موارد خاص</td>
+                  </tr>
+                  <tr data-tma-cat="supportive">
+                    <td><strong><bdi dir="ltr">HUS</bdi> پنوموکوکی</strong></td>
+                    <td>آسیب اندوتلیال ناشی از عریان‌شدن آنتی‌ژن‌ها توسط آنزیم نورآمینیداز</td>
+                    <td>عمدتاً کودکان <bdi dir="ltr">&lt; 2</bdi> سال؛ همراهی مکرر با پنومونی و آمپیم</td>
+                    <td><strong>تست کومبس (<bdi dir="ltr">Coombs</bdi>) مثبت</strong></td>
+                    <td>درمان حمایتی و درمان عفونت زمینه‌ای</td>
+                  </tr>
+                  <tr data-tma-cat="supportive">
+                    <td><strong><bdi dir="ltr">TMA</bdi> ناشی از کینین (<bdi dir="ltr">Quinine</bdi>)</strong></td>
+                    <td>آنتی‌بادی علیه <bdi dir="ltr">GP Ib/IX</bdi> یا <bdi dir="ltr">IIb/IIIa</bdi></td>
+                    <td>غیر وابسته به دوز؛ بروز زودرس یا تا ۱۰ سال پس از مواجهه</td>
+                    <td>فعالیت <bdi dir="ltr">ADAMTS13 &ge; 10%</bdi></td>
+                    <td>درمان حمایتی؛ تعویض پلاسما مؤثر نیست</td>
+                  </tr>
+                  <tr data-tma-cat="supportive">
+                    <td><strong><bdi dir="ltr">TMA</bdi> مرتبط با بدخیمی و داروهای ضد <bdi dir="ltr">VEGF</bdi></strong></td>
+                    <td>آمبولی تومورال یا اختلال تعادل <bdi dir="ltr">VEGF</bdi> پودوسیتی-اندوتلیال (بواسیزوماب، سونیتینیب)</td>
+                    <td>معمولاً پرفشاری خون و پروتئینوری؛ گاهی <bdi dir="ltr">TMA</bdi> سیستمیک شدید در دوزهای بالاتر</td>
+                    <td>سابقه بدخیمی منتشر یا مصرف مهارکننده <bdi dir="ltr">VEGF / TKI</bdi></td>
+                    <td>قطع داروی مسئول (بیشتر موارد دارویی برگشت‌پذیرند)؛ نوع ناشی از بدخیمی منتشر پیش‌آگهی بسیار بد دارد</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="clinical-pearl" data-status="alert">
+              <div class="pearl-header">نکته برجسته بالینی · تصمیم حیاتی در ۵ دقیقه نخست <bdi dir="ltr">TTP</bdi></div>
+              <p style="margin: 0;">
+                در بیمار بزرگسال با <bdi dir="ltr">MAHA</bdi> (کم‌خونی همولیتیک میکروآنژیوپاتیک + شیستوسیت) و ترومبوسیتوپنی بدون علت دیگر (مانند اسکلرودرمی، بدخیمی یا <bdi dir="ltr">APS</bdi>)، <strong>تعویض پلاسما باید فوراً آغاز شود و هرگز نباید منتظر آماده شدن نتیجه سطح یا فعالیت <bdi dir="ltr">ADAMTS13</bdi> ماند</strong>. به یاد داشته باشید که پنتاد کامل <bdi dir="ltr">TTP</bdi> فقط در کمتر از ۵٪ بیماران دیده می‌شود.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">بحران کلیوی اسکلرودرمی، درمان <bdi dir="ltr">APS</bdi> و میکروآنژیوپاتی <bdi dir="ltr">COVID-19</bdi></span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵ و فصول ۲۶ و ۲۸ سیسیل ۲۰۲۲)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>بحران کلیوی اسکلرودرمی (هاریسون ۲۰۲۵ ص ۲۴۴۵ و فصل ۲۹ سیسیل):</strong> مشخصه بافت‌شناسی آن تکثیر انتیما و مدیا در شریان‌های قوسی با تنگی لومن و نمای <strong>«پوست‌پیازی» (<bdi dir="ltr">Onion-skinning</bdi>)</strong> همراه با نکروز فیبرینوئید و کلاپس گلومرولی است (در پاتولوژی غیرقابل افتراق از هیپرتانسیون بدخیم). پیش از ورود داروهای <strong><bdi dir="ltr">ACEi</bdi></strong>، مرگ‌ومیر یک‌ماهه بحران کلیوی اسکلرودرمی <strong>بیش از ۹۰٪</strong> بود که با مهار <bdi dir="ltr">RAAS</bdi> به حدود ۳۰٪ در ۳ سال سقوط کرد. نزدیک به دوسوم بیماران نیازمند دیالیز می‌شوند ولی در ۵۰٪ آن‌ها عملکرد کلیه طی میانه یک سال بازیابی می‌شود. آنتی‌بادی‌های <bdi dir="ltr">RNA</bdi> پلیمراز <bdi dir="ltr">I/III</bdi> و <bdi dir="ltr">Anti-U3-RNP</bdi> با این بحران مرتبطند در حالی که آنتی‌بادی آنتی‌سانترومر پیش‌بینی‌کننده منفی است.
+                </p>
+                <p>
+                  <strong>سندرم آنتی‌فسفولیپید (<bdi dir="ltr">APS</bdi>) و <bdi dir="ltr">COVID-19</bdi>:</strong> در <bdi dir="ltr">TMA</bdi> شدید ناشی از <bdi dir="ltr">APS</bdi> ترکیب پلاسمافرز، پردنیزون و هیدروکسی‌کلروکین توصیه شده است. همچنین در هاریسون ۲۰۲۵ ذکر شده که <bdi dir="ltr">SARS-CoV-2</bdi> با اتصال به <bdi dir="ltr">ACE2</bdi> اندوتلیال موجب اگزوسیتوز گرانول‌ها و رهاسازی <bdi dir="ltr">VWF</bdi> و <bdi dir="ltr">P</bdi>-سلکتین و انسداد ریزعروقی کلیه می‌شود؛ شاخص‌های <bdi dir="ltr">ADAMTS13</bdi>، <bdi dir="ltr">VEGF-A</bdi> و <bdi dir="ltr">Angpt-2</bdi> پیش‌بینی‌کننده مرگ‌ومیر هستند.
+                </p>
+                <p>
+                  <strong>نکته تکمیلی هاریسون ۲۰۲۵ درباره <bdi dir="ltr">STEC-HUS</bdi> و <bdi dir="ltr">TTP</bdi>:</strong> گیرنده‌های گلیکولیپیدی <bdi dir="ltr">Gb3</bdi> برای شیگاتوکسین در اندوتلیوم کودکان فراوان‌تر از بزرگسالان است و تجویز آنتی‌بیوتیک در <bdi dir="ltr">STEC-HUS</bdi> به دلیل نگرانی از تسریع آزادسازی توکسین انجام نمی‌شود. در <bdi dir="ltr">TTP</bdi> عودکننده یا مقاوم، ریتوکسیمب و <strong>کاپلاسیزوماب (<bdi dir="ltr">Caplacizumab</bdi>؛ مسدودکننده اتصال <bdi dir="ltr">VWF</bdi> به پلاکت)</strong> کاربرد دارند.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · افتراق فوری <bdi dir="ltr">TTP</bdi>، <bdi dir="ltr">STEC-HUS</bdi> و <bdi dir="ltr">aHUS</bdi></h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label"><bdi dir="ltr">TTP</bdi></div>
+                  <div class="summary-cell-value">نورولوژیک غالب؛ <bdi dir="ltr">ADAMTS13 &lt; 10%</bdi>؛ درمان فوری با <strong>تعویض پلاسما</strong></div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label"><bdi dir="ltr">STEC-HUS</bdi></div>
+                  <div class="summary-cell-value">اسهال پیش‌درآمد + کودک؛ بدون نقش برای تعویض پلاسما؛ <strong>درمان حمایتی</strong></div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label"><bdi dir="ltr">aHUS</bdi> کمپلمانی</div>
+                  <div class="summary-cell-value">محرک بارداری/عفونت، <bdi dir="ltr">ADAMTS13 &gt; 10%</bdi>؛ درمان اختصاصی با <strong>اکولیزوماب</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: RENAL VEIN THROMBOSIS -->
+          <section id="sec-rvt" class="chapter-section" data-title="ترومبوز ورید کلیه">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۶ از ۸ · فصل ۲۸ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">ترومبوز ورید کلیه (<bdi dir="ltr">Renal Vein Thrombosis — RVT</bdi>)</h2>
+              <p class="section-subtitle">ارتباط با بدخیمی و نفروپاتی مامبرانو، تظاهر خاموش یا با آمبولی ریه، مدت زمان آنتی‌کوآگولاسیون و آستانه پروفیلاکسی</p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                <strong><bdi dir="ltr">RVT</bdi></strong> یک عارضه غیرشایع است که اغلب در ارتباط با <strong>بدخیمی</strong> رخ می‌دهد؛ به‌طوری که بخش عمده موارد مرتبط با بدخیمی ناشی از <strong>کارسینوم سلول کلیوی (<bdi dir="ltr">RCC</bdi>)</strong> با تهاجم وریدی است که اغلب به ورید کلیه مقابل گسترش یافته و انسداد دوطرفه ایجاد می‌کند. سایر علل مهم شامل <strong>سندرم نفروتیک</strong> (به‌خصوص <strong>نفروپاتی مامبرانو</strong>)، جراحی یا ترومای شکمی، پانکراتیت و حالات هیپرکوآگولابل ارثی یا اکتسابی هستند.
+              </p>
+              <p>
+                <strong>تدبیر درمانی در فصل ۲۸ سیسیل:</strong> در غیاب کنترااندیکاسیون، درمان با <strong>آنتی‌کوآگولاسیون سیستمیک</strong> توصیه می‌شود. اغلب بالینگران درمان ضدانعقادی را برای <strong>۶ تا ۹ ماه</strong> (مشابه <bdi dir="ltr">DVT</bdi> و <bdi dir="ltr">PE</bdi> غیرکلیوی) ادامه می‌دهند. در صورت درمان موفق عامل مستعدکننده زمینه‌ای، خطر عود طولانی‌مدت پایین است و نیازی به آنتی‌کوآگولاسیون مادام‌العمر نیست. در موارد شدید — به‌ویژه اگر <bdi dir="ltr">RVT</bdi> منشأ <strong>آمبولی ریه (<bdi dir="ltr">PE</bdi>)</strong> باشد یا سبب <strong><bdi dir="ltr">AKI</bdi></strong> شود — می‌توان <strong>ترومبولیز مستقیم داخل‌وریدی یا ترومبکتومی جراحی</strong> را مدنظر قرار داد.
+              </p>
+            </div>
+
+            <div class="clinical-pearl" data-status="ok">
+              <div class="pearl-header">نکته برجسته بالینی · آستانه آنتی‌کوآگولاسیون پروفیلاکتیک</div>
+              <p style="margin: 0;">
+                در بیماران پرخطر مبتلا به <strong>نفروپاتی مامبرانوی شدید با غلظت آلبومین سرم کمتر از <bdi dir="ltr">2.8 g/dL</bdi></strong> (فصل ۲۸ سیسیل)، در بیماران واجد شرایط باید <strong>آنتی‌کوآگولاسیون پروفیلاکتیک</strong> پیش از بروز ترومبوز مدنظر قرار گیرد.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">پاتوژنز، درگیری ورید چپ، تشخیص رادیولوژیک و فیلتر <bdi dir="ltr">IVC</bdi> سوپرارنال</span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵ ص ۲۴۴۸ و فصل ۲۶ سیسیل ۲۰۲۲)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>سه‌گانه اتیولوژیک و غلبه سمت چپ (هاریسون ۲۰۲۵):</strong> اتیولوژی‌ها شامل آسیب اندوتلیال (هموسیستینوری، مداخلات اندوواسکولار، جراحی)، استاز وریدی (دهیدراتاسیون در اطفال یا فشار ناشی از فیبروز رتروپریتونئال و نئوپلاسم‌ها) و هیپرکوآگولابلیتی (سندرم نفروتیک، <bdi dir="ltr">APS</bdi>، کمبود پروتئین <bdi dir="ltr">C</bdi> و <bdi dir="ltr">S</bdi>، کمبود آنتی‌ترومبین، فاکتور <bdi dir="ltr">V</bdi> لیدن، کنتراسپتیوهای خوراکی) هستند. <strong>ورید کلیوی چپ</strong> شایع‌تر درگیر می‌شود و <strong>دوسوم موارد دوطرفه</strong> هستند. در سندرم نفروتیک شدید (پروتئینوری <bdi dir="ltr">&gt; 10 g/24h</bdi> و آلبومین <bdi dir="ltr">&lt; 2 g/dL</bdi> طبق فصل ۲۶)، دفع ادراری <strong>آنتی‌ترومبین <bdi dir="ltr">III</bdi></strong> عامل کلیدی ترومبوز است.
+                </p>
+                <p>
+                  <strong>تظاهر و تشخیص قطعی:</strong> <bdi dir="ltr">RVT</bdi> ممکن است با درد پهلو، هماچوری، افت سریع عملکرد کلیه و پروتئینوری تظاهر یابد یا کاملاً خاموش باشد و حین بررسی <strong>آمبولی ریه</strong> کشف شود. سونوگرافی داپلر برای غربالگری از سونوگرافی معمولی حساس‌تر است، ولی <strong><bdi dir="ltr">CT</bdi> آنژیوگرافی نزدیک به ۱۰۰٪ حساسیت</strong> دارد (<bdi dir="ltr">MRA</bdi> گزینه پرهزینه‌تر است). در بیمارانی که امکان دریافت ضدانعقاد ندارند، قرار دادن <strong>فیلتر <bdi dir="ltr">IVC</bdi> سوپرارنال</strong> (بالای وریدهای کلیوی) مطرح می‌شود.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · ترومبوز ورید کلیه (<bdi dir="ltr">RVT</bdi>)</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">گروه‌های پرخطر</div>
+                  <div class="summary-cell-value"><bdi dir="ltr">RCC</bdi> با تهاجم وریدی، نفروپاتی مامبرانو (آلبومین <bdi dir="ltr">&lt; 2.8 g/dL</bdi>)، <bdi dir="ltr">APS</bdi></div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">روش تشخیصی انتخابی</div>
+                  <div class="summary-cell-value">غربالگری با داپلر؛ تأیید با <strong><bdi dir="ltr">CT</bdi> آنژیوگرافی</strong> (حساسیت نزدیک ۱۰۰٪)</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">پروتکل درمان</div>
+                  <div class="summary-cell-value">آنتی‌کوآگولاسیون ۶ تا ۹ ماه؛ ترومبولیز/ترومبکتومی در <bdi dir="ltr">PE</bdi> یا <bdi dir="ltr">AKI</bdi> شدید</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 7: RENAL VASCULITIDES -->
+          <section id="sec-vasculitis" class="chapter-section" data-title="واسکولیت‌های عروقی کلیه">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۷ از ۸ · فصل ۲۸، ۲۶ و ۲۹ سیسیل ۲۰۲۲</span>
+              <h2 class="section-title">واسکولیت‌های عروقی کلیه (عروق متوسط و کوچک)</h2>
+              <p class="section-subtitle">پلی‌آرتریت ندوزا (<bdi dir="ltr">PAN</bdi>) در عروق متوسط کلیه و ارتباط آن با هپاتیت <bdi dir="ltr">B</bdi> در کنار واسکولیت‌های عروق کوچک مرتبط با <bdi dir="ltr">ANCA</bdi></p>
+            </div>
+
+            <div class="prose-block">
+              <p>
+                فصل ۲۸ سیسیل ۲۰۲۲ <strong>واسکولیت عروق بزرگ و متوسط</strong> را در دسته بیماری‌های شریان اصلی و شاخه‌های سگمنتال کلیه طبقه‌بندی می‌کند (در حالی که گلومرولونفریت‌های عروق کوچک در فصل ۲۶ بررسی می‌شوند). مهم‌ترین نماینده واسکولیت عروق متوسط کلیه، <strong>پلی‌آرتریت ندوزای کلاسیک (<bdi dir="ltr">PAN</bdi>)</strong> است:
+              </p>
+              <ul>
+                <li><strong>پلی‌آرتریت ندوزا (<bdi dir="ltr">PAN</bdi>):</strong> یک واسکولیت درگیرکننده شریان‌های متوسط و کوچک که به‌صورت ایدیوپاتیک یا ثانویه به <strong>آنتی‌ژنمي هپاتیت <bdi dir="ltr">B</bdi></strong> (معمولاً طی ۶ ماه اول پس از عفونت) بروز می‌کند. تظاهرات کلیوی شامل <strong>پرفشاری خون شدید، <bdi dir="ltr">AKI</bdi></strong>، آنوریسم‌های شریان کلیوی، انفارکتوس کلیوی و اسکارهای ایسکمیک است. <strong>آرتریوگرافی کلیوی با نمای تسبیحی (<bdi dir="ltr">Beading</bdi>)</strong> در درخت شریانی تشخیصی است.</li>
+                <li><strong>واسکولیت‌های عروق کوچک مرتبط با <bdi dir="ltr">ANCA (AAV)</bdi>:</strong> شامل گرانولوماتوز با پلی‌آنژیت (<bdi dir="ltr">GPA</bdi> / وگنر)، پلی‌آنژیت میکروسکوپیک (<bdi dir="ltr">MPA</bdi>) و سندرم چرگ-اشتراوس (<bdi dir="ltr">EGPA</bdi>). در بیوپسی کلیه <strong>گلومرولونفریت نکروزان سگمنتال بدون رسوب ایمنی (<bdi dir="ltr">Pauci-immune</bdi>)</strong> همراه با کرسنت دیده می‌شود. درمان القایی موارد شدید شامل ترکیب <strong>کورتیکواستروئید دوز بالا به‌همراه سیکلوفسفامید یا ریتوکسیمب</strong> است.</li>
+                <li><strong>نتیجه کارآزمایی <bdi dir="ltr">PEXIVAS</bdi> (فصل ۲۶ سیسیل):</strong> افزودن تعویض پلاسما (<bdi dir="ltr">Plasmapheresis</bdi>) در بیماران <bdi dir="ltr">AAV</bdi> با خونریزی ریوی، نارسایی تنفسی یا نارسایی شدید کلیوی (کراتینین <bdi dir="ltr">&gt; 5.5 mg/dL</bdi>) سودی نداشت. حتی پس از درمان موفق، نرخ عود <bdi dir="ltr">AAV</bdi> در ۵ سال اول ۳۰٪ تا ۵۰٪ است (به‌ویژه در <bdi dir="ltr">GPA</bdi> و <bdi dir="ltr">PR3-ANCA</bdi> مثبت).</li>
+              </ul>
+            </div>
+
+            <div class="clinical-pearl" data-status="info">
+              <div class="pearl-header">نکته برجسته بالینی · افتراق دو «نمای تسبیحی» در آنژیوگرافی کلیه</div>
+              <p style="margin: 0;">
+                در تفسیر آنژیوگرافی شریانی، نمای «رشته تسبیح» (<bdi dir="ltr">String-of-beads</bdi>) در دو سوم دیستال شریان اصلی در یک زن جوان نشانه <strong><bdi dir="ltr">FMD</bdi> مدیال</strong> است؛ در حالی که ریزآنوریسم‌های متعدد و نمای تسبیحی (<bdi dir="ltr">Beading</bdi>) در شاخه‌های شریانی داخل پارانشیم کلیه همراه با هپاتیت <bdi dir="ltr">B</bdi> و <bdi dir="ltr">HTN</bdi> شدید تشخیص <strong>پلی‌آرتریت ندوزا (<bdi dir="ltr">PAN</bdi>)</strong> را مطرح می‌کند.
+              </p>
+            </div>
+
+            <div class="more-info-box">
+              <button type="button" class="more-info-trigger" aria-expanded="false" onclick="toggleMoreInfo(this)">
+                <span class="more-info-title-group">
+                  <span class="more-info-badge">توضیحات بیشتر</span>
+                  <span class="more-info-topic">تظاهرات بالینی <bdi dir="ltr">GPA</bdi>، خطر عوارض درمانی و واسکولیت شبه‌کاوازاکی</span>
+                  <span class="more-info-source">(هاریسون ۲۰۲۵ و فصل ۲۶ سیسیل ۲۰۲۲)</span>
+                </span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="more-info-body">
+                <p>
+                  <strong>گرانولوماتوز همراه با پلی‌آنژیت (<bdi dir="ltr">GPA</bdi> — هاریسون ۲۰۲۵):</strong> بیماران به‌طور کلاسیک با تب، رینوره چرکی، زخم‌های بینی، درد سینوس، پلی‌آرترالژی، سرفه، هموپتیزی، هماچوری و پروتئینوری تحت‌نفروتیک مراجعه می‌کنند. در گرافی قفسه سینه ندول‌ها و انفیلتراهای پایدار گاهی با کاویتاسیون دیده می‌شود و بیوپسی بافت درگیر، واسکولیت عروق کوچک همراه با گرانولوم‌های غیرپنیری نشان می‌دهد. نکته بسیار مهم بالینی در هاریسون این است که در سالمندان طی سال اول درمان، بزرگ‌ترین تهدید جانی برای بیماران نه خود واسکولیت فعال، بلکه <strong>عوارض جانبی درمان سرکوبگر ایمنی</strong> است و همچنین پایش طولانی‌مدت از نظر بدخیمی پس از درمان ضروری است.
+                </p>
+                <p>
+                  <strong>کرایوگلوبولینمی و واسکولیت کودکان:</strong> در واسکولیت کرایوگلوبولینمیک ناشی از <bdi dir="ltr">HCV</bdi> درمان ضدویروسی پایه است و در سیر سریع پیشرونده از ریتوکسیمب با یا بدون پلاسمافرز استفاده می‌شود. همچنین هاریسون ۲۰۲۵ اشاره می‌کند که در عروق متوسط کودکان، بیماری شبه‌کاوازاکی به عنوان بخشی از سندرم التهابی چندسیستمی پس از <bdi dir="ltr">COVID-19</bdi> افزایش ۳۰ برابری داشته است.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3 class="summary-box-title">باکس جمع‌بندی تشخیصی · واسکولیت‌های کلیوی</h3>
+              <div class="summary-grid">
+                <div class="summary-cell">
+                  <div class="summary-cell-label">پلی‌آرتریت ندوزا (<bdi dir="ltr">PAN</bdi>)</div>
+                  <div class="summary-cell-value">عروق متوسط، هپاتیت <bdi dir="ltr">B</bdi>، <bdi dir="ltr">HTN</bdi> شدید و انفارکت؛ تشخیص با <strong>آنژیوگرافی (<bdi dir="ltr">Beading</bdi>)</strong></div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">واسکولیت <bdi dir="ltr">ANCA (AAV)</bdi></div>
+                  <div class="summary-cell-value">عروق کوچک/گلومرول، <bdi dir="ltr">RPGN</bdi> کرسنتیک <bdi dir="ltr">Pauci-immune</bdi>؛ القا با کورتون + سیکلوفسفامید/ریتوکسیمب</div>
+                </div>
+                <div class="summary-cell">
+                  <div class="summary-cell-label">پایش پس از بهبود</div>
+                  <div class="summary-cell-value">افزایش تیتر <bdi dir="ltr">ANCA</bdi> پیش‌بینی‌کننده عود است؛ در <bdi dir="ltr">GPA</bdi> و <bdi dir="ltr">PR3</bdi> بیشترین ریسک عود</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 8: INTERACTIVE DIAGNOSTIC PATTERN MATCHER -->
+          <section id="sec-matcher" class="chapter-section" data-title="ابزار تعاملی تطبیق الگوی بالینی">
+            <div class="section-header">
+              <span class="section-kicker">بخش ۸ از ۸ · جمع‌بندی عملی و خودآزمایی</span>
+              <h2 class="section-title">تطبیق‌دهنده تعاملی الگوی بالینی بیماری‌های عروقی کلیه</h2>
+              <p class="section-subtitle">یکی از سناریوهای بالینی زیر را انتخاب کنید تا تشخیص محتمل، مکانیسم پاتوفیزیولوژی، اقدام تشخیصی قطعی و خطای درمانی ممنوعه را مرور کنید</p>
+            </div>
+
+            <div class="interactive-panel">
+              <div class="field-label" style="margin-bottom: var(--space-sm);">انتخاب سناریو و سرنخ بالینی:</div>
+              <div class="matcher-options" id="matcher-buttons">
+                <button type="button" class="clue-pill selected" onclick="selectScenario('bilateral_ras', this)">سن ۶۸ + ادم ریه فلاش + <bdi dir="ltr">AKI</bdi> پس از <bdi dir="ltr">ACEi</bdi></button>
+                <button type="button" class="clue-pill" onclick="selectScenario('fmd_case', this)">زن ۳۲ ساله + فشار خون مقاوم + نمای رشته تسبیح</button>
+                <button type="button" class="clue-pill" onclick="selectScenario('cholesterol', this)">افت <bdi dir="ltr">GFR</bdi> ۵ روز پس از آنژیوگرافی + <bdi dir="ltr">Livedo</bdi> + ائوزینوفیلی</button>
+                <button type="button" class="clue-pill" onclick="selectScenario('ttp_case', this)">تب + گیجی + شیستوسیت + پلاکت ۱۸ هزار</button>
+                <button type="button" class="clue-pill" onclick="selectScenario('ahus_case', this)">بارداری تریمستر ۳ + <bdi dir="ltr">TMA</bdi> + <bdi dir="ltr">ADAMTS13 45%</bdi></button>
+                <button type="button" class="clue-pill" onclick="selectScenario('rvt_case', this)">نفروپاتی مامبرانو + آلبومین <bdi dir="ltr">2.1</bdi> + آمبولی ریه</button>
+                <button type="button" class="clue-pill" onclick="selectScenario('pan_case', this)">هپاتیت <bdi dir="ltr">B</bdi> مثبت + <bdi dir="ltr">HTN</bdi> بدخیم + آنوریسم شریانی</button>
+              </div>
+
+              <div id="matcher-output" class="matcher-result" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </section>
+
+          <footer class="doc-footer">
+            <strong>مآخذ و استنادات علمی:</strong> ساختار اصلی، دسته‌بندی عروقی، جداول و پروتکل‌های تشخیصی-درمانی این جزوه مستقیماً بر پایه کتاب <em>Goldman-Cecil Medicine</em> (فصل ۲۸: بیماری‌های عروقی کلیه — نوشته عبدالاه گرا و جفری اس. برنز، و فصول ۲۴، ۲۶ و ۲۹، نسخه ۲۰۲۲) تدوین شده و کادرهای تکمیلی «توضیحات بیشتر» با استناد به فصول کلیه کتاب <em>Harrison's Principles of Internal Medicine</em> (نسخه ۲۰۲۵) تکمیل گردیده است.
+          </footer>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-top-btn" class="back-top-btn" aria-label="بازگشت به بالای صفحه" onclick="scrollToTop()">
+    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    // Data for Interactive Renal Vascular Tree Explorer (Section 1)
+    const VESSEL_DATA = {
+      main: {
+        title: `شریان اصلی کلیه و شاخه‌های سگمنتال`,
+        badge: `عروق بزرگ`,
+        anatomy: `شریان‌های کلیوی مستقیم از آئورت منشأ می‌گیرند؛ شریان راست از قدام IVC عبور کرده و طولانی‌تر از چپ است. در تا ۳۰٪ افراد شریان‌های فرعی (Accessory) از آئورت وجود دارد.`,
+        disorders: `بیماری رنوواسکولار آترواسکلروتیک (RAS)، دیسپلازی فیبروموسکولار (FMD)، دایسکشن آئورت، بیماری‌های ترومبوآمبولیک قلبی‌منشأ و واسکولیت‌های عروق بزرگ و متوسط (مانند پلی‌آرتریت ندوزا).`
+      },
+      micro: {
+        title: `شریول‌های بین‌لوبولی و شریول‌های گلومرولی (آوران و وابران)`,
+        badge: `ریزعروق قشری`,
+        anatomy: `شریان‌های قوسی در مرز کورتکس و مدولا شریول‌های بین‌لوبولی را به سمت قشر می‌فرستند که به شریول آوران و کلافه مویرگی گلومرول ختم می‌شوند. شریول وابران تعادل فشار فیلتراسیون را با اثر آنژیوتانسین II حفظ می‌کند.`,
+        disorders: `نفروسکلروز هیپرتانسیو، بیماری آتروامبولیک (آمبولی کلسترول)، پره‌اکلامپسی، بحران کلیوی اسکلرودرمی (درگیری اینترلو بولار با نمای پوست‌پیازی)، ترومبوتیک میکروآنژیوپاتی (HUS/TTP) و سندرم آنتی‌فسفولیپید (APS).`
+      },
+      medulla: {
+        title: `وازا رکتا و گردش خون مدولای کلیه`,
+        badge: `مستعد ایسکمی`,
+        anatomy: `شریول‌های وابران گلومرول‌های ژوکستامدولاری در همراهی با قوس هنله به عمق مدولا می‌روند و شبکه وازا رکتا را تشکیل می‌دهند. وازا رکتا تنها منبع خون‌رسانی مدولا است.`,
+        disorders: `به دلیل جریان کند و اکسیژن‌رسانی محدود، مدولای کلیه به‌شدت مستعد آسیب ایسکمیک در افت فشار خون، سپسیس و مصرف داروهای مختل‌کننده تعادل پروستاگلاندین (NSAIDs) است.`
+      },
+      vein: {
+        title: `وریدهای کلیوی (تفاوت چپ و راست)`,
+        badge: `تخلیه وریدی`,
+        anatomy: `ورید کلیوی چپ از قدام آئورت و تحتانی شریان مزانتریک تحتانی به IVC می‌ریزد (محل مستعد سندرم فندق‌شکن / Nutcracker) و ورید گونادال چپ را دریافت می‌کند. ورید کلیوی راست کوتاه‌تر است و مستقیم به IVC می‌ریزد.`,
+        disorders: `ترومبوز ورید کلیه (RVT — عمدتاً در بدخیمی RCC و نفروپاتی مامبرانو؛ دوسوم موارد دوطرفه و شایع‌تر در سمت چپ) و سندرم فندق‌شکن (هماچوری و درد پهلوی چپ). همراهی با واریکوسل چپ نشانه درگیری ورید کلیوی چپ است.`
+      }
+    };
+
+    // Data for Interactive Pattern Matcher (Section 8)
+    const SCENARIO_DATA = {
+      bilateral_ras: {
+        diagnosis: `تنگی دوطرفه شریان کلیه (یا تنگی شریان در تک‌کلیه فعال)`,
+        status: `alert`,
+        mechanism: `آنژیوتانسین II با انقباض شریول وابران فشار گلومرولی را نگه می‌دارد؛ شروع ACEi/ARB این جبران را حذف کرده و موجب افت فوری GFR و AKI می‌شود. ادم ریه فلاش تظاهر کلاسیک احتباس شدید مایع در تنگی دوطرفه است.`,
+        diagnostic: `سونوگرافی داپلر و CTA یا MRA (در صورت GFR < 15–30 احتیاط با گادولینیوم به‌دلیل NSF).`,
+        action: `قطع فوری ACEi/ARB و بررسی ریواسکولاریزاسیون (استنت‌گذاری) در موارد ادم ریه فلاش راجعه یا افت غیرقابل کنترل عملکرد کلیه.`
+      },
+      fmd_case: {
+        diagnosis: `دیسپلازی فیبروموسکولار (FMD) — زیرگروه فیبروپلازی مدیال`,
+        status: `ok`,
+        mechanism: `ضایعه غیرآترواسکلروتیک و غیرالتهابی با برجستگی‌های فیبروموسکولار و آنوریسم‌های متناوب در دو سوم دیستال شریان کلیوی (۷۰٪ موارد FMD بزرگسالان). به نارسایی کلیه پیشرفت نمی‌کند.`,
+        diagnostic: `آرتریوگرافی (آنژیوگرافی کاتتری) به‌عنوان استاندارد طلایی؛ زیرا CTA و MRA در دیستال شریان حساسیت کمتری دارند.`,
+        action: `کنترل فشار خون با ACEi/ARB؛ در صورت مقاومت به دارو، آنژیوپلاستی با بالون (معمولاً بدون نیاز به استنت).`
+      },
+      cholesterol: {
+        diagnosis: `بیماری آتروامبولیک کلیه (آمبولی کلسترول)`,
+        status: `alert`,
+        mechanism: `پارگی کلاهک فیبروز پلاک آتروماتوز طی کاتتریزاسیون فمورال و گیر افتادن کریستال‌های کلسترول در شریان‌های اینترلوبر/آرکوئیت، با شروع تاخیری ۳ روز یا بیشتر و پاسخ التهابی همراه.`,
+        diagnostic: `تشخیص بالینی (Livedo reticularis، ائوزینوفیلی، هیپوکمپلمانتمی، اسکار شبکیه)؛ در موارد نامشخص بیوپسی کلیه با نمای شکاف‌های سوزنی‌شکل (Needle-shaped clefts).`,
+        action: `پرهیز از آنتی‌کوآگولاسیون، تجویز استاتین، کنترل فشار خون، و ترجیح مسیر رادیال در اقدامات عروقی آینده.`
+      },
+      ttp_case: {
+        diagnosis: `پورپورای ترومبوتیک ترومبوسیتوپنیک (TTP)`,
+        status: `alert`,
+        mechanism: `کمبود شدید پروتئاز ADAMTS13 (< 10%) سبب تجمع مولتیمرهای غول‌پیکر VWF، تجمع پلاکتی، ترومبوز ریزعروقی غنی از VWF و تخریب مکانیکی گلبول‌های قرمز (MAHA) می‌شود. علائم نورولوژیک در بزرگسالان غالب است.`,
+        diagnostic: `اسمیر خون محیطی (شیستوسیت و ترومبوسیتوپنی) و اندازه‌گیری فعالیت ADAMTS13 و آنتی‌بادی ضد آن.`,
+        action: `آغاز فوری تعویض پلاسما (Plasmapheresis) با FFP بدون معطلی برای جواب ADAMTS13 + کورتون/ریتوکسیمب در نوع اکتسابی.`
+      },
+      ahus_case: {
+        diagnosis: `سندرم همولیتیک اورمیک آتیپیک با واسطه کمپلمان (Complement-mediated aHUS)`,
+        status: `warn`,
+        mechanism: `اختلال تنظیم مسیر کمپلمان آلترناتیو (ارثی با نفوذ ناقص یا آنتی‌بادی ضد فاکتور H) که اغلب با محرکی مانند بارداری (تریمستر ۲ و ۳) یا عفونت شعله‌ور می‌شود. فعالیت ADAMTS13 بالای ۱۰٪ است.`,
+        diagnostic: `رد کردن TTP با فعالیت ADAMTS13 > 10% و رد STEC در مدفوع؛ سنجش C3 (طبیعی بودن آن بیماری را رد نمی‌کند) و بررسی ژنتیک کمپلمان.`,
+        action: `درمان اختصاصی با مهارکننده کمپلمان اکولیزوماب (Eculizumab)؛ تعویض پلاسما تنها پاسخ نسبی دارد.`
+      },
+      rvt_case: {
+        diagnosis: `ترومبوز ورید کلیه (RVT) ثانویه به سندرم نفروتیک شدید`,
+        status: `warn`,
+        mechanism: `دفع شدید پروتئین و از دست رفتن آنتی‌ترومبین III در نفروپاتی مامبرانو حالت هیپرکوآگولابل شدید ایجاد می‌کند که با تشکیل لخته در ورید کلیه (اغلب چپ و دوطرفه) ممکن است با آمبولی ریه تظاهر یابد.`,
+        diagnostic: `غربالگری با سونوگرافی داپلر و تأیید قطعی با CT آنژیوگرافی (حساسیت نزدیک ۱۰۰٪).`,
+        action: `آنتی‌کوآگولاسیون سیستمیک برای ۶ تا ۹ ماه (یا ترومبولیز/ترومبکتومی در PE/AKI شدید)؛ و اهمیت پروفیلاکسی در آلبومین < 2.8 g/dL.`
+      },
+      pan_case: {
+        diagnosis: `پلی‌آرتریت ندوزا (PAN) مرتبط با هپاتیت B`,
+        status: `alert`,
+        mechanism: `واسکولیت عروق متوسط و کوچک کلیوی که با تهاجم التهابی دیواره شریان منجر به ریزآنوریسم، انفارکتوس کلیوی، فعال‌سازی رنین و پرفشاری خون شدید و AKI می‌شود.`,
+        diagnostic: `آرتریوگرافی کلیوی با نمای تسبیحی (Beading) و آنوریسم‌های متعدد شاخه‌های شریانی + بررسی آنتی‌ژنمي هپاتیت B.`,
+        action: `درمان ضدویروسی هپاتیت B به‌همراه سرکوب ایمنی کنترل‌شده و کنترل فشار خون.`
+      }
+    };
+
+    function selectVesselLevel(level) {
+      const data = VESSEL_DATA[level];
+      const output = document.getElementById('vessel-detail-output');
+      if (!data || !output) return;
+
+      const tabs = document.querySelectorAll('.vessel-tab-btn');
+      tabs.forEach(function (btn) {
+        if (btn.id && btn.id.indexOf('vbtn-') === 0) {
+          btn.classList.remove('active');
+        }
+      });
+      const activeBtn = document.getElementById('vbtn-' + level);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      output.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm); flex-wrap:wrap;">
+          <strong style="font-size:1.05rem; color:var(--on-surface);">${data.title}</strong>
+          <span class="chip" data-status="info">${data.badge}</span>
+        </div>
+        <p style="margin:0 0 var(--space-sm) 0; font-size:0.95rem;"><strong>آناتومی و فیزیولوژی:</strong> ${data.anatomy}</p>
+        <p style="margin:0; font-size:0.95rem; color:var(--on-primary-container);"><strong>بیماری‌های مرتبط در فصل ۲۸:</strong> ${data.disorders}</p>
+      `;
+    }
+
+    // Dual-input slider/number sync for ADAMTS13
+    function syncAdamtsSlider(val) {
+      const numEl = document.getElementById('adamts-number');
+      if (numEl) numEl.value = val;
+      updateAdamtsView(val);
+    }
+
+    function syncAdamtsNumber(val) {
+      let clamped = parseInt(val, 10);
+      if (isNaN(clamped)) clamped = 0;
+      if (clamped < 0) clamped = 0;
+      if (clamped > 100) clamped = 100;
+      const sliderEl = document.getElementById('adamts-slider');
+      if (sliderEl) sliderEl.value = clamped;
+      updateAdamtsView(clamped);
+    }
+
+    function updateAdamtsView(rawVal) {
+      let val = parseFloat(rawVal);
+      if (isNaN(val)) val = 0;
+      val = Math.max(0, Math.min(100, val));
+
+      const marker = document.getElementById('adamts-marker');
+      const box = document.getElementById('adamts-interpretation');
+      if (!marker || !box) return;
+
+      // Map 0..100 to SVG x 20..580
+      const cx = 20 + (val / 100) * 560;
+      marker.setAttribute('cx', cx.toFixed(1));
+
+      if (val < 10) {
+        box.setAttribute('data-status', 'alert');
+        box.innerHTML = `
+          <div style="font-weight:700; color:var(--error); margin-bottom:var(--space-xs);">فعالیت <bdi dir="ltr">${val}%</bdi> — الگوی تشخیصی <bdi dir="ltr">TTP</bdi> (<bdi dir="ltr">&lt; 10%</bdi>)</div>
+          <div style="font-size:0.94rem;">این سطح شدیداً کاهش‌یافته، تشخیص <strong>پورپورای ترومبوتیک ترومبوسیتوپنیک (<bdi dir="ltr">TTP</bdi>)</strong> را تأیید می‌کند (ارثی یا آنتی‌بادی اکتسابی). تعویض پلاسمای فوری با <bdi dir="ltr">FFP</bdi> ضروری است.</div>
+        `;
+      } else {
+        box.setAttribute('data-status', 'ok');
+        box.innerHTML = `
+          <div style="font-weight:700; color:var(--secondary); margin-bottom:var(--space-xs);">فعالیت <bdi dir="ltr">${val}%</bdi> — <bdi dir="ltr">TTP</bdi> بعید است (<bdi dir="ltr">&ge; 10%</bdi>)</div>
+          <div style="font-size:0.94rem;">با فعالیت <bdi dir="ltr">&ge; 10%</bdi>، سایر علل <bdi dir="ltr">TMA</bdi> در اولویت هستند: <strong><bdi dir="ltr">aHUS</bdi> با واسطه کمپلمان</strong> (کاندید اکولیزوماب)، <strong><bdi dir="ltr">STEC-HUS</bdi></strong> (بررسی مدفوع، درمان حمایتی)، یا <bdi dir="ltr">TMA</bdi> دارویی/بدخیمی/اسکلرودرمی.</div>
+        `;
+      }
+    }
+
+    // Filter Table 28-3
+    function filterTmaTable(category, btnEl) {
+      const table = document.getElementById('tma-table');
+      if (!table) return;
+      const rows = table.querySelectorAll('tbody tr');
+      rows.forEach(function (row) {
+        const cat = row.getAttribute('data-tma-cat');
+        if (category === 'all' || cat === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      if (btnEl && btnEl.parentNode) {
+        const siblings = btnEl.parentNode.querySelectorAll('.vessel-tab-btn');
+        siblings.forEach(function (s) { s.classList.remove('active'); });
+        btnEl.classList.add('active');
+      }
+    }
+
+    // Toggle individual "توضیحات بیشتر" box
+    function toggleMoreInfo(triggerBtn) {
+      if (!triggerBtn) return;
+      const isExpanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+      const body = triggerBtn.nextElementSibling;
+      triggerBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      if (body) {
+        if (isExpanded) {
+          body.classList.remove('open');
+        } else {
+          body.classList.add('open');
+        }
+      }
+    }
+
+    // Expand / Collapse all "توضیحات بیشتر" boxes
+    let allMoreOpen = false;
+    function toggleAllMoreInfo() {
+      allMoreOpen = !allMoreOpen;
+      const triggers = document.querySelectorAll('.more-info-trigger');
+      triggers.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', allMoreOpen ? 'true' : 'false');
+        const body = btn.nextElementSibling;
+        if (body) {
+          if (allMoreOpen) {
+            body.classList.add('open');
+          } else {
+            body.classList.remove('open');
+          }
+        }
+      });
+      const toggleBtn = document.getElementById('toggle-all-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = allMoreOpen ? `بستن همه «توضیحات بیشتر»` : `باز کردن همه «توضیحات بیشتر»`;
+        if (allMoreOpen) {
+          toggleBtn.classList.add('btn-active');
+        } else {
+          toggleBtn.classList.remove('btn-active');
+        }
+      }
+    }
+
+    // Pearls & Summaries Only Mode
+    let pearlsMode = false;
+    function togglePearlsOnly() {
+      pearlsMode = !pearlsMode;
+      const btn = document.getElementById('pearls-mode-btn');
+      if (pearlsMode) {
+        document.body.classList.add('pearls-only');
+        if (btn) {
+          btn.classList.add('btn-active');
+          btn.textContent = `بازگشت به متن کامل جزوه`;
+        }
+      } else {
+        document.body.classList.remove('pearls-only');
+        if (btn) {
+          btn.classList.remove('btn-active');
+          btn.textContent = `فقط نکات برجسته و جمع‌بندی‌ها`;
+        }
+      }
+    }
+
+    // Search functionality
+    function quickSearch(term) {
+      const input = document.getElementById('topic-search');
+      if (input) {
+        input.value = term;
+        handleSearchInput(term);
+        input.focus();
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('topic-search');
+      if (input) input.value = '';
+      handleSearchInput('');
+    }
+
+    function handleSearchInput(rawQuery) {
+      const query = (rawQuery || '').trim().toLowerCase();
+      const sections = document.querySelectorAll('.chapter-section');
+      const statusBar = document.getElementById('search-status-bar');
+      const statusText = document.getElementById('search-status-text');
+
+      if (!query) {
+        sections.forEach(function (sec) {
+          sec.classList.remove('search-dimmed');
+        });
+        if (statusBar) statusBar.classList.remove('visible');
+        return;
+      }
+
+      let matchedCount = 0;
+      const matchedTitles = [];
+
+      sections.forEach(function (sec) {
+        const text = (sec.textContent || '').toLowerCase();
+        if (text.indexOf(query) !== -1) {
+          sec.classList.remove('search-dimmed');
+          matchedCount += 1;
+          const titleAttr = sec.getAttribute('data-title');
+          if (titleAttr) matchedTitles.push(titleAttr);
+
+          // Auto-open any matching "توضیحات بیشتر" inside this section
+          const boxes = sec.querySelectorAll('.more-info-box');
+          boxes.forEach(function (box) {
+            const boxText = (box.textContent || '').toLowerCase();
+            if (boxText.indexOf(query) !== -1) {
+              const trg = box.querySelector('.more-info-trigger');
+              const bdy = box.querySelector('.more-info-body');
+              if (trg && bdy) {
+                trg.setAttribute('aria-expanded', 'true');
+                bdy.classList.add('open');
+              }
+            }
+          });
+        } else {
+          sec.classList.add('search-dimmed');
+        }
+      });
+
+      if (statusBar && statusText) {
+        statusBar.classList.add('visible');
+        if (matchedCount > 0) {
+          statusText.textContent = `عبارت «${rawQuery.trim()}» در ${matchedCount} بخش یافت شد: ${matchedTitles.join('، ')}`;
+        } else {
+          statusText.textContent = `هیچ بخشی با عبارت «${rawQuery.trim()}» پیدا نشد. عبارت دیگری امتحان کنید یا جستجو را پاک کنید.`;
+        }
+      }
+    }
+
+    // Pattern Matcher (Section 8)
+    function selectScenario(key, btnEl) {
+      const data = SCENARIO_DATA[key];
+      const output = document.getElementById('matcher-output');
+      if (!data || !output) return;
+
+      if (btnEl && btnEl.parentNode) {
+        const pills = btnEl.parentNode.querySelectorAll('.clue-pill');
+        pills.forEach(function (p) { p.classList.remove('selected'); });
+        btnEl.classList.add('selected');
+      }
+
+      let borderVar = 'var(--tertiary)';
+      let chipStatus = 'ok';
+      let chipLabel = `الگوی منطبق`;
+      if (data.status === 'alert') {
+        borderVar = 'var(--error)';
+        chipStatus = 'alert';
+        chipLabel = `اولویت بالینی بالا`;
+      } else if (data.status === 'warn') {
+        borderVar = 'var(--warning)';
+        chipStatus = 'warn';
+        chipLabel = `بررسی تخصصی`;
+      }
+
+      output.style.borderInlineStartColor = borderVar;
+      output.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-md);">
+          <h3 style="margin:0; font-size:1.15rem; font-family:var(--font-headline); font-weight:800; color:var(--on-surface);">${data.diagnosis}</h3>
+          <span class="chip" data-status="${chipStatus}">${chipLabel}</span>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-cell">
+            <div class="summary-cell-label">مکانیسم پاتوفیزیولوژیک</div>
+            <div class="summary-cell-value">${data.mechanism}</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-cell-label">اقدام تشخیصی کلیدی</div>
+            <div class="summary-cell-value">${data.diagnostic}</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-cell-label">اقدام درمانی فوری و خط قرمز</div>
+            <div class="summary-cell-value">${data.action}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Scroll Spy & Reading Progress
+    function initScrollTracking() {
+      const sections = document.querySelectorAll('.chapter-section');
+      const desktopLinks = document.querySelectorAll('.toc-link');
+      const mobileLinks = document.querySelectorAll('.mobile-toc-pill');
+      const progressBar = document.getElementById('read-progress-bar');
+      const progressPct = document.getElementById('read-progress-pct');
+      const backTopBtn = document.getElementById('back-top-btn');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              desktopLinks.forEach(function (link) {
+                if (link.getAttribute('data-target') === id) {
+                  link.classList.add('active');
+                } else {
+                  link.classList.remove('active');
+                }
+              });
+              mobileLinks.forEach(function (pill) {
+                if (pill.getAttribute('href') === '#' + id) {
+                  pill.classList.add('active');
+                } else {
+                  pill.classList.remove('active');
+                }
+              });
+            }
+          });
+        }, { rootMargin: '-15% 0px -65% 0px', threshold: 0.01 });
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = window.scrollY || document.documentElement.scrollTop || 0;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrolled / docHeight) * 100))) : 0;
+
+        if (progressBar) progressBar.style.width = pct + '%';
+        if (progressPct) progressPct.textContent = pct.toLocaleString('fa-IR') + '٪';
+        if (backTopBtn) {
+          if (scrolled > 400) {
+            backTopBtn.classList.add('visible');
+          } else {
+            backTopBtn.classList.remove('visible');
+          }
+        }
+      }, { passive: true });
+    }
+
+    // Initialize default views
+    document.addEventListener('DOMContentLoaded', function () {
+      selectVesselLevel('main');
+      updateAdamtsView(6);
+      selectScenario('bilateral_ras', document.querySelector('.clue-pill.selected'));
+      initScrollTracking();
+    });
+  </script>
+</body>
+</html>
