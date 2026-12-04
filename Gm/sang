@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سنگ‌های کلیوی (Nephrolithiasis) — آموزش تعاملی و جزوه کامل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+            en: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            mintBg: '#EBF7F4',
+            tealPrimary: '#148F77',
+            tealDark: '#183B37',
+            creamBox: '#FCF6E8',
+            amberBadge: '#F39C12',
+            roseSoft: '#FDEDEC',
+            roseDark: '#C0392B',
+            purpleQuiz: '#8E44AD',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* پس‌زمینه کاملاً یکدست پاستلی نعنایی بدون هیچ‌گونه سایه یا گرادیانت سفید لبه‌ها */
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: #EBF7F4;
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* جداسازی ایزوله اصطلاحات انگلیسی درون متن فارسی تا پرانتزها و جهت متن برعکس نشوند */
+    .en-term {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 600;
+      color: #148F77;
+      background-color: rgba(20, 143, 119, 0.08);
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    .case-dark .en-term {
+      color: #FEF08A;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* هایلایت ماژیکی زرد ملایم برای مفاهیم کلیدی */
+    .hl-mark {
+      background: linear-gradient(transparent 50%, #FEF08A 50%);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    @keyframes slideCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-enter {
+      animation: slideCardIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .helix-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(24, 59, 55, 0.055);
+      border: 1px solid rgba(20, 143, 119, 0.1);
+    }
+
+    /* تگ‌های قابل کلیک در گام غلط رو پیدا کن */
+    .err-tag {
+      display: inline;
+      padding: 2px 10px;
+      margin: 0 2px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.93em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 2;
+    }
+
+    .err-tag:hover {
+      border-color: #8E44AD;
+      background: #F5EEF8;
+      color: #6C3483;
+    }
+
+    .err-tag.tag-right {
+      background: #E8F8F5;
+      border-color: #148F77;
+      color: #0E6251;
+      font-weight: 800;
+    }
+
+    .err-tag.tag-wrong {
+      background: #FDEDEC;
+      border-color: #C0392B;
+      color: #922B21;
+    }
+
+    /* دکمه ادامه شناور پایین صفحه بدون پس‌زمینه محوشونده یا گرادیانت سفید */
+    .cta-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-btn:not(:disabled) {
+      background-color: #148F77;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(20, 143, 119, 0.36);
+      cursor: pointer;
+    }
+
+    .cta-btn:not(:disabled):active {
+      transform: scale(0.975);
+    }
+
+    .cta-btn:disabled {
+      background-color: #DCEAE6;
+      color: #64748B;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media print {
+      header, #bottomBar {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .helix-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- هدر شناور بالایی (بدون هیچ‌گونه سایه سفید یا گرادیانت محوشونده) -->
+  <header class="sticky top-0 z-40 pt-3 px-3.5">
+    <div id="headerBox" class="max-w-[700px] mx-auto transition-all duration-300">
+      <div class="bg-white rounded-[20px] px-3 py-2 flex items-center justify-between gap-2.5 shadow-sm border border-teal-100/80">
+        
+        <!-- نوار پیشرفت قطعه‌ای ۱۲ مرحله‌ای -->
+        <div id="progressPills" class="flex-1 flex items-center gap-1" role="progressbar" aria-label="پیشرفت درس"></div>
+
+        <!-- شمارنده مرحله -->
+        <span id="stepBadge" class="shrink-0 bg-[#E8F8F5] text-[#148F77] text-xs font-extrabold px-2.5 py-1 rounded-full border border-teal-200/70">
+          ۱/۱۲
+        </span>
+
+        <!-- دکمه‌های ابزار: یادآور کیس اول (💡)، نمای یکپارچه (📖) و دانلود فایل HTML -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnOpenCaseModal" type="button" title="یادآوری کیس اول درس"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-amber-50 text-slate-700 hover:text-amber-600 flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">💡</span>
+          </button>
+
+          <button id="btnToggleMode" type="button" title="تغییر بین آموزش تعاملی و نمای یکپارچه جزوه"
+            class="min-h-[48px] w-11 h-11 rounded-full bg-[#F1F5F9] hover:bg-teal-50 text-slate-700 hover:text-[#148F77] flex items-center justify-center transition active:scale-95 cursor-pointer">
+            <span class="text-base leading-none">📖</span>
+          </button>
+
+          <button id="btnHeaderDownload" type="button" title="دانلود فایل آفلاین HTML"
+            class="min-h-[48px] px-3 rounded-full bg-[#E8F8F5] hover:bg-teal-100 text-[#148F77] text-xs font-extrabold flex items-center gap-1 transition active:scale-95 cursor-pointer">
+            <span>⬇️</span>
+            <span class="hidden sm:inline">دانلود HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار ابزار اختصاصی نمای یکپارچه شب امتحان -->
+      <div id="unifiedToolbar" class="hidden mt-2.5 bg-white rounded-2xl px-4 py-3 shadow-sm border border-teal-100 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+            سنگ‌های کلیوی (<span class="en-term" dir="ltr">Nephrolithiasis</span>) — نمای یکپارچه جزوه
+          </div>
+          <div class="text-[11px] font-semibold text-[#148F77]">
+            پوشش کامل ۱۰۰٪ تمام ۴۳ اسلاید و جداول ۲۷-۹، ۲۷-۱۰ و ۲۷-۱۱ بدون حذفیات
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.print()"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            🖨️ چاپ
+          </button>
+          <button id="btnUnifiedDownload" type="button"
+            class="min-h-[42px] bg-[#148F77] hover:bg-[#117864] text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1">
+            <span>⬇️</span>
+            <span>دانلود فایل HTML</span>
+          </button>
+          <button id="btnReturnInteractive" type="button"
+            class="min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">
+            بازگشت به آموزش تعاملی
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مودال یادآوری سریع کیس اول درس -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="w-full max-w-[540px] bg-[#183B37] text-white rounded-[24px] p-5 sm:p-6 shadow-2xl border border-teal-700 relative card-enter">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+          <span>💡</span>
+          <span>یادآوری کیس اول درس</span>
+        </span>
+        <button type="button" onclick="closeCaseModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="case-dark text-sm leading-7 text-slate-100 space-y-2">
+        <p>
+          بیمار الف پس از جراحی بای‌پس ژژونوایلئال و اسهال مزمن با درد شدید پهلو (<span class="en-term" dir="ltr">Renal colic</span>) مراجعه می‌کند؛ در حالی که بیمار ب مبتلا به ضایعه نخاعی و عفونت ادراری مکرر با پروتئوس است و در رادیوگرافی او سنگ شاخ‌گوزنی (<span class="en-term" dir="ltr">Staghorn</span>) با <span class="en-term" dir="ltr">pH</span> ادرار بالاتر از ۷/۲ دیده می‌شود.
+        </p>
+        <p class="font-extrabold text-white bg-black/25 p-3 rounded-xl border border-amber-300/30">
+          چرا در بیمار الف کلسیم رژیم غذایی نباید محدود شود و اسهال چگونه سنگ را تشدید می‌کند؛ و چرا درمان بیمار ب بدون خروج کامل جراحی تمام مواد سنگی با شکست روبه‌رو می‌شود؟
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- اعلان غیرتهاجمی -->
+  <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#183B37] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-amber-300/40">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- بدنه اصلی فید عمودی پیش‌رونده یا نمای یکپارچه -->
+  <main id="mainBox" class="max-w-[700px] mx-auto px-3.5 pt-3 pb-28 transition-all duration-300">
+    <div class="flex items-center justify-between gap-2 px-1 mb-3">
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+          سنگ‌های کلیوی (<span class="en-term" dir="ltr">Nephrolithiasis</span>)
+        </h1>
+        <p class="text-[11px] font-semibold text-[#148F77] truncate">
+          پوشش کامل و دقیق اسلایدهای فایل آموزشی (۴۳ اسلاید و جداول ۲۷-۹ تا ۲۷-۱۱)
+        </p>
+      </div>
+      <button type="button" onclick="toggleStudyMode()"
+        class="min-h-[48px] shrink-0 bg-white hover:bg-teal-50 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-full shadow-2xs border border-teal-100 flex items-center gap-1.5 transition cursor-pointer">
+        <span>📖</span>
+        <span id="modeSwitchLabel">نمای یکپارچه جزوه</span>
+      </button>
+    </div>
+
+    <div id="contentRoot"></div>
+  </main>
+
+  <!-- دکمه ادامه شناور پایین صفحه (کاملاً شفاف و بدون هیچ‌گونه سایه سفید روی پس‌زمینه) -->
+  <div id="bottomBar" class="fixed bottom-0 left-0 right-0 z-30 pb-5 pt-2 px-3.5 pointer-events-none">
+    <div class="max-w-[700px] mx-auto pointer-events-auto">
+      <button id="btnContinue" type="button" class="cta-btn w-full">
+        ادامه
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * داده‌های کامل ۱۲ گام آموزشی «سنگ‌های کلیوی (Nephrolithiasis)»
+     * منطبق ۱۰۰٪ بر محتوای فایل ۴۳ اسلایدی «سنگ.pptx» بدون حذفیات و بدون مطالب اضافه
+     */
+    const STEPS = [
+      // گام ۱: کیس بالینی آغازین
+      {
+        id: 1,
+        type: 'case',
+        pillColor: 'bg-[#183B37]',
+        badge: 'کیس',
+        needsAction: false,
+        prompt: 'این سؤال رو تا آخر درس نگه دار',
+        html: `
+          <p class="text-[15px] leading-8 text-slate-100">
+            دو بیمار با سنگ کلیوی مراجعه می‌کنند:
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-2">
+            • <strong>بیمار الف:</strong> سابقه جراحی بای‌پس ژژونوایلئال و اسهال مزمن دارد و با درد شدید پهلو (<span class="en-term" dir="ltr">Renal colic</span>) مراجعه کرده است.
+          </p>
+          <p class="text-[15px] leading-8 text-slate-100 mt-1.5">
+            • <strong>بیمار ب:</strong> دچار ضایعه نخاعی و عفونت مزمن مجاری ادراری با <strong>پروتئوس</strong> است و در رادیوگرافی او سنگ شاخ‌گوزنی (<span class="en-term" dir="ltr">Staghorn</span>) کلسیفیه چندلوبولی و لایه‌لایه با <span class="en-term" dir="ltr">pH</span> ادرار بالاتر از ۷/۲ دیده می‌شود.
+          </p>
+          <p class="text-[15.5px] font-extrabold text-white mt-4 leading-8">
+            چرا در بیمار الف کلسیم رژیم غذایی نباید محدود شود و اسهال چگونه سنگ را تشدید می‌کند؛ و چرا درمان بیمار ب بدون خروج کامل جراحی تمام مواد سنگی با شکست روبه‌رو می‌شود؟
+          </p>
+          <p class="text-xs text-teal-200/90 mt-3.5 font-medium">
+            جوابش رو چند قدم بعد، خودت می‌دی.
+          </p>
+        `
+      },
+
+      // گام ۲: درسنامه ۱ (اپیدمیولوژی، تظاهرات بالینی، تصویربرداری و ارزیابی متابولیک)
+      {
+        id: 2,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۱',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            اپیدمیولوژی، تظاهرات بالینی، تشخیص و ارزیابی متابولیک
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>فراوانی انواع سنگ‌ها:</strong><br/>
+            • <strong>سنگ‌های حاوی کلسیم:</strong> شایع‌ترین نوع هستند و حدود <span class="hl-mark">۸۰ درصد</span> کل سنگ‌ها را تشکیل می‌دهند.<br/>
+            • <strong>سنگ‌های استروویت، اسید اوریک خالص و سیستین:</strong> به‌ترتیب <strong>۱۰٪، ۹٪ و ۱٪</strong> کل سنگ‌ها را تشکیل می‌دهند؛ اما دارای میزان عود بالایی هستند.
+          </p>
+          <ul class="mt-2.5 space-y-1.5 text-[14px] leading-7 text-slate-700">
+            <li>• <strong>اپیدمیولوژی و عوامل خطر:</strong> در <strong>مردان بیشتر از زنان</strong> رخ می‌دهد، با افزایش سن و در <strong>سفیدپوستان</strong> شایع‌تر است و <span class="hl-mark">زنان پس از یائسگی از نظر شیوع با مردان برابر می‌شوند</span>. <strong>دیابت، چاقی و هایپرتنشن</strong> با بروز سنگ ارتباط دارند.</li>
+            <li>• <strong>تظاهرات بالینی و عود:</strong> درد شدید پهلو (<span class="en-term" dir="ltr">Renal colic</span>) همراه یا بدون هماچوری و یا سابقه دفع شن در ادرار؛ گاهی پلی‌اوری، دیزوری و استفراغ. احتمال عود در <strong>۵ تا ۱۰ سال آینده حدود ۵۰ درصد</strong> است (عوامل خطر عود: سن کمتر در تظاهر اولیه، سابقه خانوادگی، بیماری زمینه‌ای و عفونت ادراری راجعه).</li>
+            <li>• <strong>تصویربرداری تشخیصی:</strong> <strong><span class="en-term" dir="ltr">CT Scan</span> اسپیرال بدون کنتراست</strong> روش تشخیصی ارجح است (هم سنگ اوپک و هم رادیولوسنت را نشان می‌دهد). <strong>سونوگرافی کلیه</strong> روش جایگزین در <strong>زنان باردار</strong> است (با سونوگرافی روتین نمی‌توان محل سنگ‌های حالب را به‌خوبی مشخص کرد و ممکن است به <strong>سونوگرافی ترانس‌واژینال</strong> نیاز باشد). <span class="hl-mark">تمام سنگ‌ها رادیواوپک هستند به‌جز سنگ اسید اوریکی</span> (که رادیولوسنت است و در <span class="en-term" dir="ltr">KUB</span> دیده نمی‌شود).</li>
+            <li>• <strong>بررسی کامل متابولیک پس از اولین حمله:</strong> در هر بیماری که مایل به تغییر سبک زندگی است و در تمام افراد با عود سنگ ضروری است:<br/>
+            – <strong>آزمایش خون:</strong> کلسیم سرم، فسفر سرم، <span class="en-term" dir="ltr">BUN</span>، کراتینین سرم و اسید اوریک سرم.<br/>
+            – <strong>ادرار ۲۴ ساعته (<span class="hl-mark">۶ هفته بعد از اپیزود دفع سنگ</span>):</strong> اندازه‌گیری حجم، <span class="en-term" dir="ltr">pH</span>، کلسیم، اسید اوریک، کراتینین، منیزیم، پتاسیم، فسفات، سیترات، اگزالات، سدیم، نیتروژن اوره و سولفات. آزمایش‌ها ابتدا در <strong>سال اول</strong> انجام و در صورت منفی بودن <strong>هر ۲ تا ۴ سال یک‌بار</strong> تکرار می‌شوند (مگر بروز علائم عود).</li>
+          </ul>
+        `,
+        pearl: `
+          <strong>CT Scan اسپیرال بدون کنتراست</strong> روش ارجح تشخیص (هم اوپک و هم رادیولوسنت) است و در بارداری <strong>سونوگرافی</strong> جایگزین می‌شود. ادرار ۲۴ ساعته باید <strong>۶ هفته پس از اپیزود دفع سنگ</strong> انجام شود.
+        `
+      },
+
+      // گام ۳: درسنامه ۲ (پاتوفیزیولوژی، سوپراشباع، مهارکننده‌ها/تسریع‌کننده‌ها و جدول داروهای ۲۷-۹)
+      {
+        id: 3,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۲',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            پاتوفیزیولوژی تشکیل سنگ و داروهای مؤثر (<span class="en-term" dir="ltr">Table 27-9</span>)
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            <strong>علل اصلی تشکیل سنگ:</strong> هایپرکلسیوری (اغلب ایدیوپاتیک)، هیپوسیتراتوری، هایپراگزالوری، هایپراوریکوزوری و <span class="hl-mark">مهم‌ترین عامل: حجم کم ادرار</span> که سبب فوق‌اشباع شدن (<span class="en-term" dir="ltr">Supersaturation</span>) املاح می‌شود.
+          </p>
+          <ul class="mt-2 space-y-1.5 text-[14px] leading-7 text-slate-700">
+            <li>• <strong>تعریف سوپراشباع (<span class="en-term" dir="ltr">Supersaturation</span>):</strong> نسبت غلظت مواد محلول در ادرار به میزان حلالیت شناخته‌شده آن؛ <strong>نسبت بالاتر از ۱</strong> نشان‌دهنده رسیدن ادرار به درجه فوق‌اشباع و شروع هسته‌سازی (<span class="en-term" dir="ltr">Nucleation</span>)، رشد (<span class="en-term" dir="ltr">Growth</span>) و تجمع (<span class="en-term" dir="ltr">Aggregation</span>) است.</li>
+            <li>• <strong>نقش <span class="en-term" dir="ltr">pH</span> ادرار:</strong> <strong>فسفات کلسیم و استروویت</strong> در <span class="en-term" dir="ltr">pH</span> بالاتر (ادرار قلیایی) کمتر محلول هستند؛ در مقابل، <strong>اسید اوریک و سیستین</strong> در <span class="en-term" dir="ltr">pH</span> پایین (ادرار اسیدی) کمتر محلول هستند.</li>
+            <li>• <strong>مهارکننده‌های تجمع کریستال (<span class="en-term" dir="ltr">Stone Inhibitors</span>):</strong> <strong>سیترات، پیروفسفات، منیزیم، گلیکوپروتئین تام–هورسفال (<span class="en-term" dir="ltr">Uromodulin</span>)، گلیکوزآمینوگلیکان، استئوپونتین (<span class="en-term" dir="ltr">Osteopontin</span>) و کالگرانولین (<span class="en-term" dir="ltr">Calgranulin</span>)</strong>.</li>
+            <li>• <strong>تسریع‌کننده‌های سنگ (<span class="en-term" dir="ltr">Stone Promoters</span>):</strong> غلظت بالای سوبسترا، جریان آهسته ادرار، <span class="en-term" dir="ltr">Salting out</span>، پلاک‌ها/پلاگ‌های رندال (<span class="en-term" dir="ltr">Randall's plaques/plugs</span>)، محصولات باکتریایی و آسیب سلولی.</li>
+          </ul>
+          <div class="mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-[13.5px] leading-7 text-slate-700">
+            <strong class="text-slate-900 block mb-1">داروهای توأم با تشکیل سنگ (جدول ۲۷-۹ و متن اسلاید):</strong>
+            ۱) <strong>ایجادکننده هیپوسیتراتوری:</strong> استازولامید (<span class="en-term" dir="ltr">Acetazolamide</span>)، زونیسامید (<span class="en-term" dir="ltr">Zonisamide</span>)، ویتامین C، توپیرامات (<span class="en-term" dir="ltr">Topiramate</span>).<br/>
+            ۲) <strong>ایجادکننده هایپرکلسیوری:</strong> کلسیم، ویتامین D، آنتی‌اسیدها (<span class="en-term" dir="ltr">Antacids</span>)، تئوفیلین (<span class="en-term" dir="ltr">Theophylline</span>)، نیفیدیپین (<span class="en-term" dir="ltr">Nifedipine</span>).<br/>
+            ۳) <strong>ایجادکننده هایپراوریکوزوری:</strong> پروبنسید (<span class="en-term" dir="ltr">Probenecid</span>)، آسپرین (<span class="en-term" dir="ltr">Aspirin</span>).<br/>
+            ۴) <strong>رسوب مستقیم درون توبول‌ها:</strong> ایندیناویر (<span class="en-term" dir="ltr">Indinavir</span>)، آتازاناویر (<span class="en-term" dir="ltr">Atazanavir</span>)، آسیکلوویر (<span class="en-term" dir="ltr">Acyclovir</span>)، سولفادیازین (<span class="en-term" dir="ltr">Sulfadiazine</span>)، تریامترن (<span class="en-term" dir="ltr">Triamterene</span>)، گایافنزین/افدرین (<span class="en-term" dir="ltr">Guaifenesin/ephedrine</span>).
+          </div>
+        `,
+        pearl: `
+          <strong>حجم کم ادرار</strong> مهم‌ترین عامل ایجاد فوق‌اشباع شدن املاح است؛ همچنین <strong>گلیکوپروتئین تام–هورسفال (Uromodulin)</strong>، سیترات، منیزیم و پیروفسفات از مهارکننده‌های کلیدی تجمع کریستال‌ها هستند.
+        `
+      },
+
+      // گام ۴: حدس بزن + محک بزن (دفع خودبه‌خودی، درمان حاد و اندیکاسیون‌های اورولوژی)
+      {
+        id: 4,
+        type: 'quiz',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'حدس بزن و محک بزن',
+        needsAction: true,
+        question: `
+          بیماری با درد کولیکی حاد پهلو (<span class="en-term" dir="ltr">Renal colic</span>) مراجعه کرده و در <span class="en-term" dir="ltr">CT Scan</span> اسپیرال بدون کنتراست، یک سنگ به قطر <strong>۳/۵ میلی‌متر</strong> در حالب دیستال بدون علائم عفونت، تب یا نارسایی کلیه دیده می‌شود. در کنار کنترل درد با <span class="en-term" dir="ltr">NSAIDs</span> یا نارکوتیک و افزایش مصرف مایعات برای رسیدن به حداقل ۲ لیتر ادرار روزانه، کدام گروه دارویی احتمال دفع خودبه‌خودی سنگ را افزایش می‌دهد؟
+        `,
+        options: [
+          { id: 'A', text: 'مهارکننده‌های کانال کلسیم (نیفدیپین) و مسدودکننده‌های گیرنده آلفا (تامسولوسین)' },
+          { id: 'B', text: 'مهارکننده‌های آنهیدراز کربنیک (استازولامید و توپیرامات)' },
+          { id: 'C', text: 'مکمل‌های کلسیم بین وعده‌های غذایی و ویتامین C با دوز ۲۰۰۰ میلی‌گرم' },
+          { id: 'D', text: 'استوهیدروکسامیک اسید و دی‌پنی‌سیلامین' }
+        ],
+        correctId: 'A',
+        explain: `
+          <strong>پاسخ درست: نیفدیپین و تامسولوسین (گزینه اول).</strong><br/>
+          • <strong>اندازه و دفع خودبه‌خودی:</strong> اندازه سنگ مهم‌ترین عامل تعیین‌کننده دفع خودبه‌خودی است؛ سنگ‌های <strong>کمتر از ۴ میلی‌متر</strong> معمولاً خودبه‌خود دفع می‌شوند، سنگ‌های <strong>بالاتر از ۱۰ میلی‌متر</strong> معمولاً دفع خودبه‌خودی ندارند و سنگ‌های <strong>پروگزیمال حالب</strong> شانس دفع کمتری دارند.<br/>
+          • <strong>درمان دارویی تسهیل‌کننده دفع:</strong> <strong>نیفدیپین</strong> (مسدودکننده کانال کلسیم) و <strong>تامسولوسین</strong> (مسدودکننده گیرنده آلفا) با <strong>شل کردن عضلات صاف حالب</strong> عبور سنگ را تسهیل می‌کنند.<br/>
+          • <strong>اندیکاسیون بستری:</strong> علائم عفونت ادراری، ناتوانی در دریافت خوراکی مایعات و انسداد کلیه منفرد.<br/>
+          • <strong>مشاوره اورولوژی:</strong> آسیب حاد کلیوی (<span class="en-term" dir="ltr">AKI</span>)، آنوری، سپسیس و عفونت شدید به‌دنبال سنگ انسدادی، سنگ بالای ۱۰ میلی‌متر و عدم پاسخ به درمان‌های حمایتی.
+        `
+      },
+
+      // گام ۵: درسنامه ۳ (سنگ‌های کلسیمی: هایپرکلسیوری، هیپوسیتراتوری، هایپراگزالوری و فسفات کلسیم)
+      {
+        id: 5,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۳',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            سنگ‌های کلسیمی (۸۰٪ کل سنگ‌ها) و اصلاح ناهنجاری‌های متابولیک
+          </h2>
+          <p class="text-[14.5px] leading-7 text-slate-800">
+            شامل <strong>اگزالات کلسیم</strong> (بیشتر؛ رسوب در محدوده فیزیولوژیک وابسته به <span class="en-term" dir="ltr">pH</span> نیست) و <strong>فسفات کلسیم</strong> (کمتر؛ در ادرار قلیایی <span class="en-term" dir="ltr">pH &gt; 7</span> افزایش می‌یابد). ادرار اسیدی می‌تواند هسته‌ای از جنس سنگ اسید اوریک بسازد که سنگ کلسیمی اطراف آن تشکیل شود. بیماری‌های زمینه‌ای: <strong>هایپرپاراتیروئیدی، چاقی، نقرس، دیابت و <span class="en-term" dir="ltr">MSK (Medullary Sponge Kidney)</span></strong>.
+          </p>
+          <div class="mt-2.5 space-y-2.5 text-[14px] leading-7 text-slate-700">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900">۱. هایپرکلسیوری (<span class="en-term" dir="ltr">Hypercalciuria</span>):</strong><br/>
+              • <strong>تعریف:</strong> دفع ادراری کلسیم بیش از <strong>۲۵۰ میلی‌گرم/روز (خانم)</strong>، بیش از <strong>۳۰۰ میلی‌گرم/روز (آقا)</strong> یا بیش از <strong>۴ میلی‌گرم/کیلوگرم/روز</strong> (در ۳۰ تا ۶۰٪ سنگ‌سازان راجعه بالغ دیده می‌شود و در حدود ۵۰٪ موارد کلسیم و <span class="en-term" dir="ltr">PTH</span> سرم طبیعی است).<br/>
+              • <strong>۳ علت:</strong> افزایش جذب گوارشی، بازجذب از استخوان (هایپرپاراتیروئیدی اولیه، تومور متاستاتیک، عدم تحرک) و کاهش بازجذب کلیوی کلسیم. دریافت بالای سدیم بازجذب سدیم در توبول پروگزیمال را کم کرده و دفع هم‌زمان کلسیم (<span class="en-term" dir="ltr">Calciuria</span>) را بالا می‌برد؛ پروتئین حیوانی زیاد نیز بار اسیدی ایجاد کرده و باعث برداشت کلسیم از استخوان و هیپوسیتراتوری می‌شود.<br/>
+              • <strong>درمان:</strong> <strong>دیورتیک‌های تیازیدی</strong> (افزایش بازجذب کلسیم از توبول پروگزیمال مستقل از نوع اختلال متابولیک) همراه با <strong>مکمل سیترات پتاسیم</strong> (زیرا تیازید با ایجاد هیپوکالمی موجب هیپوسیتراتوری می‌شود و سیترات پتاسیم هم پتاسیم و هم سیترات را تأمین می‌کند) + کاهش پروتئین (۰/۸ تا ۱ گرم/کیلوگرم/روز) + سدیم زیر <strong>۲ گرم/روز</strong> + قطع مکمل کلسیم (به‌ویژه بین وعده‌ها) ولی <strong>مصرف معمولی کلسیم غذایی</strong>.
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#E8F8F5]/75 border border-teal-200">
+              <strong class="text-teal-950">۲. هیپوسیتراتوری (<span class="en-term" dir="ltr">Hypocitraturia</span>):</strong><br/>
+              • <strong>تعریف و مکانیسم:</strong> دفع کمتر از <strong>۳۲۵ میلی‌گرم سیترات در روز</strong>. سیترات به کلسیم ادرار متصل شده کمپلکس محلول می‌سازد و مستقیماً از رسوب کریستال‌ها جلوگیری می‌کند.<br/>
+              • <strong>علل و درمان:</strong> اسیدوز متابولیک، پروتئین زیاد، مهارکننده‌های آنهیدراز کربنیک، هیپوکالمی و ایدیوپاتیک. درمان: <strong>مکمل‌های سیترات (سیترات پتاسیم)</strong>، افزایش میوه و سبزیجات حاوی پتاسیم و کاهش پروتئین حیوانی.
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <strong class="text-amber-950">۳. هایپراگزالوری (<span class="en-term" dir="ltr">Hyperoxaluria</span>) و ۴. فسفات کلسیم:</strong><br/>
+              • <strong>هایپراگزالوری:</strong> محصول متابولیسم گلیسین و اسید آسکوربیک (ویتامین C). دفع ادراری بیش از <strong>۴۵ میلی‌گرم/روز (زن)</strong> و <strong>۵۵ میلی‌گرم/روز (مرد)</strong>.<br/>
+              – <strong>علل:</strong> افزایش دریافت خوراکی (از جمله <strong>ویتامین C با دوز ۲۰۰۰ میلی‌گرم/روز</strong>)؛ <strong>هایپراگزالوری روده‌ای</strong> (<span class="en-term" dir="ltr">IBD</span>، بای‌پس ژژونوایلئال، جراحی باریاتریک، سلیاک، برداشت روده و سوءجذب که اسیدها و نمک‌های صفراوی به کلسیم آزاد روده می‌چسبند و اگزالات آزاد جذب می‌شود، و اسهال باعث کاهش حجم ادرار و اسیدوز متابولیک و هیپوسیتراتوری می‌شود)؛ <strong>اختلال متابولیک ارثی</strong> (اولیه شدیدتر با سنگ و نفروکلسینوز در کودکی؛ ثانویه خفیف‌تر).<br/>
+              – <strong>درمان:</strong> رژیم کم‌اگزالات (محدود کردن <strong>ریواس، آجیل، شکلات، اسفناج، سیب‌زمینی، چغندر، چای، تمشک، انجیر و آلو</strong>)، محدود کردن ویتامین C به <strong>زیر ۵۰۰ میلی‌گرم/روز</strong>، مصرف مقادیر کافی کلسیم رژیم غذایی؛ در نوع اولیه: <strong>ویتامین B6 و پیوند کبد</strong>؛ در علل روده‌ای: <strong>کلستیرامین، تری‌گلیسرید با زنجیره متوسط (<span class="en-term" dir="ltr">MCT</span>) و رژیم کم‌چربی</strong>.<br/>
+              • <strong>عوامل مستعدکننده سنگ فسفات کلسیم:</strong> <strong><span class="en-term" dir="ltr">RTA</span> نوع ۱</strong>، استازولامید، توپیرامات، <span class="en-term" dir="ltr">pH</span> ادراری بالای ۷ و هایپرکلسیوری (درمان با اضافه کردن تیازید).
+            </div>
+          </div>
+        `,
+        pearl: `
+          کلسیم رژیم غذایی در روده به اگزالات متصل شده و دفع گوارشی آن را افزایش می‌دهد؛ بنابراین <strong>محدود کردن کلسیم غذایی ممنوع است</strong> و تنها باید از مصرف مکمل‌های کلسیمی (به‌ویژه بین وعده‌های غذایی) خودداری کرد.
+        `
+      },
+
+      // گام ۶: درسنامه ۴ (سنگ‌های اسید اوریکی، استروویت و سیستئینی + کریستال‌ها)
+      {
+        id: 6,
+        type: 'lesson',
+        pillColor: 'bg-[#F39C12]',
+        badge: 'درسنامه ۴',
+        needsAction: false,
+        html: `
+          <h2 class="text-[16px] font-extrabold text-slate-900 mb-2">
+            سنگ‌های غیراگزالاتی (اسید اوریک، استروویت و سیستئین) و نمای میکروسکوپی کریستال‌ها
+          </h2>
+          <div class="space-y-2.5 text-[14px] leading-7 text-slate-700">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <strong class="text-slate-900">۱. سنگ‌های اسید اوریکی (۹٪ کل سنگ‌ها):</strong><br/>
+              • در حدود <strong>۸۰٪ موارد سطح اسید اوریک سرم طبیعی است</strong>. <strong>رادیولوسنت</strong> هستند (در <span class="en-term" dir="ltr">KUB</span> دیده نمی‌شوند) و با دفع سنگ‌ریزه (<span class="en-term" dir="ltr">Gravel</span>) همراه‌اند.<br/>
+              • <strong>عوامل خطر:</strong> <span class="hl-mark">شایع‌ترین علت: اسیدی بودن مداوم ادرار (<span class="en-term" dir="ltr">pH &lt; 5.5</span>)</span>، دهیدراتاسیون، هایپراوریکوزوری (زنان <strong>&gt; ۶۰۰</strong> و مردان <strong>&gt; ۷۰۰ میلی‌گرم/روز</strong>)، پروتئین حیوانی بالا (پورین زیاد)، <strong>دیابت و چاقی</strong> (مختل کردن تولید آمونیاک در کلیه و اسیدی شدن ادرار)، سندرم لیز تومور و بیماری‌های میلوپرولیفراتیو.<br/>
+              • <strong>درمان (معمولاً غیرجراحی):</strong> افزایش حجم ادرار و <strong>قلیایی کردن ادرار با سیترات پتاسیم</strong> با حفظ <span class="en-term" dir="ltr">pH</span> بین <strong>۶/۵ تا ۷</strong> (بیشتر از ۷ خطر سنگ فسفات کلسیم دارد) + <strong>آلوپورینول</strong> در صورت هایپراوریکوزوری + کاهش پروتئین حیوانی و پورین.
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50/75 border border-amber-200">
+              <strong class="text-amber-950">۲. سنگ‌های استروویت / تریپل فسفات (۱۰٪ کل سنگ‌ها):</strong><br/>
+              • ترکیب: <strong>منیزیم، آمونیوم، فسفات و اپاتیت کربنات کلسیم</strong>. در ادرار قلیایی (<span class="en-term" dir="ltr">pH &gt; 7.2</span>) ناشی از باکتری‌های مولد اوره‌آز ایجاد می‌شوند: <strong>اکثر گونه‌های پروتئوس (<span class="en-term" dir="ltr">Proteus</span>)، پروویدنسیا، کلبسیلا، سودوموناس، سراشیا، هموفیلوس، استافیلوکوک و کورینه‌باکتریوم</strong> (در ضایعات نخاعی، انحراف مسیر ادراری یا سوند فولی طولانی‌مدت).<br/>
+              • <strong>تظاهرات و عوارض:</strong> سنگ‌های <strong>شاخ‌گوزنی (<span class="en-term" dir="ltr">Staghorn calculi</span>)</strong> رادیواوپک چندلوبولی و لایه‌لایه؛ می‌توانند منجر به <span class="en-term" dir="ltr">ESRD</span> و به‌ندرت <strong>پیلونفریت زانتوگرانولوماتوز (<span class="en-term" dir="ltr">Xanthogranulomatous pyelonephritis</span>)</strong> (آتروفی پارانشیم کلیه و جایگزینی با سلول‌های التهابی و مواد چربی) شوند.<br/>
+              • <strong>درمان:</strong> <strong>ریشه‌کنی عفونت با آنتی‌بیوتیک + خارج کردن کامل تمام مواد سنگی با جراحی</strong>. <strong>استوهیدروکسامیک اسید</strong> (مهارکننده اوره‌آز) فقط در موارد مقاوم به‌خاطر عوارض بالای دارو استفاده می‌شود.
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#E8F8F5]/75 border border-teal-200">
+              <strong class="text-teal-950">۳. سنگ‌های سیستئینی (۱٪ کل سنگ‌ها):</strong><br/>
+              • <strong>سیستینوری (<span class="en-term" dir="ltr">Cystinuria</span>):</strong> اختلال <strong>اتوزومال مغلوب</strong> در ناقل اسیدهای آمینه دو‌بازی در توبول کلیوی: <strong>سیستئین، آرژنین، لیزین و اورنیتین (<span class="en-term" dir="ltr">COLA</span>)</strong>. مقدار نرمال سیستین ادرار <strong>زیر ۳۰ میلی‌گرم/لیتر</strong> است ولی در بیماران به <strong>۲۵۰ تا ۱۰۰۰ میلی‌گرم/لیتر</strong> می‌رسد.<br/>
+              • <strong>تظاهرات:</strong> سنگ‌های سخت متعدد و <strong>شاخ‌گوزنی</strong> رادیواوپک در <strong>دهه دوم و سوم زندگی</strong>؛ عود در کلیه پیوندی نیز رخ می‌دهد.<br/>
+              • <strong>درمان:</strong> <strong>افزایش دریافت مایعات برای رسیدن به حجم ادرار روزانه بیش از ۴ لیتر (<span class="en-term" dir="ltr">&gt; 4 L/day</span>)</strong> + داروهای تیول شامل <strong>تیوپرونین (<span class="en-term" dir="ltr">Tiopronin / مرکاپتوپروپیونیل‌گلیسین</span>)</strong> و <strong>دی‌پنی‌سیلامین (<span class="en-term" dir="ltr">D-Penicillamine</span>)</strong> (تشکیل کمپلکس دی‌سولفیدی محلول، محدود به علت عوارض جانبی) + قلیایی کردن ادرار به <strong><span class="en-term" dir="ltr">pH &gt; 6.5</span></strong> (سیترات پتاسیم یا بیکربنات سدیم) + کاهش پروتئین.
+            </div>
+
+            <div class="p-3 rounded-2xl bg-slate-900 text-slate-100 text-[13px] leading-6">
+              <strong class="text-amber-300 block mb-1">خلاصه طلایی شکل کریستال‌ها (<span class="en-term" dir="ltr">Table 27-10</span>):</strong>
+              • <strong>کلسیم اگزالات مونوهیدرات:</strong> دمبل (<span class="en-term" dir="ltr">Dumbbell-shaped</span>)، خشن و سوزنی زیر نور پلاریزه<br/>
+              • <strong>کلسیم اگزالات دی‌هیدرات:</strong> پاکت نامه (<span class="en-term" dir="ltr">Envelope-shaped</span>؛ مسمومیت با اتیلن گلیکول)<br/>
+              • <strong>کلسیم فسفات:</strong> منشوری (<span class="en-term" dir="ltr">Prismatic</span>)، کریستال‌های کشیده باریک مستطیلی یا آمورف/گرانولر<br/>
+              • <strong>اسید اوریک:</strong> لوزی / رزت (<span class="en-term" dir="ltr">Rhomboid plates / Rosettes / Pleomorphic</span>)<br/>
+              • <strong>استروویت:</strong> درِ تابوت (<span class="en-term" dir="ltr">Coffin lid shaped</span>)<br/>
+              • <strong>سیستین:</strong> شش‌وجهی (<span class="en-term" dir="ltr">Hexagonal</span>)
+            </div>
+          </div>
+        `,
+        pearl: `
+          <strong>دو سنگ شاخ‌گوزنی (<span class="en-term" dir="ltr">Staghorn</span>) رادیواوپک:</strong> سنگ‌های <strong>استروویت</strong> و <strong>سیستئینی</strong>؛ و تنها سنگ <strong>رادیولوسنت</strong> در گرافی ساده <span class="en-term" dir="ltr">KUB</span> سنگ <strong>اسید اوریکی</strong> است.
+        `
+      },
+
+      // گام ۷: دو کیس، یک فرق (سنگ اسید اوریکی در برابر سنگ فسفات کلسیم / استروویت)
+      {
+        id: 7,
+        type: 'compare',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دو کیس، یک فرق',
+        needsAction: true,
+        intro: 'این دو بیمار هر دو سنگ کلیوی عودکننده دارند. با لمس دکمه‌ها ببین این دو مورد دقیقاً کجا از هم جدا میشن:',
+        caseA: {
+          title: 'بیمار اول — سنگ اسید اوریکی (۹٪)',
+          body: 'بیمار مبتلا به دیابت و چاقی که با دفع سنگ‌ریزه (<span class="en-term" dir="ltr">Gravel</span>) مراجعه کرده، اسید اوریک سرم او طبیعی است، سنگ در <span class="en-term" dir="ltr">KUB</span> دیده نمی‌شود و در <span class="en-term" dir="ltr">CT</span> اسپیرال بدون کنتراست مشخص می‌شود.'
+        },
+        caseB: {
+          title: 'بیمار دوم — سنگ استروویت (۱۰٪)',
+          body: 'بیمار دارای سوند فولی طولانی‌مدت و عفونت مزمن ادراری با پروتئوس که در رادیوگرافی <span class="en-term" dir="ltr">KUB</span> سنگ اوپک شاخ‌گوزنی چندلوبولی لایه‌لایه دارد.'
+        },
+        tabs: [
+          {
+            id: 'ph',
+            label: 'نقش pH ادرار و نمای رادیولوژی',
+            textA: '<strong>اسید اوریک:</strong> ایجاد در ادرار اسیدی مداوم (<strong><span class="en-term" dir="ltr">pH &lt; 5.5</span></strong>)؛ <strong>رادیولوسنت</strong> (نامرئی در <span class="en-term" dir="ltr">KUB</span>) با کریستال‌های لوزی/رزت.',
+            textB: '<strong>استروویت:</strong> ایجاد در ادرار قلیایی (<strong><span class="en-term" dir="ltr">pH &gt; 7.2</span></strong>) ناشی از باکتری مولد اوره‌آز؛ <strong>رادیواوپک شاخ‌گوزنی</strong> با کریستال‌های درِ تابوت (<span class="en-term" dir="ltr">Coffin lid</span>).'
+          },
+          {
+            id: 'tx',
+            label: 'رویکرد درمانی قطعی',
+            textA: '<strong>اسید اوریک:</strong> درمان معمولاً <strong>غیرجراحی</strong> با افزایش حجم ادرار و <strong>قلیایی کردن ادرار با سیترات پتاسیم</strong> (هدف: <span class="en-term" dir="ltr">pH</span> بین <strong>۶/۵ تا ۷</strong>؛ نه بالاتر از ۷!) + آلوپورینول در صورت هایپراوریکوزوری.',
+            textB: '<strong>استروویت:</strong> درمان قطعی نیازمند <strong>ریشه‌کنی عفونت با آنتی‌بیوتیک + خروج کامل جراحی تمام مواد سنگی</strong> است (و در موارد مقاوم استوهیدروکسامیک اسید).'
+          }
+        ]
+      },
+
+      // گام ۸: غلط رو پیدا کن!
+      {
+        id: 8,
+        type: 'spot_error',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'غلط رو پیدا کن',
+        needsAction: true,
+        instruction: 'توی این یادداشت بالینی <strong>یک غلط علمی</strong> بر اساس مطالب فایل وجود داره. روی عبارت غلط کلیک کن:',
+        sentenceParts: [
+          { type: 'text', value: 'در بیماران مبتلا به سنگ‌های کلسیمی عودکننده و هایپرکلسیوری، برای پیشگیری از تشکیل سنگ باید ' },
+          { type: 'tag', id: 't1', text: 'مصرف سدیم را به کمتر از ۲ گرم در روز کاهش داد', isError: false },
+          { type: 'text', value: '، ' },
+          { type: 'tag', id: 't2', text: 'دیورتیک تیازیدی همراه با مکمل سیترات پتاسیم تجویز کرد', isError: false },
+          { type: 'text', value: '، ' },
+          { type: 'tag', id: 't3', text: 'مصرف کلسیم در رژیم غذایی روزانه را به‌شدت محدود کرد', isError: true },
+          { type: 'text', value: ' و ' },
+          { type: 'tag', id: 't4', text: 'مصرف پروتئین حیوانی را به ۰/۸ تا ۱ گرم به ازای هر کیلوگرم وزن بدن کاهش داد', isError: false },
+          { type: 'text', value: '.' }
+        ],
+        explanation: `
+          <strong>دقیقاً همین‌طوره!</strong> بر اساس اسلایدهای فایل، کلسیم رژیم غذایی در روده به اگزالات متصل شده و مانع جذب آن می‌شود؛ بنابراین باید <strong>مصرف معمولی کلسیم در رژیم غذایی حفظ شود</strong> و تنها مصرف مکمل‌های کلسیمی (به‌ویژه بین وعده‌های غذایی) قطع گردد.
+        `
+      },
+
+      // گام ۹: دسته‌بندی کریستال‌ها و داروها + حل معمای کیس اول
+      {
+        id: 9,
+        type: 'classify',
+        pillColor: 'bg-[#8E44AD]',
+        badge: 'دسته‌بندی و حل کیس',
+        needsAction: true,
+        question: `
+          هر کدوم از این ۴ مورد رو بر اساس جداول ۲۷-۹ و ۲۷-۱۰ فایل در دسته درست قرار بده:
+        `,
+        catA: 'گزینه اول',
+        catB: 'گزینه دوم',
+        items: [
+          {
+            id: 'c1',
+            title: 'مسمومیت با اتیلن گلیکول و مشاهده کریستال‌های پاکت‌نامه‌ای (Envelope-shaped) در ادرار',
+            sub: 'نمای میکروسکوپی سنگ‌های اگزالات کلسیم (جدول ۲۷-۱۰)',
+            labelA: 'کلسیم اگزالات دی‌هیدرات',
+            labelB: 'کلسیم اگزالات مونوهیدرات (دمبل)',
+            correct: 'A',
+            explain: 'کلسیم اگزالات دی‌هیدرات به شکل پاکت نامه (Envelope-shaped) و مونوهیدرات به شکل دمبل (Dumbbell-shaped) دیده می‌شود.'
+          },
+          {
+            id: 'c2',
+            title: 'مصرف توپیرامات یا استازولامید و تشکیل سنگ فسفات کلسیم',
+            sub: 'مکانیسم دارویی ایجاد سنگ در جدول ۲۷-۹',
+            labelA: 'ایجاد هیپوسیتراتوری و قلیایی شدن ادرار',
+            labelB: 'رسوب مستقیم دارو درون توبول‌ها',
+            correct: 'A',
+            explain: 'استازولامید و توپیرامات (مهارکننده‌های آنهیدراز کربنیک) باعث هیپوسیتراتوری و pH ادراری بالای ۷ و سنگ فسفات کلسیم می‌شوند.'
+          },
+          {
+            id: 'c3',
+            title: 'تجویز ایندیناویر، آتازاناویر، آسیکلوویر، سولفادیازین یا تریامترن',
+            sub: 'جدول ۲۷-۹ داروهای توأم با تشکیل سنگ',
+            labelA: 'رسوب مستقیم دارو درون توبول‌ها',
+            labelB: 'ایجاد هایپراوریکوزوری',
+            correct: 'A',
+            explain: 'این داروها مستقیماً درون توبول‌های کلیوی رسوب می‌کنند (مانند کریستالوریای سولفادیازین).'
+          },
+          {
+            id: 'c4',
+            title: 'بیمار با سنگ شاخ‌گوزنی در دهه دوم زندگی و کریستال‌های شش‌وجهی (Hexagonal)',
+            sub: 'نقص اتوزومال مغلوب بازجذب سیستئین، آرژنین، لیزین و اورنیتین (COLA)',
+            labelA: 'سیستینوری (درمان: حجم ادرار > ۴ لیتر/روز + تیوپرونین)',
+            labelB: 'سنگ استروویت (درمان: آنتی‌بیوتیک + جراحی)',
+            correct: 'A',
+            explain: 'کریستال هگزاگونال مشخصه سنگ سیستئینی است که نیازمند ادرار روزانه بیش از ۴ لیتر، قلیایی کردن ادرار به pH > 6.5 و تیوپرونین است.'
+          }
+        ],
+        caseResolution: `
+          حالا هر دو بخش معمای <strong>کیس اول درس</strong> کاملاً حل شد:<br/>
+          <strong>۱) بیمار الف (بای‌پس ژژونوایلئال و اسهال مزمن):</strong> در سوءجذب روده‌ای، اسیدها و نمک‌های صفراوی به کلسیم آزاد روده متصل می‌شوند؛ بنابراین کلسیم کافی برای اتصال به اگزالات وجود ندارد و اگزالات آزاد جذب شده و باعث <strong>هایپراگزالوری روده‌ای</strong> می‌شود (به همین دلیل کلسیم رژیم غذایی نباید محدود شود و حتی کلستیرامین و رژیم کم‌چرب کمک‌کننده‌اند). هم‌زمان اسهال با <strong>کاهش حجم ادرار و ایجاد اسیدوز متابولیک</strong> باعث کاهش <span class="en-term" dir="ltr">pH</span> و هیپوسیتراتوری می‌شود.<br/>
+          <strong>۲) بیمار ب (سنگ استروویت با پروتئوس):</strong> باکتری مولد اوره‌آز <span class="en-term" dir="ltr">pH</span> ادرار را به بیش از ۷/۲ رسانده و سنگ شاخ‌گوزنی تشکیل داده است؛ باکتری‌ها درون لایه‌های سنگ پنهان می‌مانند و بدون <strong>خارج کردن کامل جراحی تمام مواد سنگی</strong> در کنار آنتی‌بیوتیک، عفونت و سنگ ریشه‌کن نمی‌شوند.
+        `
+      },
+
+      // گام ۱۰: خلاصه‌سازی با جای‌خالی‌های تعاملی
+      {
+        id: 10,
+        type: 'cloze',
+        pillColor: 'bg-[#148F77]',
+        badge: 'مرور فعال',
+        needsAction: true,
+        instruction: 'روی هر جای‌خالی بزن و گزینه درست را از میان گزینه‌های زیر انتخاب کن:',
+        segments: [
+          { type: 'text', value: 'در سنگ‌های کلیوی، سنگ‌های حاوی کلسیم حدود ' },
+          { type: 'blank', id: 'b1', answer: '۸۰ درصد' },
+          { type: 'text', value: ' کل سنگ‌ها را تشکیل می‌دهند و بررسی ادرار ۲۴ ساعته باید ' },
+          { type: 'blank', id: 'b2', answer: '۶ هفته' },
+          { type: 'text', value: ' پس از اپیزود دفع سنگ انجام شود. برون‌ده ادرار هدف در بیماران مبتلا به سنگ به‌طور کلی بیش از ' },
+          { type: 'blank', id: 'b3', answer: '۲ تا ۲/۵ لیتر در روز' },
+          { type: 'text', value: ' و در بیماران مبتلا به سنگ سیستئینی بیش از ' },
+          { type: 'blank', id: 'b4', answer: '۴ لیتر در روز' },
+          { type: 'text', value: ' است.' }
+        ],
+        wordBank: ['۸۰ درصد', '۶ هفته', '۲ تا ۲/۵ لیتر در روز', '۴ لیتر در روز', '۵۰ درصد', '۱ هفته']
+      },
+
+      // گام ۱۱: فلش‌کارت‌های قضاوت سریع (۶ کارت درست/غلط)
+      {
+        id: 11,
+        type: 'flashcards',
+        pillColor: 'bg-[#8E44AD]',
+        badge: '۶ کارت طلایی',
+        needsAction: true,
+        cards: [
+          {
+            statement: 'در درمان سنگ‌های اسید اوریکی با سیترات پتاسیم، باید pH ادرار را به بالای ۷/۵ رساند تا سنگ سریع‌تر حل شود.',
+            isTrue: false,
+            explain: 'غلط! pH ادرار باید بین ۶/۵ تا ۷ حفظ شود؛ pH بالاتر از ۷ خطر تشکیل سنگ فسفات کلسیم را ایجاد می‌کند.'
+          },
+          {
+            statement: 'سنگ‌های با قطر کمتر از ۴ میلی‌متر معمولاً به‌صورت خودبه‌خودی دفع می‌شوند، اما سنگ‌های بالاتر از ۱۰ میلی‌متر معمولاً دفع خودبه‌خودی ندارند.',
+            isTrue: true,
+            explain: 'درست! اندازه سنگ مهم‌ترین عامل تعیین‌کننده احتمال دفع خودبه‌خودی است و سنگ‌های پروگزیمال حالب نیز شانس دفع کمتری دارند.'
+          },
+          {
+            statement: 'در زنان باردار مشکوک به سنگ کلیه، روش تشخیصی ارجح اولیه CT Scan اسپیرال بدون کنتراست است.',
+            isTrue: false,
+            explain: 'غلط! سونوگرافی کلیه روش جایگزین در زنان باردار است و برای بررسی بهتر سنگ‌های حالب ممکن است به سونوگرافی ترانس‌واژینال نیاز باشد.'
+          },
+          {
+            statement: 'درمان هایپرکلسیوری با دیورتیک‌های تیازیدی باید با مکمل سیترات پتاسیم همراه شود تا از هیپوکالمی و هیپوسیتراتوری ناشی از تیازید جلوگیری گردد.',
+            isTrue: true,
+            explain: 'درست! تیازید با افزایش بازجذب کلسیم از توبول پروگزیمال دفع کلسیم را کم می‌کند اما می‌تواند با هیپوکالمی موجب هیپوسیتراتوری شود؛ بنابراین سیترات پتاسیم ارجح است.'
+          },
+          {
+            statement: 'تمام سنگ‌های کلیوی رادیواوپک هستند به‌جز سنگ‌های سیستئینی که در رادیوگرافی ساده KUB رادیولوسنت می‌باشند.',
+            isTrue: false,
+            explain: 'غلط! تمام سنگ‌ها رادیواوپک هستند به‌جز سنگ اسید اوریکی که رادیولوسنت است و در KUB دیده نمی‌شود.'
+          },
+          {
+            statement: 'تجویز ویتامین B6 در هایپراگزالوری (و پیوند کبد در نوع اولیه) و محدود کردن ویتامین C به زیر ۵۰۰ میلی‌گرم در روز از اقدامات درمانی هایپراگزالوری هستند.',
+            isTrue: true,
+            explain: 'درست! مصرف دوز بالای ویتامین C (مانند ۲۰۰۰ میلی‌گرم در روز) دفع اگزالات ادراری را به‌طور قابل‌توجهی افزایش می‌دهد.'
+          }
+        ]
+      },
+
+      // گام ۱۲: کارت پایان درس و انتقال به نمای یکپارچه شب امتحان
+      {
+        id: 12,
+        type: 'finish',
+        pillColor: 'bg-[#148F77]',
+        badge: 'پایان درس',
+        needsAction: false
+      }
+    ];
+
+    /**
+     * وضعیت تعاملی اپلیکیشن
+     */
+    const state = {
+      mode: 'interactive', // 'interactive' | 'unified'
+      maxStepIndex: 0,
+      quizSelected: null,
+      quizConfidence: 'مطمئنم',
+      quizSubmitted: false,
+      compareTab: 'ph',
+      compareVisited: { ph: true, tx: false },
+      errorFound: false,
+      wrongTagClicked: null,
+      classifyAnswers: {},
+      clozeAnswers: { b1: null, b2: null, b3: null, b4: null },
+      activeBlankId: 'b1',
+      flashIndex: 0,
+      flashAnswer: null,
+      flashScore: 0,
+      flashDone: false
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function openCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function isStepComplete(stepIndex) {
+      const step = STEPS[stepIndex];
+      if (!step || !step.needsAction) return true;
+
+      if (step.type === 'quiz') {
+        return state.quizSubmitted;
+      }
+      if (step.type === 'compare') {
+        return state.compareVisited.ph && state.compareVisited.tx;
+      }
+      if (step.type === 'spot_error') {
+        return state.errorFound;
+      }
+      if (step.type === 'classify') {
+        return step.items.every(item => state.classifyAnswers[item.id] === item.correct);
+      }
+      if (step.type === 'cloze') {
+        return step.segments
+          .filter(s => s.type === 'blank')
+          .every(b => state.clozeAnswers[b.id] === b.answer);
+      }
+      if (step.type === 'flashcards') {
+        return state.flashDone;
+      }
+      return true;
+    }
+
+    function renderProgress() {
+      const pillsEl = document.getElementById('progressPills');
+      const badgeEl = document.getElementById('stepBadge');
+      const total = STEPS.length;
+      const current = state.maxStepIndex + 1;
+
+      badgeEl.textContent = `${toPersianNum(current)}/${toPersianNum(total)}`;
+
+      let html = '';
+      STEPS.forEach((step, idx) => {
+        let colorClass = 'bg-[#D3E5E0]';
+        if (idx <= state.maxStepIndex) {
+          colorClass = step.pillColor;
+        }
+        const activeRing = idx === state.maxStepIndex ? 'h-2.5 shadow-2xs' : 'h-2 opacity-85';
+        html += `<div class="flex-1 rounded-full transition-all duration-300 ${colorClass} ${activeRing}"></div>`;
+      });
+      pillsEl.innerHTML = html;
+    }
+
+    function updateBottomButton() {
+      const bar = document.getElementById('bottomBar');
+      const btn = document.getElementById('btnContinue');
+
+      if (state.mode === 'unified') {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const currentStep = STEPS[state.maxStepIndex];
+      if (currentStep.type === 'finish') {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const ready = isStepComplete(state.maxStepIndex);
+      btn.disabled = !ready;
+
+      if (!ready) {
+        btn.textContent = 'ابتدا فعالیت این کارت را کامل کن';
+      } else if (state.maxStepIndex === STEPS.length - 2) {
+        btn.textContent = 'مشاهده جمع‌بندی نهایی 🎉';
+      } else {
+        btn.textContent = 'ادامه';
+      }
+    }
+
+    function renderStepCard(step, idx) {
+      if (step.type === 'case') {
+        return `
+          <article class="case-dark rounded-[24px] bg-[#183B37] text-white p-5 sm:p-6 shadow-md border border-teal-800 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-white/12 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">
+                ${step.badge}
+              </span>
+              <span class="text-xs font-bold text-teal-200">${step.prompt}</span>
+            </div>
+            ${step.html}
+          </article>
+        `;
+      }
+
+      if (step.type === 'lesson') {
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-amber-50 text-[#D97706] border border-amber-200/80 text-xs font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#F39C12]"></span>
+                <span>${step.badge}</span>
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">گام ${toPersianNum(idx + 1)} از ${toPersianNum(STEPS.length)}</span>
+            </div>
+            ${step.html}
+            ${step.pearl ? `
+              <div class="mt-4 rounded-2xl bg-[#FCF6E8] border-r-4 border-[#F39C12] p-3.5 text-[13.5px] leading-7 text-slate-800">
+                <span class="font-extrabold text-[#B45309] ml-1">💡 نکته:</span>
+                ${step.pearl}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      if (step.type === 'quiz') {
+        const optsHtml = step.options.map(opt => {
+          let cls = 'border-slate-200 bg-slate-50/70 hover:border-purple-300 text-slate-800';
+          let mark = '';
+          if (state.quizSubmitted) {
+            if (opt.id === step.correctId) {
+              cls = 'border-[#148F77] bg-[#E8F8F5] text-teal-950 font-extrabold';
+              mark = '✅';
+            } else if (opt.id === state.quizSelected) {
+              cls = 'border-[#C0392B] bg-[#FDEDEC] text-rose-950 font-bold';
+              mark = '❌';
+            } else {
+              cls = 'border-slate-200 bg-white opacity-60 text-slate-500';
+            }
+          } else if (state.quizSelected === opt.id) {
+            cls = 'border-[#8E44AD] bg-purple-50 text-purple-950 font-extrabold shadow-2xs';
+            mark = '◉';
+          }
+
+          return `
+            <button type="button" onclick="selectQuizOption('${opt.id}')"
+              class="min-h-[48px] w-full text-right p-3.5 rounded-2xl border-2 transition flex items-center justify-between gap-2 text-[14px] leading-6 cursor-pointer ${cls}">
+              <span>${opt.text}</span>
+              <span class="shrink-0 text-sm">${mark}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-purple-50 text-[#8E44AD] border border-purple-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                🎯 ${step.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">محک بالینی</span>
+            </div>
+            <p class="text-[14.5px] leading-7 text-slate-800 font-semibold mb-4">
+              ${step.question}
+            </p>
+            <div class="space-y-2.5">
+              ${optsHtml}
+            </div>
+            ${!state.quizSubmitted ? `
+              <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-500">میزان اطمینان:</span>
+                  ${['مطمئنم', 'حدس می‌زنم'].map(lvl => `
+                    <button type="button" onclick="setQuizConfidence('${lvl}')"
+                      class="min-h-[40px] px-3 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${state.quizConfidence === lvl ? 'bg-slate-800 text-white border-slate-800' : 'bg-slate-100 text-slate-600 border-slate-200'}">
+                      ${lvl}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" onclick="submitQuiz()"
+                  ${!state.quizSelected ? 'disabled' : ''}
+                  class="min-h-[48px] px-5 rounded-xl text-xs font-extrabold transition ${state.quizSelected ? 'bg-[#8E44AD] hover:bg-purple-800 text-white cursor-pointer shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                  ثبت پاسخ
+                </button>
+              </div>
+            ` : `
+              <div class="mt-4 rounded-2xl p-4 text-[13.5px] leading-7 border ${state.quizSelected === step.correctId ? 'bg-[#E8F8F5] border-teal-300 text-teal-950' : 'bg-[#FCF6E8] border-amber-300 text-slate-800'}">
+                ${step.explain}
+              </div>
+            `}
+          </article>
+        `;
+      }
+
+      if (step.type === 'compare') {
+        const activeTabObj = step.tabs.find(t => t.id === state.compareTab) || step.tabs[0];
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-purple-50 text-[#8E44AD] border border-purple-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                ⚖️ ${step.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">هر دو محور مقایسه را لمس کن</span>
+            </div>
+            <p class="text-[14px] leading-7 text-slate-700 mb-3">${step.intro}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3.5">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-extrabold text-[#148F77] mb-1">${step.caseA.title}</div>
+                <p class="text-[13.5px] leading-6 text-slate-700">${step.caseA.body}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                <div class="text-xs font-extrabold text-amber-900 mb-1">${step.caseB.title}</div>
+                <p class="text-[13.5px] leading-6 text-slate-700">${step.caseB.body}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${step.tabs.map(t => {
+                const isAct = state.compareTab === t.id;
+                const seen = state.compareVisited[t.id];
+                return `
+                  <button type="button" onclick="selectCompareTab('${t.id}')"
+                    class="min-h-[48px] flex-1 px-3 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer flex items-center justify-center gap-1.5 ${isAct ? 'border-[#8E44AD] bg-purple-50 text-purple-950' : 'border-slate-200 bg-white text-slate-600'}">
+                    <span>${seen ? '✓' : '○'}</span>
+                    <span>${t.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="rounded-2xl bg-[#FCF6E8] border border-amber-200 p-3.5 space-y-2 text-[13.5px] leading-7 text-slate-800">
+              <p>• ${activeTabObj.textA}</p>
+              <p>• ${activeTabObj.textB}</p>
+            </div>
+          </article>
+        `;
+      }
+
+      if (step.type === 'spot_error') {
+        const sentenceHtml = step.sentenceParts.map(part => {
+          if (part.type === 'text') return `<span>${part.value}</span>`;
+          let cls = 'err-tag';
+          if (state.errorFound && part.isError) cls += ' tag-right';
+          else if (state.wrongTagClicked === part.id) cls += ' tag-wrong';
+
+          return `<button type="button" onclick="clickErrorTag('${part.id}', ${part.isError})" class="${cls}">${part.text}</button>`;
+        }).join('');
+
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-rose-50 text-[#C0392B] border border-rose-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                🔍 ${step.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">تشخیص تله امتحانی</span>
+            </div>
+            <p class="text-[14px] leading-7 text-slate-700 mb-3">${step.instruction}</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[14.5px] leading-9 text-slate-800">
+              ${sentenceHtml}
+            </div>
+            ${state.wrongTagClicked && !state.errorFound ? `
+              <div class="mt-3 text-xs font-bold text-[#C0392B] bg-[#FDEDEC] px-3.5 py-2.5 rounded-xl border border-rose-200">
+                این بخش کاملاً صحیح است! دوباره جمله را بخوان و عبارت غلط را پیدا کن.
+              </div>
+            ` : ''}
+            ${state.errorFound ? `
+              <div class="mt-3.5 rounded-2xl bg-[#E8F8F5] border border-teal-300 p-3.5 text-[13.5px] leading-7 text-teal-950">
+                ${step.explanation}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      if (step.type === 'classify') {
+        const allDone = isStepComplete(idx);
+        const itemsHtml = step.items.map(item => {
+          const picked = state.classifyAnswers[item.id];
+          const isCorrect = picked === item.correct;
+          return `
+            <div class="p-3.5 rounded-2xl border transition ${isCorrect ? 'bg-[#E8F8F5]/70 border-teal-300' : 'bg-slate-50 border-slate-200'}">
+              <div class="text-[14px] font-extrabold text-slate-900 leading-6">${item.title}</div>
+              <div class="text-xs text-slate-500 mt-0.5 mb-2.5">${item.sub}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="pickClassify('${item.id}', 'A')"
+                  class="min-h-[48px] px-3 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer text-right ${picked === 'A' ? 'bg-[#148F77] text-white border-[#148F77]' : 'bg-white text-slate-700 border-slate-200 hover:border-teal-300'}">
+                  ${item.labelA}
+                </button>
+                <button type="button" onclick="pickClassify('${item.id}', 'B')"
+                  class="min-h-[48px] px-3 py-2 rounded-xl text-xs font-extrabold border-2 transition cursor-pointer text-right ${picked === 'B' ? 'bg-[#C0392B] text-white border-[#C0392B]' : 'bg-white text-slate-700 border-slate-200 hover:border-rose-300'}">
+                  ${item.labelB}
+                </button>
+              </div>
+              ${picked && !isCorrect ? `
+                <div class="mt-2 text-xs font-bold text-[#C0392B]">دوباره دقت کن! گزینه دیگر صحیح است.</div>
+              ` : ''}
+              ${isCorrect ? `
+                <div class="mt-2 text-xs font-semibold text-teal-900">✓ ${item.explain}</div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-purple-50 text-[#8E44AD] border border-purple-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                🗂️ ${step.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">تطبیق بالینی</span>
+            </div>
+            <p class="text-[14.5px] font-bold text-slate-800 mb-3">${step.question}</p>
+            <div class="space-y-3">${itemsHtml}</div>
+            ${allDone ? `
+              <div class="mt-4 rounded-2xl bg-[#183B37] text-white p-4 text-[13.5px] leading-7 border border-teal-700 case-dark">
+                <div class="text-xs font-extrabold text-amber-300 mb-1">💡 پاسخ نهایی کیس اول درس:</div>
+                ${step.caseResolution}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }
+
+      if (step.type === 'cloze') {
+        const sentenceHtml = step.segments.map(seg => {
+          if (seg.type === 'text') return `<span>${seg.value}</span>`;
+          const val = state.clozeAnswers[seg.id];
+          const isActive = state.activeBlankId === seg.id;
+          return `
+            <button type="button" onclick="setActiveBlank('${seg.id}')"
+              class="min-h-[38px] inline-flex items-center justify-center px-3 py-0.5 mx-1 rounded-xl border-2 font-extrabold text-xs transition cursor-pointer ${val ? 'bg-[#E8F8F5] border-[#148F77] text-teal-950' : (isActive ? 'bg-amber-50 border-[#F39C12] text-amber-900' : 'bg-slate-100 border-dashed border-slate-400 text-slate-500')}">
+              ${val || '؟ جای‌خالی'}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-[#E8F8F5] text-[#148F77] border border-teal-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                ✍️ ${step.badge}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">تثبیت اعداد کلیدی</span>
+            </div>
+            <p class="text-[14px] text-slate-700 mb-3">${step.instruction}</p>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[14.5px] leading-9 text-slate-800 mb-3.5">
+              ${sentenceHtml}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${step.wordBank.map(word => `
+                <button type="button" onclick="fillBlankWithWord('${word}')"
+                  class="min-h-[48px] px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 border border-slate-300 hover:border-[#148F77] text-xs font-extrabold text-slate-800 transition cursor-pointer shadow-2xs">
+                  ${word}
+                </button>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }
+
+      if (step.type === 'flashcards') {
+        if (state.flashDone) {
+          return `
+            <article class="helix-card p-5 sm:p-6 card-enter">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-[#E8F8F5] text-[#148F77] border border-teal-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                  ⚡ ${step.badge} — تکمیل شد
+                </span>
+                <span class="text-xs font-extrabold text-[#148F77]">امتیاز: ${toPersianNum(state.flashScore)} از ${toPersianNum(step.cards.length)}</span>
+              </div>
+              <p class="text-[14px] text-slate-700">
+                تمام ۶ کارت قضاوت سریع سنگ‌های کلیوی با موفقیت مرور شدند.
+              </p>
+            </article>
+          `;
+        }
+
+        const card = step.cards[state.flashIndex];
+        const answered = state.flashAnswer !== null;
+        const isCorrect = answered && state.flashAnswer === card.isTrue;
+
+        return `
+          <article class="helix-card p-5 sm:p-6 card-enter">
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-purple-50 text-[#8E44AD] border border-purple-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                ⚡ ${step.badge} (${toPersianNum(state.flashIndex + 1)} از ${toPersianNum(step.cards.length)})
+              </span>
+              <span class="text-xs font-bold text-slate-500">امتیاز: ${toPersianNum(state.flashScore)}</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-[15px] font-bold leading-8 text-slate-900 mb-4">
+              «${card.statement}»
+            </div>
+            ${!answered ? `
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="answerFlashcard(true)"
+                  class="min-h-[52px] rounded-2xl bg-[#E8F8F5] hover:bg-teal-100 border-2 border-[#148F77] text-teal-950 font-extrabold text-sm transition cursor-pointer">
+                  ✓ درست است
+                </button>
+                <button type="button" onclick="answerFlashcard(false)"
+                  class="min-h-[52px] rounded-2xl bg-[#FDEDEC] hover:bg-rose-100 border-2 border-[#C0392B] text-rose-950 font-extrabold text-sm transition cursor-pointer">
+                  ✕ غلط است
+                </button>
+              </div>
+            ` : `
+              <div class="rounded-2xl p-3.5 text-[13.5px] leading-7 border ${isCorrect ? 'bg-[#E8F8F5] border-teal-300 text-teal-950' : 'bg-[#FCF6E8] border-amber-300 text-slate-800'}">
+                <div class="font-extrabold mb-1">${isCorrect ? '🎉 آفرین! درست تشخیص دادی' : '💡 نکته اصلاحی:'}</div>
+                <p>${card.explain}</p>
+                <button type="button" onclick="nextFlashcard()"
+                  class="mt-3 min-h-[48px] w-full rounded-xl bg-[#148F77] text-white text-xs font-extrabold cursor-pointer">
+                  ${state.flashIndex < step.cards.length - 1 ? 'کارت بعدی ←' : 'ثبت پایان کارت‌ها ✓'}
+                </button>
+              </div>
+            `}
+          </article>
+        `;
+      }
+
+      if (step.type === 'finish') {
+        return `
+          <article class="helix-card p-6 text-center card-enter border-2 border-[#148F77]/30">
+            <div class="w-14 h-14 rounded-2xl bg-[#E8F8F5] text-[#148F77] flex items-center justify-center text-2xl mx-auto mb-3">
+              🎓
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1.5">
+              تبریک! تمام مبحث سنگ‌های کلیوی (<span class="en-term" dir="ltr">Nephrolithiasis</span>) پوشش داده شد
+            </h2>
+            <p class="text-[14px] leading-7 text-slate-600 mb-5">
+              همه ۴۳ اسلاید، تمام جداول (۲۷-۹، ۲۷-۱۰، ۲۷-۱۱)، اعداد تشخیصی، اشکال کریستال‌ها و رژیم‌های درمانی را مرور کردی. حالا می‌توانی جزوه کامل شب امتحان را یکجا ببینی یا فایل آفلاین HTML را دانلود کنی.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <button type="button" onclick="switchToUnified()"
+                class="min-h-[50px] w-full sm:w-auto px-5 rounded-2xl bg-[#148F77] hover:bg-[#117864] text-white text-xs font-extrabold cursor-pointer shadow-sm">
+                📖 مشاهده نمای یکپارچه شب امتحان
+              </button>
+              <button type="button" onclick="downloadOfflineHtml()"
+                class="min-h-[50px] w-full sm:w-auto px-5 rounded-2xl bg-[#E8F8F5] hover:bg-teal-100 text-[#148F77] border border-teal-200 text-xs font-extrabold cursor-pointer">
+                ⬇️ دانلود فایل آفلاین HTML
+              </button>
+              <button type="button" onclick="restartInteractive()"
+                class="min-h-[50px] w-full sm:w-auto px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">
+                🔄 مرور مجدد از ابتدا
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      return '';
+    }
+
+    /**
+     * رندر نمای یکپارچه جزوه شب امتحان (پوشش ۱۰۰٪ بدون حذفیات تمام ۴۳ اسلاید و جداول ۲۷-۹، ۲۷-۱۰ و ۲۷-۱۱)
+     */
+    function renderUnifiedHandout() {
+      return `
+        <div class="space-y-4 card-enter">
+
+          <!-- بخش ۱: اپیدمیولوژی، تظاهرات بالینی، تشخیص و ارزیابی متابولیک -->
+          <section class="helix-card p-5 sm:p-6">
+            <div class="inline-block bg-amber-50 text-[#D97706] border border-amber-200 text-xs font-extrabold px-3 py-1 rounded-full mb-2.5">
+              بخش ۱ — اپیدمیولوژی، تظاهرات بالینی، تصویربرداری و ارزیابی متابولیک
+            </div>
+            <h2 class="text-base font-extrabold text-slate-900 mb-2">
+              فراوانی، عوامل خطر و ارزیابی پس از اولین حمله سنگ کلیوی
+            </h2>
+            <ul class="space-y-1.5 text-[14px] leading-7 text-slate-700">
+              <li>• <strong>فراوانی انواع سنگ‌ها:</strong> سنگ‌های حاوی کلسیم حدود <strong>۸۰٪</strong> (شایع‌ترین)، استروویت <strong>۱۰٪</strong>، اسید اوریک خالص <strong>۹٪</strong> و سیستین <strong>۱٪</strong> کل سنگ‌ها را تشکیل می‌دهند (سنگ‌های غیرکلسیمی شیوع کمتر اما میزان عود بالایی دارند).</li>
+              <li>• <strong>اپیدمیولوژی:</strong> در <strong>مردان بیشتر از زنان</strong>، با افزایش سن و در <strong>سفیدپوستان</strong> شایع‌تر است؛ <strong>زنان پس از یائسگی از نظر شیوع با مردان برابر می‌شوند</strong>. <strong>دیابت، چاقی و هایپرتنشن</strong> با بروز سنگ ارتباط دارند.</li>
+              <li>• <strong>تظاهرات بالینی و عود:</strong> درد شدید پهلو (<span class="en-term" dir="ltr">Renal colic</span>) همراه یا بدون هماچوری و یا سابقه دفع شن در ادرار؛ گاهی پلی‌اوری، دیزوری و استفراغ. احتمال عود در <strong>۵ تا ۱۰ سال آینده حدود ۵۰٪</strong> است (عوامل خطر عود: سن کمتر در تظاهر اولیه، سابقه خانوادگی، بیماری زمینه‌ای و عفونت ادراری راجعه).</li>
+              <li>• <strong>تشخیص تصویربرداری:</strong> <strong><span class="en-term" dir="ltr">CT Scan</span> اسپیرال بدون کنتراست</strong> روش تشخیصی ارجح است (هم اوپک و هم رادیولوسنت). <strong>سونوگرافی کلیه</strong> روش جایگزین در <strong>زنان باردار</strong> است (با سونوگرافی روتین محل سنگ‌های حالب به‌خوبی مشخص نمی‌شود و ممکن است به <strong>سونوگرافی ترانس‌واژینال</strong> نیاز باشد). <strong>تمام سنگ‌ها رادیواوپک هستند به‌جز اسید اوریکی</strong> (رادیولوسنت و نامرئی در <span class="en-term" dir="ltr">KUB</span>).</li>
+              <li>• <strong>ارزیابی کامل متابولیک پس از اولین حمله:</strong> در هر بیماری که مایل به تغییر سبک زندگی است و در تمام افراد دچار عود ضروری است:<br/>
+              – <strong>خون:</strong> کلسیم سرم، فسفر سرم، <span class="en-term" dir="ltr">BUN</span>، کراتینین سرم، اسید اوریک سرم.<br/>
+              – <strong>ادرار ۲۴ ساعته (انجام ۶ هفته بعد از اپیزود دفع سنگ):</strong> حجم، <span class="en-term" dir="ltr">pH</span>، کلسیم، اسید اوریک، کراتینین، منیزیم، پتاسیم، فسفات، سیترات، اگزالات، سدیم، نیتروژن اوره و سولفات. آزمایش‌ها ابتدا در <strong>سال اول</strong> انجام و در صورت منفی بودن <strong>هر ۲ تا ۴ سال یک‌بار</strong> تکرار می‌شوند (مگر بروز علائم عود).</li>
+            </ul>
+          </section>
+
+          <!-- بخش ۲: پاتوفیزیولوژی، مهارکننده‌ها/تسریع‌کننده‌ها و جدول ۲۷-۹ داروهای توأم با سنگ -->
+          <section class="helix-card p-5 sm:p-6">
+            <div class="inline-block bg-amber-50 text-[#D97706] border border-amber-200 text-xs font-extrabold px-3 py-1 rounded-full mb-2.5">
+              بخش ۲ — پاتوفیزیولوژی و جدول ۲۷-۹ (داروهای توأم با تشکیل سنگ)
+            </div>
+            <ul class="space-y-1.5 text-[14px] leading-7 text-slate-700 mb-4">
+              <li>• <strong>علل اصلی تشکیل سنگ:</strong> هایپرکلسیوری (اغلب ایدیوپاتیک)، هیپوسیتراتوری، هایپراگزالوری، هایپراوریکوزوری و <strong>مهم‌ترین عامل: حجم کم ادرار</strong> که سبب فوق‌اشباع شدن (<span class="en-term" dir="ltr">Supersaturation</span>) املاح می‌شود.</li>
+              <li>• <strong>سوپراشباع و نقش <span class="en-term" dir="ltr">pH</span>:</strong> نسبت غلظت مواد محلول در ادرار به میزان حلالیت شناخته‌شده آن؛ <strong>نسبت بالاتر از ۱</strong> یعنی فوق‌اشباع شدن ادرار ← هسته‌سازی (<span class="en-term" dir="ltr">Nucleation</span>)، رشد (<span class="en-term" dir="ltr">Growth</span>) و تجمع (<span class="en-term" dir="ltr">Aggregation</span>). <strong>فسفات کلسیم و استروویت</strong> در <span class="en-term" dir="ltr">pH</span> بالاتر (ادرار قلیایی) کمتر محلول و <strong>اسید اوریک و سیستین</strong> در <span class="en-term" dir="ltr">pH</span> پایین (ادرار اسیدی) کمتر محلول هستند.</li>
+              <li>• <strong>مهارکننده‌های سنگ (<span class="en-term" dir="ltr">Stone Inhibitors</span>):</strong> سیترات، پیروفسفات، منیزیم، گلیکوپروتئین تام–هورسفال (<span class="en-term" dir="ltr">Uromodulin</span>)، گلیکوزآمینوگلیکان، استئوپونتین و کالگرانولین.</li>
+              <li>• <strong>تسریع‌کننده‌های سنگ (<span class="en-term" dir="ltr">Stone Promoters</span>):</strong> غلظت بالای سوبسترا، جریان آهسته ادرار، <span class="en-term" dir="ltr">Salting out</span>، پلاک‌ها/پلاگ‌های رندال (<span class="en-term" dir="ltr">Randall's plaques/plugs</span>)، محصولات باکتریایی و آسیب سلولی.</li>
+            </ul>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-right text-[13.5px] border-collapse">
+                <thead>
+                  <tr class="bg-[#183B37] text-white">
+                    <th class="p-3 font-extrabold">مکانیسم (جدول ۲۷-۹ و اسلاید)</th>
+                    <th class="p-3 font-extrabold">داروهای ایجادکننده سنگ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">هیپوسیتراتوری (<span class="en-term" dir="ltr">Hypocitraturia</span>)</td>
+                    <td class="p-3 text-slate-700"><span class="en-term" dir="ltr">Acetazolamide, Zonisamide, Vitamin C, Topiramate</span></td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900">هایپرکلسیوری (<span class="en-term" dir="ltr">Hypercalciuria</span>)</td>
+                    <td class="p-3 text-slate-700">کلسیم (<span class="en-term" dir="ltr">Calcium</span>)، <span class="en-term" dir="ltr">Vitamin D, Antacids, Theophylline, Nifedipine</span></td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">هایپراوریکوزوری (<span class="en-term" dir="ltr">Hyperuricosuria</span>)</td>
+                    <td class="p-3 text-slate-700"><span class="en-term" dir="ltr">Probenecid, Aspirin</span></td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900">رسوب درون توبول (<span class="en-term" dir="ltr">Precipitation within the tubule</span>)</td>
+                    <td class="p-3 text-slate-700"><span class="en-term" dir="ltr">Indinavir, Atazanavir, Acyclovir, Sulfadiazine, Triamterene, Guaifenesin/ephedrine</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- بخش ۳: درمان حاد، پیشگیری و جدول ۲۷-۱۱ اقدامات درمانی بر مبنای عوامل خطر -->
+          <section class="helix-card p-5 sm:p-6">
+            <div class="inline-block bg-amber-50 text-[#D97706] border border-amber-200 text-xs font-extrabold px-3 py-1 rounded-full mb-2.5">
+              بخش ۳ — درمان حاد، اندیکاسیون‌های اورولوژی و جدول ۲۷-۱۱
+            </div>
+            <ul class="space-y-1.5 text-[14px] leading-7 text-slate-700 mb-4">
+              <li>• <strong>دفع خودبه‌خودی:</strong> اندازه مهم‌ترین عامل است (محل نیز اهمیت دارد). قطر <strong>&lt; ۴ میلی‌متر</strong> معمولاً خودبه‌خود دفع می‌شود؛ <strong>&gt; ۱۰ میلی‌متر</strong> معمولاً دفع خودبه‌خودی ندارد؛ سنگ‌های <strong>پروگزیمال حالب</strong> شانس دفع کمتری دارند.</li>
+              <li>• <strong>مایعات و دارودرمانی حاد:</strong> نوشیدن مایعات برای دفع حداقل <strong>۲ لیتر ادرار روزانه</strong> (جدول ۲۷-۱۱: برون‌ده ادرار هدف <strong>&gt; ۲–۲/۵ لیتر/روز</strong>). <strong>نیفیدیپین</strong> (مسدودکننده کانال کلسیم) و <strong>تامسولوسین</strong> (مسدودکننده گیرنده آلفا) با شل کردن عضلات صاف حالب دفع سنگ را تسهیل می‌کنند. کنترل درد کولیک کلیوی با <strong><span class="en-term" dir="ltr">NSAIDs</span> یا داروهای نارکوتیک</strong>.</li>
+              <li>• <strong>ضرورت بستری:</strong> علائم عفونت ادراری، ناتوانی در دریافت خوراکی مایعات، انسداد کلیه منفرد.</li>
+              <li>• <strong>اصلاح تغذیه‌ای:</strong> کاهش نمک به <strong>&lt; ۲ گرم/روز</strong> (سدیم بالا از توان بازجذب نفرون فراتر رفته و همراه کلسیم دفع می‌شود)؛ کاهش پروتئین به <strong>۰/۸ تا ۱ گرم/کیلوگرم/روز</strong> (پروتئین بالا بار اسیدی ایجاد کرده و برداشت کلسیم از استخوان را افزایش می‌دهد)؛ خودداری از مصرف مکمل‌های کلسیم بین وعده‌های غذایی.</li>
+              <li>• <strong>مشاوره اورولوژی:</strong> <span class="en-term" dir="ltr">AKI</span>، آنوری، سپسیس و عفونت شدید به‌دنبال سنگ انسدادی، سنگ بالای ۱۰ میلی‌متر و عدم پاسخ به درمان‌های حمایتی.</li>
+            </ul>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-right text-[13.5px] border-collapse">
+                <thead>
+                  <tr class="bg-[#183B37] text-white">
+                    <th class="p-3 font-extrabold">ناهنجاری ادراری (جدول ۲۷-۱۱)</th>
+                    <th class="p-3 font-extrabold">تغییر رژیم غذایی</th>
+                    <th class="p-3 font-extrabold">دارو</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">کلسیم بالا</td>
+                    <td class="p-3 text-slate-700">دریافت میزان کافی کلسیم از رژیم غذایی، کاهش پروتئین حیوانی، کاهش سدیم به کمتر از <span class="en-term" dir="ltr">2 g/day</span></td>
+                    <td class="p-3 font-bold text-[#148F77]">تیازید</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900">اگزالات بالا</td>
+                    <td class="p-3 text-slate-700">پرهیز از غذاهای حاوی اگزالات بالا، دریافت میزان کافی کلسیم از رژیم غذایی</td>
+                    <td class="p-3 font-bold text-[#148F77]">ویتامین B6</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">اسید اوریک بالا</td>
+                    <td class="p-3 text-slate-700">کاهش دریافت پورین</td>
+                    <td class="p-3 font-bold text-[#148F77]">آلوپورینول</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900">سیترات پایین</td>
+                    <td class="p-3 text-slate-700">افزایش دریافت میوه و سبزیجات، کاهش دریافت پروتئین حیوانی</td>
+                    <td class="p-3 font-bold text-[#148F77]">قلیا (سیترات پتاسیم)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900">حجم پایین</td>
+                    <td class="p-3 text-slate-700">افزایش دریافت کل مایعات (برون‌ده ادرار هدف بیش از <span class="en-term" dir="ltr">2–2/5 L/day</span>)</td>
+                    <td class="p-3 text-slate-500">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- بخش ۴: جزئیات کامل هر ۴ نوع سنگ و جدول ۲۷-۱۰ -->
+          <section class="helix-card p-5 sm:p-6">
+            <div class="inline-block bg-amber-50 text-[#D97706] border border-amber-200 text-xs font-extrabold px-3 py-1 rounded-full mb-2.5">
+              بخش ۴ — بررسی جامع انواع سنگ‌ها و جدول ۲۷-۱۰ (میکروسکوپ و رادیولوژی)
+            </div>
+            <div class="space-y-3 text-[14px] leading-7 text-slate-700 mb-4">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900">۱. سنگ‌های کلسیمی (۸۰٪):</strong> بیشتر اگزالات کلسیم (غیروابسته به <span class="en-term" dir="ltr">pH</span> فیزیولوژیک) و کمتر فسفات کلسیم (تشدید در <span class="en-term" dir="ltr">pH &gt; 7</span>، <span class="en-term" dir="ltr">RTA</span> نوع ۱، استازولامید و توپیرامات). عوامل رژیم: کمبود مایعات، کلسیم (کلسیم به اگزالات چسبیده و دفع گوارشی آن را بالا می‌برد)، پتاسیم و فیتات؛ مصرف بالای سدیم، ساکاروز و پروتئین. بیماری‌های زمینه‌ای: هایپرپاراتیروئیدی، چاقی، نقرس، دیابت، <span class="en-term" dir="ltr">MSK</span>، و هسته اسید اوریکی در ادرار اسیدی.<br/>
+                • <strong>هایپرکلسیوری (&gt; ۲۵۰ زن / &gt; ۳۰۰ مرد / &gt; ۴ mg/kg/day):</strong> در ۳۰–۶۰٪ بالغین سنگ‌ساز (۵۰٪ کلسیم و PTH سرم نرمال). ۳ علت: جذب گوارشی، بازجذب استخوانی (هایپرپاراتیروئیدی اولیه، متاستاز، بی‌حرکتی) و کاهش بازجذب کلیوی. درمان: تیازید + سیترات پتاسیم (جلوگیری از هیپوکالمی و هیپوسیتراتوری ناشی از تیازید) + کاهش پروتئین و سدیم زیر ۲ گرم/روز + قطع مکمل کلسیم با حفظ کلسیم طبیعی غذا.<br/>
+                • <strong>هیپوسیتراتوری (&lt; ۳۲۵ mg/day):</strong> علل: اسیدوز متابولیک، پروتئین بالا، مهارکننده‌های آنهیدراز کربنیک، هیپوکالمی، ایدیوپاتیک. درمان: سیترات پتاسیم، غذاهای پرپتاسیم، کاهش پروتئین.<br/>
+                • <strong>هایپراگزالوری (&gt; ۴۵ زن / &gt; ۵۵ مرد mg/day):</strong> محصول متابولیسم گلیسین و ویتامین C (مصرف ۲۰۰۰ mg/day ویتامین C اگزالات ادرار را بالا می‌برد). علل: دریافت خوراکی بالا؛ روده‌ای (<span class="en-term" dir="ltr">IBD</span>، بای‌پس ژژونوایلئال، جراحی باریاتریک، سلیاک، برداشت روده، سوءجذب که اسیدهای صفراوی به کلسیم چسبیده و اگزالات آزاد جذب می‌شود + اسهال موجب کاهش حجم ادرار و اسیدوز و هیپوسیتراتوری می‌شود)؛ ارثی اتوزوم غالب (اولیه شدیدتر در کودکی با سنگ و نفروکلسینوز؛ ثانویه خفیف‌تر). درمان: محدود کردن ریواس، آجیل، شکلات، اسفناج، سیب‌زمینی، چغندر، چای، تمشک، انجیر، آلو؛ ویتامین C زیر ۵۰۰ mg/day؛ کلسیم کافی غذا؛ ویتامین B6 و پیوند کبد در نوع اولیه؛ کلستیرامین، <span class="en-term" dir="ltr">MCT</span> و رژیم کم‌چرب در علل روده‌ای.
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900">۲. سنگ‌های اسید اوریکی (۹٪):</strong> ۸۰٪ موارد اسید اوریک سرم نرمال است؛ رادیولوسنت (نامرئی در <span class="en-term" dir="ltr">KUB</span>)؛ دفع شن‌ریزه (<span class="en-term" dir="ltr">Gravel</span>). علل: ادرار اسیدی مداوم (<span class="en-term" dir="ltr">pH &lt; 5.5</span> — شایع‌ترین علت)، دهیدراتاسیون، هایپراوریکوزوری (زنان &gt; ۶۰۰ و مردان &gt; ۷۰۰ mg/day)، پروتئین حیوانی/پورین بالا، دیابت و چاقی (اختلال تولید آمونیاک کلیوی و اسیدی شدن ادرار)، سندرم لیز تومور و بیماری‌های میلوپرولیفراتیو. درمان غیرجراحی: مایعات فراوان + قلیایی کردن ادرار با سیترات پتاسیم (<span class="en-term" dir="ltr">pH</span> هدف <strong>۶/۵ تا ۷</strong>) + آلوپورینول (در هایپراوریکوزوری) + کاهش پورین و پروتئین حیوانی.
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900">۳. سنگ‌های استروویت / تریپل فسفات (۱۰٪):</strong> منیزیم، آمونیوم، فسفات و اپاتیت کربنات کلسیم. در ادرار قلیایی (<span class="en-term" dir="ltr">pH &gt; 7.2</span>) با باکتری‌های مولد اوره‌آز (پروتئوس، پروویدنسیا، کلبسیلا، سودوموناس، سراشیا، هموفیلوس، استافیلوکوک، کورینه‌باکتریوم) در بیماران ضایعه نخاعی، اختلالات آناتومیک/یورولوژیک، انحراف مسیر ادراری و سوند فولی طولانی‌مدت. عوارض: سنگ شاخ‌گوزنی، <span class="en-term" dir="ltr">ESRD</span> و پیلونفریت زانتوگرانولوماتوز. درمان: آنتی‌بیوتیک + جراحی کامل تمام مواد سنگی (در موارد مقاوم: استوهیدروکسامیک اسید).
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <strong class="text-slate-900">۴. سنگ‌های سیستئینی (۱٪):</strong> اختلال اتوزومال مغلوب ناقل اسیدهای آمینه دو‌بازی (<span class="en-term" dir="ltr">COLA</span>: سیستئین، آرژنین، لیزین، اورنیتین). دفع سیستین به ۲۵۰–۱۰۰۰ mg/L می‌رسد (نرمال &lt; ۳۰ mg/L). سنگ‌های سخت متعدد و شاخ‌گوزنی در دهه ۲ و ۳ زندگی؛ عود در کلیه پیوندی. درمان: مایعات فراوان برای حجم ادرار <strong>&gt; ۴ لیتر/روز</strong> + تیوپرونین (<span class="en-term" dir="ltr">Tiopronin</span>) و دی‌پنی‌سیلامین (<span class="en-term" dir="ltr">D-Penicillamine</span>) + قلیایی کردن ادرار به <span class="en-term" dir="ltr">pH &gt; 6.5</span> (سیترات پتاسیم یا بیکربنات سدیم) + کاهش پروتئین.
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-right text-[13.5px] border-collapse">
+                <thead>
+                  <tr class="bg-[#183B37] text-white">
+                    <th class="p-3 font-extrabold">نوع سنگ (جدول ۲۷-۱۰)</th>
+                    <th class="p-3 font-extrabold">میکروسکوپ ادرار</th>
+                    <th class="p-3 font-extrabold">یافته‌های رادیولوژی</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Calcium oxalate monohydrate</span></td>
+                    <td class="p-3 text-slate-700">دمبلی (<span class="en-term" dir="ltr">Dumbbell-shaped</span>)، خشن، سوزنی زیر نور پلاریزه</td>
+                    <td class="p-3 text-slate-700">اوپک، گرد، متعدد (<span class="en-term" dir="ltr">Opaque, round, multiple</span>)</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Calcium oxalate dihydrate</span></td>
+                    <td class="p-3 text-slate-700">پاکت نامه (<span class="en-term" dir="ltr">Envelope-shaped</span>؛ مسمومیت اتیلن گلیکول)</td>
+                    <td class="p-3 text-slate-700">اوپک (<span class="en-term" dir="ltr">Opaque</span>)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Calcium phosphate</span></td>
+                    <td class="p-3 text-slate-700">منشوری (<span class="en-term" dir="ltr">Prismatic</span>)، کریستال‌های کشیده باریک مستطیلی یا آمورف/گرانولر</td>
+                    <td class="p-3 text-slate-700">اوپک (<span class="en-term" dir="ltr">Opaque</span>)</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Struvite (Mg-NH4-PO4)</span></td>
+                    <td class="p-3 text-slate-700">درِ تابوت (<span class="en-term" dir="ltr">Coffin lid shaped</span>)</td>
+                    <td class="p-3 text-slate-700">اوپک، ممکن است شاخ‌گوزنی باشد (<span class="en-term" dir="ltr">Opaque, may be staghorn</span>)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Uric acid</span></td>
+                    <td class="p-3 text-slate-700">پلئومورفیک، اغلب صفحات لوزی یا رزت (<span class="en-term" dir="ltr">Rhomboid / Rosettes</span>)</td>
+                    <td class="p-3 font-bold text-[#C0392B]">رادیولوسنت (<span class="en-term" dir="ltr">Radiolucent</span>)</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-3 font-bold text-slate-900"><span class="en-term" dir="ltr">Cystine</span></td>
+                    <td class="p-3 text-slate-700">شش‌وجهی (<span class="en-term" dir="ltr">Hexagonal</span>)</td>
+                    <td class="p-3 text-slate-700">اوپک (ممکن است شاخ‌گوزنی دهد)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('contentRoot');
+      const headerBox = document.getElementById('headerBox');
+      const mainBox = document.getElementById('mainBox');
+      const unifiedToolbar = document.getElementById('unifiedToolbar');
+      const modeSwitchLabel = document.getElementById('modeSwitchLabel');
+
+      renderProgress();
+
+      if (state.mode === 'unified') {
+        headerBox.classList.remove('max-w-[700px]');
+        headerBox.classList.add('max-w-[920px]');
+        mainBox.classList.remove('max-w-[700px]');
+        mainBox.classList.add('max-w-[920px]');
+        unifiedToolbar.classList.remove('hidden');
+        modeSwitchLabel.textContent = 'آموزش تعاملی';
+        root.innerHTML = renderUnifiedHandout();
+      } else {
+        headerBox.classList.remove('max-w-[920px]');
+        headerBox.classList.add('max-w-[700px]');
+        mainBox.classList.remove('max-w-[920px]');
+        mainBox.classList.add('max-w-[700px]');
+        unifiedToolbar.classList.add('hidden');
+        modeSwitchLabel.textContent = 'نمای یکپارچه جزوه';
+
+        let feedHtml = '<div class="space-y-4">';
+        for (let i = 0; i <= state.maxStepIndex; i++) {
+          feedHtml += renderStepCard(STEPS[i], i);
+        }
+        feedHtml += '</div>';
+        root.innerHTML = feedHtml;
+      }
+
+      updateBottomButton();
+    }
+
+    // اکشن‌های تعاملی گام‌ها
+    function handleContinue() {
+      if (!isStepComplete(state.maxStepIndex)) return;
+      if (state.maxStepIndex < STEPS.length - 1) {
+        state.maxStepIndex++;
+        render();
+        setTimeout(() => {
+          const cards = document.querySelectorAll('#contentRoot article');
+          const lastCard = cards[cards.length - 1];
+          if (lastCard) {
+            lastCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      }
+    }
+
+    function selectQuizOption(optId) {
+      if (state.quizSubmitted) return;
+      state.quizSelected = optId;
+      render();
+    }
+
+    function setQuizConfidence(lvl) {
+      state.quizConfidence = lvl;
+      render();
+    }
+
+    function submitQuiz() {
+      if (!state.quizSelected) return;
+      state.quizSubmitted = true;
+      render();
+    }
+
+    function selectCompareTab(tabId) {
+      state.compareTab = tabId;
+      state.compareVisited[tabId] = true;
+      render();
+    }
+
+    function clickErrorTag(tagId, isError) {
+      if (state.errorFound) return;
+      if (isError) {
+        state.errorFound = true;
+        state.wrongTagClicked = null;
+      } else {
+        state.wrongTagClicked = tagId;
+      }
+      render();
+    }
+
+    function pickClassify(itemId, choice) {
+      state.classifyAnswers[itemId] = choice;
+      render();
+    }
+
+    function setActiveBlank(blankId) {
+      state.activeBlankId = blankId;
+      render();
+    }
+
+    function fillBlankWithWord(word) {
+      const clozeStep = STEPS.find(s => s.type === 'cloze');
+      const blanks = clozeStep.segments.filter(s => s.type === 'blank');
+      const targetId = state.activeBlankId || blanks[0].id;
+      const blankObj = blanks.find(b => b.id === targetId);
+
+      if (blankObj && blankObj.answer === word) {
+        state.clozeAnswers[targetId] = word;
+        const nextEmpty = blanks.find(b => !state.clozeAnswers[b.id]);
+        if (nextEmpty) {
+          state.activeBlankId = nextEmpty.id;
+        }
+      } else {
+        showToast('این عدد مربوط به این جای‌خالی نیست؛ دوباره امتحان کن!');
+      }
+      render();
+    }
+
+    function answerFlashcard(val) {
+      if (state.flashAnswer !== null) return;
+      const step = STEPS.find(s => s.type === 'flashcards');
+      const card = step.cards[state.flashIndex];
+      state.flashAnswer = val;
+      if (val === card.isTrue) {
+        state.flashScore++;
+      }
+      render();
+    }
+
+    function nextFlashcard() {
+      const step = STEPS.find(s => s.type === 'flashcards');
+      if (state.flashIndex < step.cards.length - 1) {
+        state.flashIndex++;
+        state.flashAnswer = null;
+      } else {
+        state.flashDone = true;
+      }
+      render();
+    }
+
+    function toggleStudyMode() {
+      state.mode = state.mode === 'interactive' ? 'unified' : 'interactive';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToUnified() {
+      state.mode = 'unified';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartInteractive() {
+      state.mode = 'interactive';
+      state.maxStepIndex = 0;
+      state.quizSelected = null;
+      state.quizSubmitted = false;
+      state.compareTab = 'ph';
+      state.compareVisited = { ph: true, tx: false };
+      state.errorFound = false;
+      state.wrongTagClicked = null;
+      state.classifyAnswers = {};
+      state.clozeAnswers = { b1: null, b2: null, b3: null, b4: null };
+      state.activeBlankId = 'b1';
+      state.flashIndex = 0;
+      state.flashAnswer = null;
+      state.flashScore = 0;
+      state.flashDone = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * دانلود فایل تک‌فایلی کاملاً آفلاین HTML بدون دستکاری DOM زنده
+     */
+    function downloadOfflineHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const rawHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Nephrolithiasis-Complete-Module.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('فایل آفلاین HTML با موفقیت دانلود شد ✓');
+      } catch (err) {
+        showToast('امکان دانلود مستقیم در این پنجره وجود ندارد.');
+      }
+    }
+
+    function toPersianNum(num) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    // اتصال رویدادهای ثابت هدر و دکمه پایین
+    document.getElementById('btnContinue').addEventListener('click', handleContinue);
+    document.getElementById('btnOpenCaseModal').addEventListener('click', openCaseModal);
+    document.getElementById('btnToggleMode').addEventListener('click', toggleStudyMode);
+    document.getElementById('btnHeaderDownload').addEventListener('click', downloadOfflineHtml);
+    document.getElementById('btnUnifiedDownload').addEventListener('click', downloadOfflineHtml);
+    document.getElementById('btnReturnInteractive').addEventListener('click', toggleStudyMode);
+
+    document.getElementById('caseModal').addEventListener('click', function (e) {
+      if (e.target === this) closeCaseModal();
+    });
+
+    // راه‌اندازی اولیه
+    render();
+  </script>
+</body>
+</html>
